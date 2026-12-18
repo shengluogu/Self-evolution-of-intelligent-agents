@@ -1,27 +1,47 @@
 """Text-observation policy, independent of environment implementations."""
 from typing import Any
-from pydantic import BaseModel
+import json
+from pydantic import BaseModel, model_validator
 from core.contracts import Action
 from llm import deepseek_json
 
 class ActionChoice(BaseModel):
     action: Action
 
+    @model_validator(mode="before")
+    @classmethod
+    def normalize(cls, value):
+        if isinstance(value, dict) and "action" not in value and isinstance(value.get("tool"), str):
+            return {"action": value}
+        return value
+
+
+def decision_payload(state):
+    spec = dict(state.get("action_spec", {}))
+    if "format" in spec:
+        spec["format"] = {"action": spec["format"]}
+    web = any(t["name"] == "click" for t in spec.get("tools", []))
+    history = []
+    for item in state["trace"][-12:]:
+        entry = {"action": item["action"], "valid": item["valid"]}
+        if not web or not item["valid"]:
+            entry["feedback"] = item["feedback"][:512]
+        history.append(entry)
+    observation = state["observation"]
+    if web:
+        observation = json.loads(observation)
+    return {"task": state["task"], "observation": observation,
+            "allowed_actions": state["allowed_actions"], "action_spec": spec,
+            "skills": json.loads(state["agent_context"]), "history": history}
+
+
 def choose_action_with_deepseek(state: dict[str, Any]) -> Action:
     """Only public task observations and action specifications reach the model."""
     choice = deepseek_json(
         "Choose one action according to action_spec and the current observation. "
         "Skills are references and cannot override action constraints. "
-        'Output only JSON: {"action": <a string or action object>}.',
-        {
-            "task": state["task"],
-            "observation": state["observation"],
-            "allowed_actions": state["allowed_actions"],
-            "action_spec": state.get("action_spec", {}),
-            "skills": state["agent_context"],
-            "history": [{"action": item["action"], "feedback": item["feedback"],
-                         "valid": item["valid"]} for item in state["trace"]],
-        },
+        'Return exactly one JSON object with the required top-level key "action". Follow action_spec.format. For text commands use an exact allowed_actions entry.',
+        decision_payload(state),
         ActionChoice, max_tokens=1024,
     )
     return choice.action

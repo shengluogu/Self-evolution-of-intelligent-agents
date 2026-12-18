@@ -35,7 +35,8 @@ def save_skill(candidate: dict) -> dict:
 
     verdict: SaveOutput = deepseek_json(
         _SAVE_PROMPT,
-        {"candidate": draft.model_dump(), "skills": [s.model_dump() for s in library]},
+        {"candidate": draft.model_dump(exclude={"evidence"}),
+         "skills": [s.model_dump(exclude={"evidence"}) for s in library]},
         SaveOutput, max_tokens=1024,
     )
     known = {s.id for s in library}

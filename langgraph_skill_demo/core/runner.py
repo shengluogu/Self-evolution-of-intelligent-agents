@@ -74,7 +74,10 @@ def build_graph(environment: Environment, hooks: SkillHooks, chooser: Callable[[
 
     def inject_skills(state: State) -> dict[str, Any]:
         # Search results can be empty; no artificial skill is created.
-        return {"agent_context": json.dumps(state["retrieved_skills"], ensure_ascii=False)}
+        return {"agent_context": json.dumps([
+            {k: v for k, v in skill.items() if k != "evidence"}
+            for skill in state["retrieved_skills"]
+        ], ensure_ascii=False)}
 
     def agent_choose(state: State) -> dict[str, Any]:
         if not state["allowed_actions"] and not state.get("action_spec"):
