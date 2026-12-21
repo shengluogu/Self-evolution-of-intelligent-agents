@@ -33,8 +33,12 @@ def save_skill(candidate: dict) -> dict:
         saved = store.save(Skill(id=store.next_id(), **draft.model_dump()))
         return {"action": "created", "id": saved.stem}
 
+    prompt = _SAVE_PROMPT
+    sources = (draft.model_extra or {}).get("evidence") or []
+    if any(isinstance(item, dict) and item.get("recovery") for item in sources):
+        prompt += "候选来自纠错轨迹。同一策略补充了适用条件时合并到原技能，保留纠正后的条件和动作，禁止恢复多余步骤。"
     verdict: SaveOutput = deepseek_json(
-        _SAVE_PROMPT,
+        prompt,
         {"candidate": draft.model_dump(exclude={"evidence"}),
          "skills": [s.model_dump(exclude={"evidence"}) for s in library]},
         SaveOutput, max_tokens=1024,

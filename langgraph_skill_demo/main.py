@@ -15,6 +15,7 @@ def main() -> None:
     parser.add_argument("--mode", choices=["mock", "alfworld", "miniwob"], default="mock")
     parser.add_argument("--episodes", type=int, default=1)
     parser.add_argument("--max-steps", type=int, default=30)
+    parser.add_argument("--recovery", action="store_true", help="ALFWorld 纠错提取与受阻重检索")
     parser.add_argument("--alfworld-data", default=os.getenv("ALFWORLD_DATA", str(Path.home() / ".cache" / "alfworld")))
     parser.add_argument("--alfworld-config", default=str(Path(__file__).parent / "config" / "alfworld_text.yaml"))
     parser.add_argument("--split", choices=["valid_seen", "valid_unseen"], default="valid_seen")
@@ -27,6 +28,8 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=0, help="MiniWoB initial seed, incremented per episode")
     parser.add_argument("--miniwob-config", type=Path, default=Path(__file__).parent / "config" / "miniwob.yaml")
     args = parser.parse_args()
+    if args.recovery and args.mode != "alfworld":
+        parser.error("--recovery 仅适用于 --mode alfworld")
     if args.episodes < 1 or args.max_steps < 1:
         parser.error("--episodes 和 --max-steps 必须大于零")
     if args.mode == "mock" and args.save_hook:
@@ -61,7 +64,7 @@ def main() -> None:
     try:
         hooks = SkillHooks(args.search_hook, args.extract_hook, args.save_hook)
         chooser = choose_first_legal_action if args.mode == "mock" else choose_action_with_deepseek
-        graph = build_graph(environment, hooks, chooser, args.max_steps)
+        graph = build_graph(environment, hooks, chooser, args.max_steps, recovery=args.recovery)
         for episode in range(1, args.episodes + 1):
             # Two graph nodes run per attempt, plus initialization, retrieval, injection, and finish.
             result = graph.invoke({}, config={"recursion_limit": args.max_steps * 2 + 10})

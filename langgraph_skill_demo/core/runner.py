@@ -7,6 +7,7 @@ from typing import Any, Callable, Literal, TypedDict
 from langgraph.graph import END, START, StateGraph
 from core.contracts import Action, Environment, Snapshot
 from skill_hooks import SkillHooks
+from policies.recovery import blocked, command, learning_trace, recoveries
 
 class State(TypedDict, total=False):
     task: str
@@ -32,11 +33,13 @@ class State(TypedDict, total=False):
     save_result: Any
     skill_status: str
     skill_errors: list[str]
+    recovery_events: list[dict[str, Any]]
+    retry_search: dict[str, Any]
     error: str | None
 
 
 def build_graph(environment: Environment, hooks: SkillHooks, chooser: Callable[[State], Action],
-                max_steps: int = 30):
+                max_steps: int = 30, *, recovery: bool = False):
     if max_steps < 1:
         raise ValueError("max_steps 必须大于零")
 
@@ -64,12 +67,22 @@ def build_graph(environment: Environment, hooks: SkillHooks, chooser: Callable[[
         }
 
     def retrieve_skills(state: State) -> dict[str, Any]:
+        query = state["task"]
+        update = {}
+        if state["trace"]:
+            last = state["trace"][-1]
+            query += (f"\nBlocked twice. Last command: {command(last)}"
+                      f"\nFeedback: {last['feedback']}\nObservation: {state['observation'][:512]}")
+            update["retry_search"] = {"step": last["step"], "query": query,
+                                      "previous_ids": state["retrieved_skill_ids"]}
         try:
-            skills = hooks.search_skill(state["task"])
+            skills = hooks.search_skill(query)
         except Exception as exc:
-            return {"retrieved_skills": [], "retrieved_skill_ids": [],
-                    "skill_errors": [*state["skill_errors"], f"search_skill: {exc}"]}
-        return {"retrieved_skills": skills,
+            update["skill_errors"] = [*state["skill_errors"], f"search_skill: {exc}"]
+            skills = []
+        if "retry_search" in update and not skills:
+            return update
+        return {**update, "retrieved_skills": skills,
                 "retrieved_skill_ids": [str(s.get("id", s.get("name", ""))) for s in skills]}
 
     def inject_skills(state: State) -> dict[str, Any]:
@@ -139,16 +152,28 @@ def build_graph(environment: Environment, hooks: SkillHooks, chooser: Callable[[
             "reward": snapshot.reward,
         }
 
-    def route_after_step(state: State) -> Literal["agent_choose", "finish_task"]:
-        return "finish_task" if state["done"] else "agent_choose"
+    def route_after_step(state: State) -> Literal["agent_choose", "finish_task", "retrieve_skills"]:
+        if state["done"]:
+            return "finish_task"
+        if (recovery and hooks.search and not state.get("retry_search")
+                and len(state["trace"]) >= 2 and all(blocked(row) for row in state["trace"][-2:])):
+            return "retrieve_skills"
+        return "agent_choose"
 
     def finish_task(state: State) -> dict[str, Any]:
+        if not recovery:
+            return extract_and_save(state, state["trace"])
+        events = recoveries(state["trace"])
+        trace = learning_trace(state["trace"], events)
+        return {"recovery_events": events, **extract_and_save(state, trace)}
+
+    def extract_and_save(state: State, trace: list[dict]) -> dict[str, Any]:
         if not state["success"]:
             return {"skill_status": "skipped_failed_task", "candidate_skill": None}
         if hooks.extract is None:
             return {"skill_status": "pending_extract_hook", "candidate_skill": None}
         try:
-            candidate = hooks.extract_skill(state["task"], state["trace"])
+            candidate = hooks.extract_skill(state["task"], trace)
             if not candidate:
                 return {"skill_status": "no_candidate", "candidate_skill": None}
             if hooks.save is None:
@@ -174,7 +199,8 @@ def build_graph(environment: Environment, hooks: SkillHooks, chooser: Callable[[
         {"finish_task": "finish_task", "agent_choose": "agent_choose"})
     builder.add_edge("agent_choose", "execute_action")
     builder.add_conditional_edges("execute_action", route_after_step,
-                                  {"agent_choose": "agent_choose", "finish_task": "finish_task"})
+                                  {"agent_choose": "agent_choose", "finish_task": "finish_task",
+                                   "retrieve_skills": "retrieve_skills"})
     builder.add_edge("finish_task", END)
     return builder.compile()
 

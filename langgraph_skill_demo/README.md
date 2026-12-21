@@ -51,6 +51,24 @@ python main.py --mode alfworld --split valid_seen --episodes 2 --max-steps 30 \
 
 流程图及详细状态见 [C任务流程图与运行说明.md](C任务流程图与运行说明.md)。
 
+## ALFWorld 纠错实验
+
+在已有 ALFWorld 环境中配置 DEEPSEEK_API_KEY 后运行。实验库与原有技能分开。
+
+```bash
+python main.py --mode alfworld --recovery --episodes 2 --max-steps 30 \
+  --search-hook a_module:search_skill --extract-hook a_module:extract_skill \
+  --save-hook a_module:save_skill --skills-dir logs/recovery/skills --log-dir logs/recovery
+```
+
+连续两次动作被拒或收到 `Nothing happens.` 时，系统用任务、最近指令、反馈与观察补查一次技能。每局最多补查一次，空结果或异常时沿用原技能。日志中的 `retry_search` 记录触发步号、查询和原技能 ID。
+
+任务结束后，`recovery_events` 记录两种相邻纠错。第一种是前往某处的命令被拒，但当时已可直接对同一目标操作，下一步实际执行成功。第二种是取放被拒，打开同一容器后，原命令变为合法并执行成功。规则只使用可见的合法动作和反馈。失败任务保留局部证据供复查，只有成功任务进入提取和保存流程。
+
+提取时保留原步号，折叠反馈和合法动作都相同的连续重复观察。模型对照已有技能步骤提出条件修正，沿用原有查重合并接口。可在 `candidate_skill.evidence` 中查找 `recovery` 并对照 `trace`，用 `save_result` 查看新增或合并结果。命中规则只表明发生局部恢复，技能收益仍需在独立任务上验证。
+
+离线运行 `python -m unittest test_recovery -v`。做对照时去掉 `--recovery`，使用相同初始内容的另一份实验库，核对两组任务 ID 和步数预算。
+
 ## 环境工具与 MiniWoB++
 
 ALFWorld 已将交互分离为实例级 execute 工具；MiniWoB++ 按环境绑定 click、type_text、press_key。安装、配置、运行及计时说明见 [MiniWoB 接入说明](MINIWOB.md)。
