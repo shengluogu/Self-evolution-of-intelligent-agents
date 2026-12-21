@@ -5,7 +5,7 @@ from unittest.mock import Mock, patch
 
 from core.contracts import Snapshot, ValidationResult
 from core.runner import build_graph
-from policies.recovery import learning_trace, recoveries
+from policies.recovery import learning_trace, recoveries, temperature_correction
 from skill_hooks import SkillHooks
 from skill_tools import store
 from skill_tools.schemas import ExtractOutput, SaveOutput, Skill
@@ -36,6 +36,53 @@ def run(actions, hooks, recovery=True):
 
 
 class RecoveryTests(unittest.TestCase):
+    def test_temperature_follows_confirmed_item_not_destination(self):
+        cool = "cool apple 1 with fridge 1"
+        move = "move apple 1 to microwave 1"
+        heat = "heat apple 1 with microwave 1"
+        state = dict(task="put a cold apple in microwave.", trace=[],
+                     allowed_actions=[heat, move, "go to fridge 1"])
+        proposal = {"tool": "execute", "command": heat}
+        self.assertEqual(temperature_correction(state, proposal)["replacement"], "go to fridge 1")
+        state["trace"] = [dict(action=cool, valid=True, allowed_actions=[cool],
+                               feedback="You cool the apple 1 using the fridge 1.")]
+        self.assertIsNone(temperature_correction(state, move))
+        self.assertEqual(temperature_correction(state, heat)["replacement"], move)
+        state["trace"][0]["feedback"] = "Nothing happens."
+        self.assertEqual(temperature_correction(state, move)["replacement"], "go to fridge 1")
+        state["allowed_actions"] = [move]
+        self.assertIsNone(temperature_correction(state, move))
+
+    def test_do_not_transfer_temperature_between_objects(self):
+        heat = "heat egg 1 with microwave 1"
+        move = "move egg 2 to microwave 1"
+        state = dict(task="heat some egg and put it in fridge.",
+                     allowed_actions=[move, "heat egg 2 with microwave 1"],
+                     trace=[dict(action=heat, valid=True, allowed_actions=[heat],
+                                 feedback="You heat the egg 1 using the microwave 1.")])
+        self.assertEqual(temperature_correction(state, move)["replacement"], "heat egg 2 with microwave 1")
+        state["task"] = "put an egg in microwave."
+        self.assertIsNone(temperature_correction(state, move))
+
+    def test_hot_egg_must_be_heated_before_placement(self):
+        class Kitchen:
+            def reset(self):
+                return Snapshot("put a hot egg in fridge.", "You pick up the egg 3.",
+                                ["cool egg 3 with fridge 1", "move egg 3 to fridge 1", "go to microwave 1"])
+
+            def validate_action(self, action):
+                return ValidationResult(True)
+
+            def step(self, action):
+                return Snapshot("put a hot egg in fridge.", "arrived", done=True)
+
+        for proposal in ("move egg 3 to fridge 1", "cool egg 3 with fridge 1"):
+            state = build_graph(Kitchen(), SkillHooks(), lambda s: proposal, goal_check=True).invoke({})
+            self.assertEqual(state["trace"][0]["action"], "go to microwave 1")
+            self.assertEqual(state["trace"][0]["goal_check"]["proposal"], proposal)
+            original = build_graph(Kitchen(), SkillHooks(), lambda s: proposal).invoke({})
+            self.assertEqual(original["trace"][0]["action"], proposal)
+
     def test_correct_existing_skill_and_keep_evidence(self):
         hooks = SkillHooks(extract="a_module:extract_skill", save="a_module:save_skill")
         old = Skill(id="skill-0001", name="get", description="fetch item", steps=["take"])

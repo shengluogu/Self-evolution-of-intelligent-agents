@@ -1,4 +1,5 @@
 """ALFWorld 局部纠错：只接受能用当时的合法动作表核对的相邻操作。"""
+import re
 
 
 def command(row):
@@ -18,6 +19,53 @@ def _executed(row):
     return (row.get("valid") is True and bool(command(row)) and not row.get("environment_error")
             and bool(row.get("feedback")) and not blocked(row)
             and command(row) in row.get("allowed_actions", []))
+
+
+def temperature_correction(state, proposal):
+    """仅拦截与明确温度目标相冲突的合法操作。返回可核查的替代动作。"""
+    task = state["task"].lower()
+    goals = re.findall(r"\b(hot|heated|heat|cold|cooled|cool)\s+(?:(?:a|an|some|the)\s+)?(\w+)", task)
+    if len(goals) != 1:
+        return None
+    word, target = goals[0]
+    action = command({"action": proposal})
+    allowed = state["allowed_actions"]
+    match = re.fullmatch(r"(move|put|heat|cool) (\w+) (\d+) (?:to|in/on|with) .+", action)
+    if not match or match[2] != target or action not in allowed:
+        return None
+    item = f"{target} {match[3]}"
+    operation, appliance = ("heat", "microwave") if word in {"hot", "heated", "heat"} else ("cool", "fridge")
+    # 同类物品可同时存在。只认同一个编号最近一次得到环境确认的温度变化。
+    confirmed = None
+    for row in reversed(state["trace"]):
+        if not _executed(row):
+            continue
+        verb = command(row).split()[0]
+        if (verb in {"heat", "cool"} and command(row).startswith(f"{verb} {item} with ")
+                and row["feedback"].startswith(f"You {verb} the {item} ")):
+            confirmed = verb
+            break
+    if confirmed == operation:
+        if match[1] in {"move", "put"}:
+            return None
+        destination = re.search(r"\b(?:in|on|to|in/on) (?:the |a |an )?(\w+)[. ]*$", task)
+        if not destination:
+            return None
+        place = destination[1]
+        prefixes = (f"move {item} to {place} ", f"put {item} in/on {place} ",
+                    f"go to {place} ", f"open {place} ")
+        reason = "temperature_already_confirmed"
+    else:
+        if match[1] == operation:
+            return None
+        prefixes = (f"{operation} {item} with {appliance} ", f"go to {appliance} ")
+        reason = "temperature_required_before_placement"
+    for prefix in prefixes:
+        for alternative in allowed:
+            if alternative.startswith(prefix):
+                return {"proposal": proposal, "reason": reason, "required": operation,
+                        "item": item, "replacement": alternative}
+    return None
 
 
 def recoveries(trace):

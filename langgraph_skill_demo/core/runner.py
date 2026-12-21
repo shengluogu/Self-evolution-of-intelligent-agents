@@ -7,7 +7,7 @@ from typing import Any, Callable, Literal, TypedDict
 from langgraph.graph import END, START, StateGraph
 from core.contracts import Action, Environment, Snapshot
 from skill_hooks import SkillHooks
-from policies.recovery import blocked, command, learning_trace, recoveries
+from policies.recovery import blocked, command, learning_trace, recoveries, temperature_correction
 
 class State(TypedDict, total=False):
     task: str
@@ -23,6 +23,7 @@ class State(TypedDict, total=False):
     retrieved_skill_ids: list[str]
     agent_context: str
     proposed_action: Action
+    goal_check: dict[str, Any] | None
     trace: list[dict[str, Any]]
     step_count: int
     done: bool
@@ -39,7 +40,7 @@ class State(TypedDict, total=False):
 
 
 def build_graph(environment: Environment, hooks: SkillHooks, chooser: Callable[[State], Action],
-                max_steps: int = 30, *, recovery: bool = False):
+                max_steps: int = 30, *, recovery: bool = False, goal_check: bool = False):
     if max_steps < 1:
         raise ValueError("max_steps 必须大于零")
 
@@ -96,7 +97,12 @@ def build_graph(environment: Environment, hooks: SkillHooks, chooser: Callable[[
         if not state["allowed_actions"] and not state.get("action_spec"):
             return {"proposed_action": "", "status": "no_legal_actions", "error": "环境未提供合法动作"}
         try:
-            return {"proposed_action": chooser(state)}
+            proposal = chooser(state)
+            if goal_check:
+                correction = temperature_correction(state, proposal)
+                return {"proposed_action": correction["replacement"] if correction else proposal,
+                        "goal_check": correction}
+            return {"proposed_action": proposal}
         except Exception as exc:
             return {"proposed_action": "", "status": "model_error", "error": str(exc)}
 
@@ -114,6 +120,8 @@ def build_graph(environment: Environment, hooks: SkillHooks, chooser: Callable[[
             record.update({"feedback": state["error"], "valid": False})
             return {"trace": [*state["trace"], record], "step_count": count,
                     "done": True, "success": False}
+        if state.get("goal_check"):
+            record["goal_check"] = state["goal_check"]
         try:
             validation = environment.validate_action(action)
         except Exception as exc:
