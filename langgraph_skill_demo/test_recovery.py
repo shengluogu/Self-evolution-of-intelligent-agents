@@ -54,8 +54,13 @@ class RecoveryTests(unittest.TestCase):
             self.assertEqual(payload["skills"][0]["steps"], ["take"])
             self.assertEqual([row["step"] for row in payload["trace"]], [2, 3])
             saved, = store.load_all()
-            self.assertEqual(saved.steps, steps)
+            self.assertEqual(saved.steps, old.steps)
+            self.assertEqual(saved.recovery_rules, [state["recovery_events"][0]["rule"]])
             self.assertEqual(saved.evidence[0]["recovery"]["rejected"], TAKE)
+            run([TAKE, OPEN, TAKE], hooks)
+            repeated, = store.load_all()
+            self.assertEqual(repeated.recovery_rules, saved.recovery_rules)
+            self.assertEqual(repeated.evidence, saved.evidence)
             draft.steps, draft.source_steps = ["open"], [2]
             self.assertEqual(run([TAKE, OPEN, TAKE], hooks)["skill_status"], "no_candidate")
 

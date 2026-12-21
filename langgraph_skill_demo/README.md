@@ -67,6 +67,8 @@ python main.py --mode alfworld --recovery --episodes 2 --max-steps 30 \
 
 提取时保留原步号，折叠反馈和合法动作都相同的连续重复观察。模型对照已有技能步骤提出条件修正，沿用原有查重合并接口。可在 `candidate_skill.evidence` 中查找 `recovery` 并对照 `trace`，用 `save_result` 查看新增或合并结果。命中规则只表明发生局部恢复，技能收益仍需在独立任务上验证。
 
+当模型引用了完整的纠错证据时，程序将对应的条件写入 `recovery_rules`。若候选匹配已有技能，保留原步骤，只给最匹配的一条追加去重后的条件和证据。后续检索会将条件提供给决策模型，原始证据只用于追溯。冻结技能库做评测时，即使关闭提取，已存条件也会生效。
+
 离线运行 `python -m unittest test_recovery -v`。做对照时去掉 `--recovery`，使用相同初始内容的另一份实验库，核对两组任务 ID 和步数预算。
 
 ## 环境工具与 MiniWoB++

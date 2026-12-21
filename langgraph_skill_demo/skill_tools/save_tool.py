@@ -34,9 +34,9 @@ def save_skill(candidate: dict) -> dict:
         return {"action": "created", "id": saved.stem}
 
     prompt = _SAVE_PROMPT
-    sources = (draft.model_extra or {}).get("evidence") or []
-    if any(isinstance(item, dict) and item.get("recovery") for item in sources):
-        prompt += "候选来自纠错轨迹。同一策略补充了适用条件时合并到原技能，保留纠正后的条件和动作，禁止恢复多余步骤。"
+    corrections = (draft.model_extra or {}).get("recovery_rules", [])
+    if corrections:
+        prompt += "候选来自纠错轨迹。同一策略补充了适用条件时只返回最匹配的一条重复技能 ID。"
     verdict: SaveOutput = deepseek_json(
         prompt,
         {"candidate": draft.model_dump(exclude={"evidence"}),
@@ -54,18 +54,28 @@ def save_skill(candidate: dict) -> dict:
         return {"action": "created", "id": saved.stem}
 
     keep_id = duplicates[0]
+    content = verdict
+    if corrections:
+        # 局部纠错只补充执行条件，避免把某次探索的绕路写回通用步骤。
+        duplicates = [keep_id]
+        content = next(skill for skill in library if skill.id == keep_id)
     metadata = {}
     evidence = []
+    rules = []
     for existing in library:
         if existing.id in duplicates:
             metadata.update(existing.model_extra or {})
+            rules.extend((existing.model_extra or {}).get("recovery_rules", []))
             evidence.extend((existing.model_extra or {}).get("evidence", []))
     metadata.update(candidate_metadata)
+    rules.extend(corrections)
+    if rules:
+        metadata["recovery_rules"] = list(dict.fromkeys(rules))
     evidence.extend(candidate_metadata.get("evidence", []))
     if evidence:
         metadata["evidence"] = [item for index, item in enumerate(evidence) if item not in evidence[:index]]
-    store.save(Skill(id=keep_id, name=verdict.name,
-                     description=verdict.description, steps=verdict.steps, **metadata))
+    store.save(Skill(id=keep_id, name=content.name,
+                     description=content.description, steps=content.steps, **metadata))
     for extra in duplicates[1:]:
         store.delete(extra)
     return {"action": "merged", "id": keep_id}

@@ -48,5 +48,10 @@ def extract_skill(task: str, trace: list[dict]) -> dict | None:
         recovery = evidence[ref].get("recovery")
         if recovery and recovery["result_step"] not in refs:
             return None
-    return SkillCandidate(name=result.name, description=result.description, steps=result.steps,
-                         evidence=[evidence[ref] for ref in refs]).model_dump()
+    sources = [evidence[ref] for ref in refs]
+    candidate = SkillCandidate(name=result.name, description=result.description, steps=result.steps,
+                               evidence=sources).model_dump()
+    rules = [row["recovery"]["rule"] for row in sources if row.get("recovery")]
+    if rules:
+        candidate["recovery_rules"] = list(dict.fromkeys(rules))
+    return candidate

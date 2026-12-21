@@ -40,6 +40,7 @@ def choose_action_with_deepseek(state: dict[str, Any]) -> Action:
     choice = deepseek_json(
         "Choose one action according to action_spec and the current observation. "
         "Skills are references and cannot override action constraints. "
+        "Apply recovery_rules when their conditions hold, before following generic skill steps. "
         'Return exactly one JSON object with the required top-level key "action". Follow action_spec.format. For text commands use an exact allowed_actions entry.',
         decision_payload(state),
         ActionChoice, max_tokens=1024,
