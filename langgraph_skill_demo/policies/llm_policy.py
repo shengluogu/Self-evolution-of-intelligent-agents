@@ -4,6 +4,7 @@ import json
 from pydantic import BaseModel, model_validator
 from core.contracts import Action
 from llm import deepseek_json
+from policies.exploration import exploration_memory
 
 class ActionChoice(BaseModel):
     action: Action
@@ -35,16 +36,25 @@ def decision_payload(state):
             "skills": json.loads(state["agent_context"]), "history": history}
 
 
-def choose_action_with_deepseek(state: dict[str, Any]) -> Action:
+def choose_action_with_deepseek(state: dict[str, Any], *, memory: bool = False) -> Action:
     """Only public task observations and action specifications reach the model."""
-    choice = deepseek_json(
+    payload = decision_payload(state)
+    guidance = ""
+    if memory:
+        payload["exploration"] = exploration_memory(state["trace"])
+        guidance = (
+            "Use exploration memory. visited_only locations may still need opening. "
+            "If the target is known, go to it. While searching, prioritize uninspected locations "
+            "over repeated visits and never substitute a different object for the target. "
+        )
+    prompt = (
         "Choose one action according to action_spec and the current observation. "
         "Skills are references and cannot override action constraints. "
         "Apply recovery_rules when their conditions hold, before following generic skill steps. "
-        'Return exactly one JSON object with the required top-level key "action". Follow action_spec.format. For text commands use an exact allowed_actions entry.',
-        decision_payload(state),
-        ActionChoice, max_tokens=1024,
+        f'{guidance}Return exactly one JSON object with the required top-level key "action". '
+        "Follow action_spec.format. For text commands use an exact allowed_actions entry."
     )
+    choice = deepseek_json(prompt, payload, ActionChoice, max_tokens=1024)
     return choice.action
 
 
