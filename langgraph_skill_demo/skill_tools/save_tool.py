@@ -6,7 +6,7 @@ from pydantic import ValidationError
 
 from llm import deepseek_json
 from skill_tools import store
-from skill_tools.index import candidates, SAVE_K
+from skill_tools.index import candidates, prompt_rows, SAVE_K, SAVE_BYTES
 from skill_tools.registry import tool
 from skill_tools.schemas import SaveInput, SaveOutput, Skill, SkillCandidate
 
@@ -34,13 +34,16 @@ def save_skill(candidate: dict) -> dict:
         saved = store.save(Skill(id=store.next_id(), **draft.model_dump()))
         return {"action": "created", "id": saved.stem}
 
+    rows = prompt_rows(library, {"id", "name", "description", "steps"}, SAVE_BYTES)
+    if not rows:
+        raise ValueError("所有查重候选都超过技能预算，已停止写入以避免未经查重的新建")
     verdict: SaveOutput = deepseek_json(
         _SAVE_PROMPT,
         {"candidate": draft.model_dump(exclude={"evidence"}),
-         "skills": [s.model_dump(exclude={"evidence"}) for s in library]},
+         "skills": rows},
         SaveOutput, max_tokens=1024,
     )
-    known = {s.id for s in library}
+    known = {row["id"] for row in rows}
     candidate_metadata = dict(draft.model_extra or {})
     for key in ("id", "name", "description", "steps"):
         candidate_metadata.pop(key, None)

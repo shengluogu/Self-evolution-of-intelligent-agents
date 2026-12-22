@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from llm import deepseek_json
-from skill_tools.index import candidates, SEARCH_K
+from skill_tools.index import candidates, prompt_rows, SEARCH_K, SUMMARY_BYTES
 from skill_tools.registry import tool
 from skill_tools.schemas import SearchInput, SearchOutput, Skill
 
@@ -18,11 +18,11 @@ _SEARCH_PROMPT = (
       input=SearchInput, output=SearchOutput)
 def search_skill(task: str) -> list[dict]:
     """任务开始时调用一次。返回完整 skill 记录 list[dict]；库空返回 []（不调 LLM）。"""
-    library = candidates(task, SEARCH_K)
-    if not library:
+    library = candidates(task, SEARCH_K, diversify=True)
+    summary = prompt_rows(library, {"id", "name", "description"}, SUMMARY_BYTES)
+    if not summary:
         return []
-    summary = [{"id": s.id, "name": s.name, "description": s.description} for s in library]
     picked: SearchOutput = deepseek_json(_SEARCH_PROMPT, {"task": task, "skills": summary}, SearchOutput)
-    wanted = set(picked.skill_ids)
+    wanted = set(picked.skill_ids).intersection(row["id"] for row in summary)
     matched: list[Skill] = [s for s in library if s.id in wanted]
     return [s.model_dump() for s in matched]

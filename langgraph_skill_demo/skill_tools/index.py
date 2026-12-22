@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import json
 import sqlite3
 import warnings
 from functools import lru_cache
@@ -13,7 +14,51 @@ from skill_tools.schemas import Skill
 
 MODEL = Path(__file__).resolve().parents[1] / "data" / "skill-model"
 SEARCH_K, SAVE_K = 10, 5
+SUMMARY_BYTES, SAVE_BYTES = 1500, 3000
 _lock = RLock()
+
+
+def prompt_rows(skills, fields, budget):
+    """Bound the serialized skills array without cutting individual records."""
+    rows = []
+    remaining = budget - 2
+    for skill in skills:
+        row = skill.model_dump(include=fields)
+        cost = len(json.dumps(row, ensure_ascii=False).encode()) + (2 if rows else 0)
+        if cost <= remaining:
+            remaining -= cost
+            rows.append(row)
+    return rows
+
+
+def _top(scores, count):
+    """Partial selection with deterministic ID order at the cutoff."""
+    import numpy as np
+    count = min(count, len(scores))
+    floor = np.partition(scores, len(scores) - count)[-count]
+    above = np.flatnonzero(scores > floor)
+    tied = np.flatnonzero(scores == floor)[:count - len(above)]
+    return np.concatenate((above[np.argsort(-scores[above], kind="stable")], tied))
+
+
+def _diverse(matrix, scores, k):
+    """Cut at a clear relevance gap, then penalize redundant search hits."""
+    import numpy as np
+    pool = _top(scores, 2 * k)
+    for i in range(3, len(pool)):
+        if scores[pool[i-1]] - scores[pool[i]] >= 0.18:
+            pool = pool[:i]
+            break
+    vectors = matrix[pool]
+    relevance = scores[pool]
+    redundancy = np.zeros(len(pool))
+    chosen = []
+    for _ in range(min(k, len(pool))):
+        best = np.argmax(0.8 * relevance - 0.2 * redundancy)
+        chosen.append(pool[best])
+        relevance[best] = -np.inf
+        redundancy = np.maximum(redundancy, vectors @ vectors[best])
+    return chosen
 
 
 @lru_cache(maxsize=1)
@@ -95,11 +140,14 @@ class _Library:
                     db.execute("INSERT OR IGNORE INTO embeddings VALUES (?,?)", (text, vec.tobytes()))
         return {key: vectors[text] for key, text in updates.items()}
 
-    def rank(self, query, k):
+    def rank(self, query, k, diversify):
         if self.semantic:
             import numpy as np
-            scores = np.einsum("ij,j->i", self.matrix, _encoder()([query])[0])
-            return [self.keys[i] for i in np.argsort(-scores, kind="stable")[:k]]
+            vector = _encoder()([query])[0]
+            vector = vector / max(np.linalg.norm(vector), 1e-9)
+            scores = np.einsum("ij,j->i", self.matrix, vector)
+            ranked = _diverse(self.matrix, scores, k) if diversify else _top(scores, k)
+            return [self.keys[i] for i in ranked]
         # Offline fallback for installations without the optional model.
         def grams(text):
             text = text.casefold()
@@ -115,7 +163,7 @@ def _library(directory, semantic):
     return _Library(directory, semantic)
 
 
-def candidates(query: str, k: int) -> list[Skill]:
+def candidates(query: str, k: int, *, diversify=False) -> list[Skill]:
     directory = store.SKILLS_DIR
     if not directory.is_dir():
         return []
@@ -127,9 +175,10 @@ def candidates(query: str, k: int) -> list[Skill]:
                 if match:
                     stat = entry.stat()
                     files[int(match[1])] = (stat.st_mtime_ns, stat.st_size, stat.st_ino)
-        keys = sorted(files)
         if len(files) > k:
             library = _library(directory, (MODEL / "model.onnx").exists())
             library.sync(files)
-            keys = library.rank(query, k)
+            keys = library.rank(query, k, diversify)
+        else:
+            keys = sorted(files)
         return [_read(directory / f"skill-{key:04}.json") for key in keys]
