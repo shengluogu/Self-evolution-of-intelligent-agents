@@ -60,3 +60,46 @@ class LoopTest(unittest.TestCase):
 
 def store_rows():
     return [s.model_dump() for s in store.load_all()]
+
+class ValidationRegressionTests(unittest.TestCase):
+    def test_index_and_evidence(self):
+        from multi_extract import extract_skills, Parts
+        row = dict(step=1, valid=True, observation="visible", action="open", feedback="x"*400)
+        item = dict(name="open", description="closed box", steps=["open it"], source_steps=[1])
+        output = Parts(skills=[item, dict(item,name="missing",source_steps=[2]),
+                               dict(item,name="extra",steps=["first","second"])])
+        old = store.Skill(id="skill-0001", **item)
+        with patch("skill_tools.extract_tool.candidates",return_value=[old]), patch(
+                "multi_extract.deepseek_json",return_value=output) as model:
+            drafts = extract_skills("open box",[row])
+        data = model.call_args.args[1]
+        self.assertEqual(data["skills"][0]["name"],"open")
+        self.assertEqual(data["trace"][0]["observation"],"visible")
+        self.assertEqual(data["trace"][0]["feedback"],row["feedback"])
+        self.assertEqual(len(drafts),1)
+        self.assertEqual(drafts[0]["evidence"][0]["rule"],"open it")
+
+    def test_semantic_merge_precedes_publication(self):
+        from closed_loop import review_drafts
+        from skill_tools.schemas import SaveOutput
+        self.addCleanup(store.configure,store.SKILLS_DIR)
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            store.configure(root)
+            old=store.Skill(id="skill-0007",name="old",description="old text",steps=["old"])
+            store.save(old)
+            verdict=SaveOutput(duplicate_ids=[old.id],name="updated",description="updated text",steps=["merged"])
+            with patch("skill_tools.save_tool.deepseek_json",return_value=verdict):
+                drafts=review_drafts([dict(name="different",description="new text",steps=["new"])])
+            self.assertEqual(store.load_all(),[old])
+            write(root/"drafts.json",drafts)
+            skills=[dict(drafts[0],id="skill-0001")]
+            publish(root,root,skills,dict(selected=["skill-0001"],quality={"skill-0001":.3}))
+            self.assertEqual([(s.id,s.steps) for s in store.load_all()],[(old.id,["merged"])])
+
+    def test_budget_reachability(self):
+        from closed_loop import can_promote
+        def decision(*wins):
+            return dict(tests=[dict(gate=dict(wins=w)) for w in wins])
+        self.assertTrue(can_promote(decision(0,1,0),1))
+        self.assertFalse(can_promote(decision(1,1,0),2))

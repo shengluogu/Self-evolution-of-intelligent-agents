@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
+from skill_tools import store
 from closed_loop import read, write, episode, prepare, learn, publish
 
 ROOT=Path("logs/closed_v1")
@@ -9,6 +10,7 @@ def setup(k):
     folder=ROOT/k
     src=read(Path("experiments/multi_v1")/k/"source.json")
     opts=dict(config="config/alfworld_text.yaml",data="~/.cache/alfworld",split="valid_seen",history=24,memory=True,limit=80,library=str(folder/"library"))
+    store.configure(opts["library"])
     skills=prepare(folder,src)
     assert skills
     trials=read(Path("experiments/closed_loop/trials.json"))[k]

@@ -20,6 +20,20 @@ _SAVE_PROMPT = (
 )
 
 
+def review_duplicates(draft, library):
+    rows = prompt_rows(library, {"id", "name", "description", "steps"}, SAVE_BYTES)
+    if not rows:
+        raise ValueError("所有查重候选都超过技能预算，已停止写入以避免未经查重的新建")
+    verdict: SaveOutput = deepseek_json(
+        _SAVE_PROMPT,
+        {"candidate": draft.model_dump(include={"name", "description", "steps"}),
+         "skills": rows},
+        SaveOutput, max_tokens=1024,
+    )
+    known = {row["id"] for row in rows}
+    return verdict, list(dict.fromkeys(i for i in verdict.duplicate_ids if i in known))
+
+
 @tool(name="save_skill", description="查重后合并或新建 skill 入库",
       input=SaveInput, output=SaveOutput)
 def save_skill(candidate: dict) -> dict:
@@ -34,20 +48,10 @@ def save_skill(candidate: dict) -> dict:
         saved = store.save(Skill(id=store.next_id(), **draft.model_dump()))
         return {"action": "created", "id": saved.stem}
 
-    rows = prompt_rows(library, {"id", "name", "description", "steps"}, SAVE_BYTES)
-    if not rows:
-        raise ValueError("所有查重候选都超过技能预算，已停止写入以避免未经查重的新建")
-    verdict: SaveOutput = deepseek_json(
-        _SAVE_PROMPT,
-        {"candidate": draft.model_dump(exclude={"evidence"}),
-         "skills": rows},
-        SaveOutput, max_tokens=1024,
-    )
-    known = {row["id"] for row in rows}
+    verdict, duplicates = review_duplicates(draft, library)
     candidate_metadata = dict(draft.model_extra or {})
     for key in ("id", "name", "description", "steps"):
         candidate_metadata.pop(key, None)
-    duplicates = [i for i in verdict.duplicate_ids if i in known]
     if not duplicates:
         saved = store.save(Skill(id=store.next_id(), name=verdict.name,
                                  description=verdict.description, steps=verdict.steps, **candidate_metadata))

@@ -16,6 +16,9 @@ from quality_report import read, write, load_episode
 from skill_quality import score_group
 from promotion import evaluate
 from skill_tools import store
+from skill_tools.index import candidates, SAVE_K
+from skill_tools.schemas import SkillCandidate
+from skill_tools.save_tool import review_duplicates
 from skill_tools.search_tool import search_skill
 
 @contextmanager
@@ -69,6 +72,42 @@ def episode(job):
             world.close()
     raise RuntimeError(folder)
 
+def review_drafts(drafts):
+    """Resolve semantic duplicates before testing. Never edit the active library here."""
+    pending = {}
+    for raw in drafts[:2]:
+        draft = SkillCandidate.model_validate(raw)
+        matches = candidates(f"{draft.name} {draft.description}", SAVE_K)
+        pool = dict(pending)
+        for skill in matches:
+            pool.setdefault(skill.id, skill)
+        duplicates = []
+        if pool:
+            verdict, duplicates = review_duplicates(draft, list(pool.values())[:SAVE_K])
+        evidence = list(raw.get("evidence", []))
+        if duplicates:
+            # Do not collapse several active IDs without testing all replacements.
+            active = [key for key in duplicates if key.startswith("skill-")]
+            if len(active) > 1:
+                continue
+            target = active[0] if active else duplicates[0]
+            if not verdict.steps or not all(x.strip() for x in verdict.steps):
+                continue
+            if not verdict.name.strip() or not verdict.description.strip():
+                continue
+            if any(pool[key].steps == verdict.steps for key in active):
+                continue
+            for key in duplicates:
+                evidence.extend(getattr(pool[key], "evidence", []))
+                pending.pop(key, None)
+            draft = verdict
+        else:
+            target = f"draft-{len(pending)+1}"
+        pending[target] = store.Skill(id=target, name=draft.name, description=draft.description,
+                                      steps=draft.steps, evidence=evidence)
+    return [s.model_dump() for s in pending.values()]
+
+
 def prepare(folder,source,feedback=None):
     if not source["success"]:
         return []
@@ -76,9 +115,12 @@ def prepare(folder,source,feedback=None):
     if not path.exists():
         with logging_to(folder):
             drafts=extract_skills(source["task"],source["trace"],feedback=feedback)
+            write(folder/"extracted.json", drafts)
+            drafts=review_drafts(drafts)
         write(path,drafts)
     return [dict(id=f"skill-{i:04}",**{k:p[k] for k in ("name","description","steps")})
             for i,p in enumerate(read(path)[:2],1)]
+
 
 def subsets(skills):
     return [list(x) for n in range(len(skills)+1) for x in itertools.combinations(skills,n)]
@@ -89,7 +131,7 @@ def jobs(folder,opts,skills,trials):
 
 
 def decide(folder,opts,skills,trials):
-    if len(set(trials))!=len(trials) or len(trials)<3:
+    if len(set(trials))!=len(trials) or not trials:
         raise ValueError("Need distinct validation scenes")
     groups={frozenset(s["id"] for s in g):[] for g in subsets(skills)}
     for path,_,trial,g in jobs(folder,opts,skills,trials):
@@ -134,16 +176,27 @@ def ranked(task,dest,quality=True):
 
 def publish(folder,library,skills,result,trial=False):
     store.configure(library)
+    drafts = read(folder/"drafts.json") if (folder/"drafts.json").exists() else []
     published=[]
-    for s in skills:
+    for index,s in enumerate(skills):
         sid=s["id"]
         if not trial and sid not in result["selected"]:
             continue
-        old=next((a for a in store.load_all() if a.name.casefold()==s["name"].casefold()),None)
+        draft = drafts[index] if drafts else {}
+        target = draft.get("id", "")
+        if not trial and target.startswith("skill-"):
+            old = store.Skill.model_validate_json((Path(library)/(target+".json")).read_text())
+        else:
+            old = next((a for a in store.load_all() if a.name.casefold()==s["name"].casefold()),None)
+            if old and not trial:
+                # Never overwrite a same-name item without a verified merge.
+                continue
         score=result["quality"][sid]
         if old and score<=getattr(old,"loop_score",0):
             continue
         item=dict(s,id=old.id if old else store.next_id(),loop_score=score)
+        if draft.get("evidence"):
+            item["evidence"] = draft["evidence"]
         store.Skill(**item)
         library=Path(library)
         library.mkdir(parents=True,exist_ok=True)
@@ -166,11 +219,18 @@ def validation_ids(opts,source):
         if obj not in used and p.parent.name!=source["task_id"]:
             trials.append(p.parent.name)
             used.add(obj)
-    return trials[:5]
+            if len(trials) == 3:
+                break
+    return trials
+
+def can_promote(result, count):
+    return any(t["gate"]["wins"] == count for t in result["tests"])
+
 
 def learn(folder,opts,source,workers=4,*,validation=None,fixed_budget=False):
     library=Path(opts["library"])
     library.mkdir(parents=True,exist_ok=True)
+    store.configure(library)
     family=source["game"].split("-")[0]
     feedback=library/("feedback-"+family+".json")
     skills=prepare(folder,source,read(feedback) if feedback.exists() else None)
@@ -182,19 +242,34 @@ def learn(folder,opts,source,workers=4,*,validation=None,fixed_budget=False):
     opts=dict(opts,split="valid_seen")
     if len(trials)<3:
         raise ValueError("Too few distinct validation objects")
-    for count in (3,5):
+    # With Beta(1,1) and three scenes only three wins can clear 90%.
+    counts = (3, 5) if fixed_budget else (1, 2, 3)
+    for count in counts:
         batch=trials[:count]
         write(folder/"plan.json",dict(skills=skills,opts=opts,trials=batch,source=source["task_id"]))
         with ProcessPoolExecutor(workers) as pool:
-            list(pool.map(episode,jobs(folder,opts,skills,batch)))
+            list(pool.map(episode,jobs(folder,opts,skills,batch if fixed_budget else batch[-1:])))
         result=decide(folder,opts,skills,batch)
+        if not fixed_budget and (count == 3 or not can_promote(result, count)):
+            for test in result["tests"]:
+                if test["gate"]["status"] == "补测":
+                    test["gate"]["status"] = "暂缓"
+            write(folder/"decision.json", result)
         write(folder/f"stage{count}.json",result)
-        if len(trials)<=count or (not fixed_budget and (result["selected"] or not any(
-                t["gate"]["status"]=="补测" for t in result["tests"]))):
+        if len(trials)<=count or (not fixed_budget and not can_promote(result, count)):
             break
     # A candidate must also beat the previously injected policy before replacing it.
     previous=[{k:s[k] for k in ("id","name","description","steps")}
               for s in source.get("retrieved_skills",[])]
+    # Include a semantic replacement even if routing missed the old skill.
+    if result["selected"]:
+        drafts = read(folder/"drafts.json")
+        for i, skill in enumerate(skills):
+            target = drafts[i].get("id", "")
+            if (skill["id"] in result["selected"] and target.startswith("skill-")
+                    and target not in {s["id"] for s in previous}):
+                old = read(library/(target+".json"))
+                previous.append({k:old[k] for k in ("id","name","description","steps")})
     if previous and result["selected"]:
         label="".join(s["id"][-1] for s in skills if s["id"] in result["selected"])
         controls=[(folder/t/"incumbent",opts,t,previous) for t in batch]
