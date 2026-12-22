@@ -128,7 +128,7 @@ main.main()
 
     def test_extractor_receives_observation_and_object_action(self):
         row = dict(step=1, observation="button Submit", action={"click": 17}, feedback="complete", valid=True)
-        with patch("skill_tools.extract_tool.store.load_all", return_value=[]), patch(
+        with patch("skill_tools.extract_tool.candidates", return_value=[]), patch(
                 "skill_tools.extract_tool.deepseek_json", return_value=ExtractOutput(
                     is_new=True, name="submit", description="submit form", steps=["click Submit"], source_steps=[1])) as fake:
             result = extract_skill("submit", [row])

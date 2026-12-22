@@ -43,7 +43,9 @@ curl -fL "$base/onnx/model_quantized.onnx" -o data/skill-model/model.onnx
 python bench_skills.py
 ```
 
-库超过候选上限后，按 name 和 description 编码（最多 128 个模型 token），用精确余弦相似度排序。search 取 10 条摘要，save 取 5 条含步骤的记录，仍由 LLM 判断相关性和重复。候选数固定，单条技能长度仍影响输入。extract 保留全库摘要。
+库超过候选上限后，按 name 和 description 编码（最多 128 个模型 token），用精确余弦相似度排序。search 从前 20 条中按分差和 MMR 选最多 10 条。extract 用任务召回最多 10 条摘要。save 保留最相似的 5 条含步骤记录供 LLM 查重。
+
+仅限制请求中 skills 数组的 UTF-8 JSON 字节数，search 和 extract 各 1500 字节，save 3000 字节。超出剩余预算的记录整条跳过。若查重候选全部超限，save 抛出 ValueError 并停止写入。任务、轨迹、新候选和 search 返回的完整技能不受该预算限制。
 
 每次查询检查 JSON 文件状态，仅对变化的记录重新读取。向量缓存在技能目录的 `.minilm-v1.sqlite3`，清理历史文本或切换模型时请停进程并删除该缓存。没有权重时会发出警告，退回词和相邻字符匹配，跨语言召回可能下降。
 
