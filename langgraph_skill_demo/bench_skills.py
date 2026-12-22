@@ -8,6 +8,8 @@ from unittest.mock import patch
 from skill_tools import store
 from skill_tools.schemas import Skill, SearchOutput
 from skill_tools.search_tool import search_skill
+from skill_tools.extract_tool import extract_skill
+from skill_tools.schemas import ExtractOutput
 from skill_tools.save_tool import save_skill
 
 CASES = [
@@ -28,14 +30,16 @@ def run(size):
             f"edit field {i}", f"enter text into form input number {i}")
         store.save(Skill(id=f"skill-{i+1:04}", name=name, description=desc,
                          steps=[f"Identify target for {name}", desc]))
-    for mode in ("search", "save"):
+    for mode in ("search", "extract", "save"):
         sizes, hits, times = [], [], []
 
         def fake(prompt, payload, schema, **kwargs):
             sizes.append(len(json.dumps(payload, ensure_ascii=False)))
-            hits.append(any(s["id"] == target for s in payload["skills"]))
+            hits.append(any(s.get("id") == target or s["name"] == CASES[i][0] for s in payload["skills"]))
             if mode == "search":
                 return SearchOutput(skill_ids=[])
+            if mode == "extract":
+                return ExtractOutput(is_new=False)
             # Stop before writing a verdict so both paths use an identical library.
             raise StopIteration
 
@@ -45,7 +49,9 @@ def run(size):
                 query = CASES[i][2]
                 start = perf_counter()
                 try:
-                    if mode == "search":
+                    if mode == "extract":
+                        extract_skill(query, [dict(step=1, valid=True, action=query, feedback="ok")])
+                    elif mode == "search":
                         search_skill(query)
                     else:
                         save_skill(dict(name=query, description=query, steps=[query]))
