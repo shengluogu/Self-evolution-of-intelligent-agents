@@ -14,7 +14,7 @@ def main() -> None:
     parser.add_argument("--graph", action="store_true", help="输出 LangGraph Mermaid 流程图")
     parser.add_argument("--mode", choices=["mock", "alfworld", "miniwob"], default="mock")
     parser.add_argument("--episodes", type=int, default=1)
-    parser.add_argument("--max-steps", type=int, default=30)
+    parser.add_argument("--max-steps", type=int)
     parser.add_argument("--alfworld-data", default=os.getenv("ALFWORLD_DATA", str(Path.home() / ".cache" / "alfworld")))
     parser.add_argument("--alfworld-config", default=str(Path(__file__).parent / "config" / "alfworld_text.yaml"))
     parser.add_argument("--split", choices=["valid_seen", "valid_unseen"], default="valid_seen")
@@ -26,7 +26,13 @@ def main() -> None:
     parser.add_argument("--task", default="click-test-2", help="MiniWoB task name")
     parser.add_argument("--seed", type=int, default=0, help="MiniWoB initial seed, incremented per episode")
     parser.add_argument("--miniwob-config", type=Path, default=Path(__file__).parent / "config" / "miniwob.yaml")
+    parser.add_argument("--alf-history", type=int, default=24, help="ALFWorld 近期动作窗口")
+    parser.add_argument("--no-alf-memory", action="store_true", help="关闭 ALFWorld 局内结构化记忆")
     args = parser.parse_args()
+    if args.alf_history < 1:
+        parser.error("--alf-history 必须为正整数")
+    if args.max_steps is None:
+        args.max_steps = 80 if args.mode == 'alfworld' else 30
     if args.episodes < 1 or args.max_steps < 1:
         parser.error("--episodes 和 --max-steps 必须大于零")
     if args.mode == "mock" and args.save_hook:
@@ -61,7 +67,15 @@ def main() -> None:
     try:
         hooks = SkillHooks(args.search_hook, args.extract_hook, args.save_hook)
         chooser = choose_first_legal_action if args.mode == "mock" else choose_action_with_deepseek
-        graph = build_graph(environment, hooks, chooser, args.max_steps)
+        reflector = None
+        if args.mode == "alfworld":
+            from policies.reflection import reflect
+            reflector = reflect
+
+            def chooser(state):
+                return choose_action_with_deepseek(dict(state, history_limit=args.alf_history,
+                                                        use_memory=not args.no_alf_memory))
+        graph = build_graph(environment, hooks, chooser, args.max_steps, reflector=reflector)
         for episode in range(1, args.episodes + 1):
             # Two graph nodes run per attempt, plus initialization, retrieval, injection, and finish.
             result = graph.invoke({}, config={"recursion_limit": args.max_steps * 2 + 10})

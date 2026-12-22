@@ -1,0 +1,104 @@
+[
+  {
+    "id": "skill-0001",
+    "name": "Source-object acquisition",
+    "description": "Use when multiple required objects are available at one source location; go to the source and take one target object at a time, returning as needed for additional objects.",
+    "steps": [
+      "Navigate to the known source location.",
+      "Take one required target object from that location.",
+      "After delivering it, return to the same source if another required object remains."
+    ],
+    "source_steps": [
+      1,
+      2,
+      5,
+      6
+    ],
+    "source_task": "put two alarmclock in dresser.",
+    "evidence": [
+      {
+        "step": 1,
+        "action": {
+          "tool": "execute",
+          "command": "go to desk 1"
+        },
+        "feedback": "You arrive at desk 1. On the desk 1, you see a alarmclock 3, a alarmclock 2, a alarmclock 1, a book 1, a bowl 2, a bowl 1, a cd 2, a creditcard 1, and a pen 2."
+      },
+      {
+        "step": 2,
+        "action": {
+          "tool": "execute",
+          "command": "take alarmclock 1 from desk 1"
+        },
+        "feedback": "You pick up the alarmclock 1 from the desk 1."
+      },
+      {
+        "step": 5,
+        "action": {
+          "tool": "execute",
+          "command": "go to desk 1"
+        },
+        "feedback": "You arrive at desk 1. On the desk 1, you see a alarmclock 3, a alarmclock 2, a book 1, a bowl 2, a bowl 1, a cd 2, a creditcard 1, and a pen 2."
+      },
+      {
+        "step": 6,
+        "action": {
+          "tool": "execute",
+          "command": "take alarmclock 2 from desk 1"
+        },
+        "feedback": "You pick up the alarmclock 2 from the desk 1."
+      }
+    ]
+  },
+  {
+    "id": "skill-0002",
+    "name": "Destination delivery and progress",
+    "description": "Use when carrying a required object to a designated destination and more than one object must ultimately be placed there.",
+    "steps": [
+      "Navigate to the designated destination while carrying the object.",
+      "Move the carried object to the destination.",
+      "Repeat acquisition and delivery until the required number of objects has been placed."
+    ],
+    "source_steps": [
+      3,
+      4,
+      7,
+      8
+    ],
+    "source_task": "put two alarmclock in dresser.",
+    "evidence": [
+      {
+        "step": 3,
+        "action": {
+          "tool": "execute",
+          "command": "go to dresser 1"
+        },
+        "feedback": "You arrive at dresser 1. On the dresser 1, you see a cd 3, a cellphone 1, and a desklamp 1."
+      },
+      {
+        "step": 4,
+        "action": {
+          "tool": "execute",
+          "command": "move alarmclock 1 to dresser 1"
+        },
+        "feedback": "You move the alarmclock 1 to the dresser 1."
+      },
+      {
+        "step": 7,
+        "action": {
+          "tool": "execute",
+          "command": "go to dresser 1"
+        },
+        "feedback": "You arrive at dresser 1. On the dresser 1, you see a alarmclock 1, a cd 3, a cellphone 1, and a desklamp 1."
+      },
+      {
+        "step": 8,
+        "action": {
+          "tool": "execute",
+          "command": "move alarmclock 2 to dresser 1"
+        },
+        "feedback": "You move the alarmclock 2 to the dresser 1."
+      }
+    ]
+  }
+]

@@ -25,9 +25,9 @@ class RobustnessTests(unittest.TestCase):
     def test_payload(self):
         state = dict(task="test", observation="room", allowed_actions=["look"],
                      agent_context="[]", action_spec=ALFWorldTools(None).action_spec(),
-                     trace=[dict(action="look", feedback="room", valid=True)] * 20)
+                     trace=[dict(action="look", feedback="room", valid=True)] * 30)
         payload = decision_payload(state)
-        self.assertEqual(len(payload["history"]), 12)
+        self.assertEqual(len(payload["history"]), 24)
         self.assertEqual(payload["history"][0]["feedback"], "room")
         self.assertIn("action", payload["action_spec"]["format"])
         state.update(observation='{"dom_elements":[]}', action_spec={"tools":[{"name":"click"}]})

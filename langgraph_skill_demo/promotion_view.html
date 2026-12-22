@@ -1,0 +1,42 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>ALFWorld · 技能晋升分析</title>
+<style>
+*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:30px 4%;font:15px/1.6 system-ui,sans-serif;color:#182e40;background:#f3f6fa}
+header,nav,.pair{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+a,small{color:#236477}h1{font-size:26px;margin:6px 0}h2{font-size:19px;margin:0 0 12px}
+section,article{background:white;padding:20px;border:1px solid #dbe3eb;border-radius:12px;margin:14px 0;overflow:auto}
+article{flex:1;min-width:230px;margin:0}strong{font-size:23px;color:#116a60}p{margin:6px 0;color:#4a6073}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid #e2e9ed}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:#577083;background:#f5f8fb}
+button,select{padding:10px 16px;font:inherit;border:1px solid #d1e0e7;background:white;border-radius:8px;cursor:pointer}
+button.active{background:#174960;color:white}nav{justify-content:flex-start;margin:22px 0 10px}
+.bar{background:#e7eef2;position:relative;height:13px;border-radius:6px;overflow:hidden;margin:14px 0}
+.bar b{display:block;height:100%;background:#168c82}.bar:after{content:'';position:absolute;left:90%;top:0;height:100%;border-left:3px solid #17354d}
+summary{cursor:pointer;color:#236477}details{margin-top:16px}.pair{align-items:stretch}li{overflow-wrap:anywhere}ol{padding-left:24px}small{letter-spacing:.06em}
+</style>
+<header><div><small>ALFWORLD &nbsp; / &nbsp; EVOLUTION V2</small><h1>技能晋升分析</h1></div><div><a href="README.md">实验说明</a>　<a href="comparison.csv">选拔结果</a>　<a href="runs.csv">运行明细</a></div></header>
+<p id=info></p><section><h2>原任务复测 · 同一场景配对比较</h2><div id=overview></div></section>
+<nav id=tabs></nav><section id=detail></section>
+<section><header><h2>动作与原始日志</h2><select id=pick aria-label="运行场景"></select></header><p id=task></p><div class=pair id=trace></div></section>
+<script>
+const report=__PAYLOAD__;
+const $=id=>document.getElementById(id), label=v=>report.labels[v], num=n=>n.toLocaleString('en-US'), pct=n=>(100*n).toFixed(1)+'%', esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const find=(d,v,p='test')=>d.stats.find(r=>r.phase===p&&r.version===v);
+$('info').textContent='deepseek-flash · 24 步历史 · 结构化记忆 · 80 步上限　｜　新增 '+report.count+' 对验证，共 '+num(report.extra)+' Token';
+let rows=Object.values(report.data).map(d=>[d.name,...[d.old,d.new].flatMap(v=>{let r=find(d,v);return [label(v)+(r.success?' ✓':' ×'),r.step_count,num(r.tokens)]})]);
+rows.push(['总计',...Object.values(report.totals).flatMap(t=>[t.success+'/3 成功',t.steps,num(t.tokens)])]);
+$('overview').innerHTML=table(['任务','旧规则','步数','Token','新规则','步数','Token'],rows)+'<p>同一任务选中同一版本时共用一次运行。复测成本不含新增选拔开销。每种版本每例仅测一次。</p>';
+function show(k){
+ const d=report.data[k],q=d.decision,c=d.candidate;
+ for(const b of $('tabs').children)b.className=b.value===k?'active':'';
+ const evidence=q.evidence.map((e,i)=>{let p='extra'+(i+1),a=find(d,'parent',p),b=find(d,c,p);return [i+1+' · '+esc(a.task),a.step_count+' → '+b.step_count,num(a.tokens)+' → '+num(b.tokens),[a,b].map(x=>x.hit?'是':'否').join(' / '),e.outcome]});
+ $('detail').innerHTML='<h2>'+label(c)+' 对原版　·　'+q.status+'</h2><strong>'+pct(q.probability)+'</strong>　非中性配对中，胜率超过一半的后验概率<div class=bar><b style="width:'+pct(q.probability)+'"></b></div><p>首批 3 对 '+pct(d.first.probability)+'　｜　最终 '+q.wins+' 胜 '+q.losses+' 负 '+(evidence.length-q.wins-q.losses)+' 中性　｜　晋升线 90%</p>'+table(['新增验证场景','步数','Token','召回','结果'],evidence)+'<p>原版 → 挑战者。两者均未召回时，按覆盖要求否决；该场景无法识别技能内容差异。</p><details><summary>查看判定方法和技能原文</summary><p>Beta(1,1) 先验。共同成功时按步数和 Token 各占一半计相对节省，达到 ±5% 计胜负。挽救计胜，未命中或退化直接否决。晋升还需挽救或共同成功总成本节省至少 5%。</p>'+['parent',c].map(v=>'<b>'+label(v)+'</b><p>'+esc(d.skills[v].description)+'</p><ol>'+d.skills[v].steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>').join('')+'</details>';
+ $('pick').innerHTML='<option value=test>最终复测</option>'+evidence.map((_,i)=>'<option value=extra'+(i+1)+'>新增验证 '+(i+1)+'</option>').join('');
+ $('pick').onchange=()=>{
+ let p=$('pick').value;$('task').textContent=find(d,c,p).task;
+ $('trace').innerHTML=['parent',c].map(v=>{const r=find(d,v);return '<article><b>'+label(v)+' · '+(r.success?'成功':'失败')+' · '+(r.hit?'已召回':'未召回')+'</b><p>'+r.step_count+' 步 · '+num(r.tokens)+' Token · '+r.seconds.toFixed(1)+' 秒</p><a href="'+r.log+'/episode.json">完整轨迹</a>　<a href="'+r.log+'/api.jsonl">API 请求与响应</a><ol>'+r.actions.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></article>'}).join('')};
+ $('pick').onchange();
+}
+for(const [k,d] of Object.entries(report.data)){let b=document.createElement('button');b.value=k;b.textContent=d.name;b.onclick=()=>show(k);$('tabs').append(b)}show('heat');
+</script></html>

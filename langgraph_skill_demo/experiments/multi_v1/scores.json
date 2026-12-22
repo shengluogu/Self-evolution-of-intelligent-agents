@@ -1,0 +1,38 @@
+{
+  "heat": {
+    "skill-0001": {
+      "success": 0.0,
+      "steps_saved": 3.0,
+      "tokens_saved": 6650.0
+    },
+    "skill-0002": {
+      "success": 0.0,
+      "steps_saved": 1.0,
+      "tokens_saved": -1623.0
+    }
+  },
+  "light": {
+    "skill-0001": {
+      "success": 0.0,
+      "steps_saved": 7.0,
+      "tokens_saved": 19143.5
+    },
+    "skill-0002": {
+      "success": 0.0,
+      "steps_saved": 1.0,
+      "tokens_saved": 4562.5
+    }
+  },
+  "two": {
+    "skill-0001": {
+      "success": 0.0,
+      "steps_saved": -1.0,
+      "tokens_saved": -3782.5
+    },
+    "skill-0002": {
+      "success": 0.0,
+      "steps_saved": 0.0,
+      "tokens_saved": -1337.5
+    }
+  }
+}

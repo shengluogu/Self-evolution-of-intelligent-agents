@@ -1,0 +1,176 @@
+[
+  {
+    "id": "skill-0001",
+    "name": "locate_and_take_target_item",
+    "description": "Use when the required object is not in inventory and must be found in the environment.",
+    "steps": [
+      "Check the current surface and inventory for the target object.",
+      "If absent, visit containers and storage surfaces; open closed containers before inspecting them.",
+      "When the target object is found, take it into inventory."
+    ],
+    "source_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "source_task": "examine the cd with the desklamp.",
+    "evidence": [
+      {
+        "step": 1,
+        "action": {
+          "tool": "execute",
+          "command": "go to desk 1"
+        },
+        "feedback": "You arrive at desk 1. On the desk 1, you see a alarmclock 1, a book 3, a creditcard 3, a creditcard 2, a pencil 3, a pencil 2, and a pencil 1."
+      },
+      {
+        "step": 2,
+        "action": {
+          "tool": "execute",
+          "command": "examine desk 1"
+        },
+        "feedback": "On the desk 1, you see a alarmclock 1, a book 3, a creditcard 3, a creditcard 2, a pencil 3, a pencil 2, and a pencil 1."
+      },
+      {
+        "step": 3,
+        "action": {
+          "tool": "execute",
+          "command": "go to drawer 1"
+        },
+        "feedback": "You arrive at drawer 1. On the drawer 1, you see nothing."
+      },
+      {
+        "step": 4,
+        "action": {
+          "tool": "execute",
+          "command": "inventory"
+        },
+        "feedback": "You are not carrying anything."
+      },
+      {
+        "step": 5,
+        "action": {
+          "tool": "execute",
+          "command": "go to drawer 2"
+        },
+        "feedback": "You arrive at drawer 2. The drawer 2 is closed."
+      },
+      {
+        "step": 6,
+        "action": {
+          "tool": "execute",
+          "command": "open drawer 2"
+        },
+        "feedback": "You open the drawer 2. The drawer 2 is open. In it, you see a creditcard 1."
+      },
+      {
+        "step": 7,
+        "action": {
+          "tool": "execute",
+          "command": "go to drawer 3"
+        },
+        "feedback": "You arrive at drawer 3. The drawer 3 is closed."
+      },
+      {
+        "step": 8,
+        "action": {
+          "tool": "execute",
+          "command": "open drawer 3"
+        },
+        "feedback": "You open the drawer 3. The drawer 3 is open. In it, you see nothing."
+      },
+      {
+        "step": 9,
+        "action": {
+          "tool": "execute",
+          "command": "go to shelf 1"
+        },
+        "feedback": "You arrive at shelf 1. On the shelf 1, you see a cellphone 1."
+      },
+      {
+        "step": 10,
+        "action": {
+          "tool": "execute",
+          "command": "go to shelf 2"
+        },
+        "feedback": "You arrive at shelf 2. On the shelf 2, you see a bowl 2, and a keychain 1."
+      },
+      {
+        "step": 11,
+        "action": {
+          "tool": "execute",
+          "command": "go to shelf 3"
+        },
+        "feedback": "You arrive at shelf 3. On the shelf 3, you see a cd 1."
+      },
+      {
+        "step": 12,
+        "action": {
+          "tool": "execute",
+          "command": "take cd 1 from shelf 3"
+        },
+        "feedback": "You pick up the cd 1 from the shelf 3."
+      }
+    ]
+  },
+  {
+    "id": "skill-0002",
+    "name": "find_and_activate_required_tool",
+    "description": "Use when the task requires a specific tool or appliance that has not yet been located.",
+    "steps": [
+      "After acquiring the target object, continue checking remaining furniture surfaces for the required tool.",
+      "Move to the tool's location once it is found.",
+      "Use or activate the tool."
+    ],
+    "source_steps": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "source_task": "examine the cd with the desklamp.",
+    "evidence": [
+      {
+        "step": 20,
+        "action": {
+          "tool": "execute",
+          "command": "go to sidetable 1"
+        },
+        "feedback": "You arrive at sidetable 1. On the sidetable 1, you see a bowl 1."
+      },
+      {
+        "step": 21,
+        "action": {
+          "tool": "execute",
+          "command": "go to bed 1"
+        },
+        "feedback": "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 1, a pillow 1, and a teddybear 1."
+      },
+      {
+        "step": 22,
+        "action": {
+          "tool": "execute",
+          "command": "go to sidetable 2"
+        },
+        "feedback": "You arrive at sidetable 2. On the sidetable 2, you see a book 2, a desklamp 1, and a pen 1."
+      },
+      {
+        "step": 23,
+        "action": {
+          "tool": "execute",
+          "command": "use desklamp 1"
+        },
+        "feedback": "You turn on the desklamp 1."
+      }
+    ]
+  }
+]

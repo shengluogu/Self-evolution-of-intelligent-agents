@@ -22,7 +22,13 @@ def decision_payload(state):
         spec["format"] = {"action": spec["format"]}
     web = any(t["name"] == "click" for t in spec.get("tools", []))
     history = []
-    for item in state["trace"][-12:]:
+    alfworld = any(t["name"] == "execute" for t in spec.get("tools", [])) and not web
+    window = state.get("history_limit", 24) if alfworld else 12
+    extra = {}
+    if alfworld and state.get("use_memory", True):
+        from policies.alfworld_memory import build_memory
+        extra["episode_memory"] = build_memory(state["trace"], state["allowed_actions"])
+    for item in state["trace"][-window:]:
         entry = {"action": item["action"], "valid": item["valid"]}
         if not web or not item["valid"]:
             entry["feedback"] = item["feedback"][:512]
@@ -30,7 +36,10 @@ def decision_payload(state):
     observation = state["observation"]
     if web:
         observation = json.loads(observation)
-    return {"task": state["task"], "observation": observation,
+    advice = [e["lessons"] for e in state.get("reflections", []) if "lessons" in e]
+    if state.get("stall_warning"):
+        advice.append([state["stall_warning"]])
+    return {**extra, **({"reflection_advice":advice} if advice else {}), "task": state["task"], "observation": observation,
             "allowed_actions": state["allowed_actions"], "action_spec": spec,
             "skills": json.loads(state["agent_context"]), "history": history}
 
@@ -50,5 +59,3 @@ def choose_action_with_deepseek(state: dict[str, Any]) -> Action:
 def choose_first_legal_action(state: dict[str, Any]) -> Action:
     """Deterministic chooser for fixtures with enumerated text actions."""
     return state["allowed_actions"][0]
-
-

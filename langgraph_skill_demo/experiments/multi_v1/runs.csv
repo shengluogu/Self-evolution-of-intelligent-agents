@@ -1,0 +1,16 @@
+family,arm,task_id,task,success,status,step_count,tokens,seconds,retrieved_skill_ids
+heat,none,trial_T20190907_083346_800823,put a hot cup in cabinet.,True,success,14,18225,32.497816537999995,[]
+heat,A,trial_T20190907_083346_800823,put a hot cup in cabinet.,True,success,10,12660,20.745252228,['skill-0001']
+heat,B,trial_T20190907_083346_800823,put a hot cup in cabinet.,True,success,12,20933,44.75677255299999,['skill-0002']
+heat,AB,trial_T20190907_083346_800823,put a hot cup in cabinet.,True,success,10,13198,17.32265308800001,"['skill-0001', 'skill-0002']"
+heat,auto,trial_T20190907_083346_800823,put a hot cup in cabinet.,True,success,13,22660,43.139565234,"['skill-0001', 'skill-0002']"
+light,none,trial_T20190908_020029_636862,examine the book with the desklamp.,True,success,20,41066,85.194779071,[]
+light,A,trial_T20190908_020029_636862,examine the book with the desklamp.,True,success,15,23349,35.041569065000004,['skill-0001']
+light,B,trial_T20190908_020029_636862,examine the book with the desklamp.,True,success,21,37930,60.981898769,['skill-0002']
+light,AB,trial_T20190908_020029_636862,examine the book with the desklamp.,True,success,12,17360,25.27046679099999,"['skill-0001', 'skill-0002']"
+light,auto,trial_T20190908_020029_636862,examine the book with the desklamp.,True,success,16,26183,33.42820422400001,"['skill-0001', 'skill-0002']"
+two,none,trial_T20190907_050942_897916,put two cd in safe.,True,success,23,33960,38.11638817100001,[]
+two,A,trial_T20190907_050942_897916,put two cd in safe.,True,success,25,40098,39.538184177000005,['skill-0001']
+two,B,trial_T20190907_050942_897916,put two cd in safe.,True,success,24,37653,36.33475656599998,['skill-0002']
+two,AB,trial_T20190907_050942_897916,put two cd in safe.,True,success,24,39080,35.81654672500002,"['skill-0001', 'skill-0002']"
+two,auto,trial_T20190907_050942_897916,put two cd in safe.,True,success,25,42232,42.40667305900001,"['skill-0001', 'skill-0002']"

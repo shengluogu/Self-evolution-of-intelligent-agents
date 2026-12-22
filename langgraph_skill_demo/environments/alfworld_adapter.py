@@ -20,7 +20,9 @@ def _task_from_observation(observation: str) -> str:
 class ALFWorldAdapter:
     """Expose only observations and legal actions; never pass raw infos to an LLM."""
 
-    def __init__(self, config_path: str | Path, data_dir: str | Path, split: str = "valid_seen"):
+    def __init__(self, config_path: str | Path, data_dir: str | Path, split: str = "valid_seen",
+                 *, family: str | None = None, exclude_object: str | None = None,
+                 trial_id: str | None = None):
         if split not in {"valid_seen", "valid_unseen"}:
             raise ValueError("split 必须是 valid_seen 或 valid_unseen，以隔离训练专家计划")
         data_dir = Path(data_dir).expanduser().resolve()
@@ -46,6 +48,22 @@ class ALFWorldAdapter:
         config["logic"]["grammar"] = str(data_dir / "logic" / "alfred.twl2")
         train_eval = "eval_in_distribution" if split == "valid_seen" else "eval_out_of_distribution"
         official = get_environment("AlfredTWEnv")(config, train_eval=train_eval)
+        if trial_id:
+            selected = [f for f in official.game_files if Path(f).parent.name == trial_id]
+            if len(selected) != 1:
+                raise ValueError(f"Expected one instance of {trial_id}")
+            official.game_files = selected
+            official.num_games = 1
+            self.game = Path(selected[0]).parent.parent.name
+        elif family:
+            matches = sorted(f for f in official.game_files
+                             if Path(f).parent.parent.name.startswith(family + "-")
+                             and Path(f).parent.parent.name.split("-")[1] != exclude_object)
+            if not matches:
+                raise ValueError(f"No matching game for {family} in {split}")
+            official.game_files = matches[:1]
+            official.num_games = 1
+            self.game = Path(matches[0]).parent.parent.name
         if not official.game_files:
             raise RuntimeError(f"ALFWorld 在 {split} 中未找到可运行游戏，请检查下载数据")
         self._env = official.init_env(batch_size=1)
