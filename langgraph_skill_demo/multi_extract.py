@@ -11,12 +11,17 @@ class Part(BaseModel):
 class Parts(BaseModel):
     skills: list[Part] = Field(max_length=4)
 
-def extract_skills(task,trace):
+def extract_skills(task,trace,*,feedback=None):
     events={t["step"]:t for t in trace if t.get("valid") and not t.get("environment_error")
             and t.get("action") and t.get("feedback") and t.get("step")}
     if not events or not task.strip():
         return []
     data=dict(task=task,trace=[[i,t["action"],str(t["feedback"])[:300]] for i,t in events.items()])
+    if feedback:
+        data["previous_validation"]=feedback
+        data["revision_request"]=(
+            "Repair weak or rejected rules using valid evidence. Compress redundant actions. "
+            "Preserve the name when revising an existing subskill. Never copy scene IDs.")
     result=deepseek_json(
         'Extract distinct reusable subskills from successful agent data. Return JSON '
         '{"skills":[{"name":"...","description":"when applicable","steps":["..."],"source_steps":[1,2]}]}. '

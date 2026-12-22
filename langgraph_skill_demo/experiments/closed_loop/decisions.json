@@ -1,0 +1,998 @@
+{
+  "heat": {
+    "3": {
+      "quality": {
+        "skill-0001": -0.006973147061207235,
+        "skill-0002": 0.09059896810048802
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 0.0,
+            "tokens_saved": -3077.5
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": 1.0,
+            "tokens_saved": 3184.5
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 4.5,
+            "tokens_saved": 12451.5
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": 8.5,
+            "tokens_saved": 18472.5
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -1.0,
+            "tokens_saved": -5112.5
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": -6.0,
+            "tokens_saved": -23301.5
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.3125,
+            "wins": 1,
+            "losses": 2,
+            "status": "补测",
+            "gain": 0.021475766523672557,
+            "evidence": [
+              {
+                "id": "trial_T20190908_001247_096796",
+                "saving": -2.1556643503895554,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190909_082320_103350",
+                "saving": 0.6226487130778113,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_011341_436523",
+                "saving": -0.08852726894254781,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": false
+        },
+        {
+          "ids": [
+            "skill-0002"
+          ],
+          "gate": {
+            "probability": 0.3125,
+            "wins": 1,
+            "losses": 2,
+            "status": "补测",
+            "gain": -0.002485220802076693,
+            "evidence": [
+              {
+                "id": "trial_T20190908_001247_096796",
+                "saving": -1.7635160033691304,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190909_082320_103350",
+                "saving": 0.7527905042152444,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_011341_436523",
+                "saving": -0.3181010616153206,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": true
+        },
+        {
+          "ids": [
+            "skill-0001",
+            "skill-0002"
+          ],
+          "gate": {
+            "probability": 0.6875,
+            "wins": 2,
+            "losses": 1,
+            "status": "补测",
+            "gain": 0.06285612798699414,
+            "evidence": [
+              {
+                "id": "trial_T20190908_001247_096796",
+                "saving": 0.0681327647925879,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_082320_103350",
+                "saving": 0.5287058765101005,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_011341_436523",
+                "saving": -0.34596117818484595,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": false
+        }
+      ],
+      "selected": []
+    },
+    "5": {
+      "quality": {
+        "skill-0001": -0.018183325140862128,
+        "skill-0002": 0.09419352647558832
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 0.0,
+            "tokens_saved": -3077.5
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": 1.0,
+            "tokens_saved": 3184.5
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 4.5,
+            "tokens_saved": 12451.5
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": 8.5,
+            "tokens_saved": 18472.5
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -1.0,
+            "tokens_saved": -5112.5
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": -6.0,
+            "tokens_saved": -23301.5
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": null,
+            "tokens_saved": null
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": null,
+            "tokens_saved": null
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -1.0,
+            "tokens_saved": -19054.5
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": 9.0,
+            "tokens_saved": 38369.5
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.1875,
+            "wins": 1,
+            "losses": 3,
+            "status": "暂缓",
+            "gain": -0.06416120094297106,
+            "evidence": [
+              {
+                "id": "trial_T20190908_001247_096796",
+                "saving": -2.1556643503895554,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190909_082320_103350",
+                "saving": 0.6226487130778113,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_011341_436523",
+                "saving": -0.08852726894254781,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190907_173251_960848",
+                "saving": -0.22364539816684492,
+                "outcome": "均失败"
+              },
+              {
+                "id": "trial_T20190908_122951_021026",
+                "saving": -0.13861931483531054,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": false
+        },
+        {
+          "ids": [
+            "skill-0002"
+          ],
+          "gate": {
+            "probability": 0.5,
+            "wins": 2,
+            "losses": 2,
+            "status": "暂缓",
+            "gain": 0.06795222151174474,
+            "evidence": [
+              {
+                "id": "trial_T20190908_001247_096796",
+                "saving": -1.7635160033691304,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190909_082320_103350",
+                "saving": 0.7527905042152444,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_011341_436523",
+                "saving": -0.3181010616153206,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190907_173251_960848",
+                "saving": -0.0645920966171527,
+                "outcome": "均失败"
+              },
+              {
+                "id": "trial_T20190908_122951_021026",
+                "saving": 0.13054859776185568,
+                "outcome": "节省"
+              }
+            ]
+          },
+          "positive": true
+        },
+        {
+          "ids": [
+            "skill-0001",
+            "skill-0002"
+          ],
+          "gate": {
+            "probability": 0.8125,
+            "wins": 3,
+            "losses": 1,
+            "status": "暂缓",
+            "gain": 0.09853737701678722,
+            "evidence": [
+              {
+                "id": "trial_T20190908_001247_096796",
+                "saving": 0.0681327647925879,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_082320_103350",
+                "saving": 0.5287058765101005,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_011341_436523",
+                "saving": -0.34596117818484595,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190907_173251_960848",
+                "saving": -0.2843045090242837,
+                "outcome": "均失败"
+              },
+              {
+                "id": "trial_T20190908_122951_021026",
+                "saving": 0.12917354355578858,
+                "outcome": "节省"
+              }
+            ]
+          },
+          "positive": false
+        }
+      ],
+      "selected": []
+    }
+  },
+  "light": {
+    "3": {
+      "quality": {
+        "skill-0001": -3.6684323701414256,
+        "skill-0002": 1.202291782505615
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -25.0,
+            "tokens_saved": -61385.5
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": 4.0,
+            "tokens_saved": 25655.5
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -2.0,
+            "tokens_saved": -2128.0
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": -2.0,
+            "tokens_saved": -708.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -1.5,
+            "tokens_saved": -5164.0
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": 2.5,
+            "tokens_saved": 6453.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.3125,
+            "wins": 1,
+            "losses": 2,
+            "status": "补测",
+            "gain": -2.433031149887533,
+            "evidence": [
+              {
+                "id": "trial_T20190906_202601_548273",
+                "saving": -14.169351018474657,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190908_230702_962704",
+                "saving": 0.2566617137196632,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_150916_682139",
+                "saving": -0.26914771676834914,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": false
+        },
+        {
+          "ids": [
+            "skill-0002"
+          ],
+          "gate": {
+            "probability": 0.6875,
+            "wins": 2,
+            "losses": 1,
+            "status": "补测",
+            "gain": 0.24292822575148254,
+            "evidence": [
+              {
+                "id": "trial_T20190906_202601_548273",
+                "saving": -0.23632164850781612,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190908_230702_962704",
+                "saving": 0.32699356116889544,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_150916_682139",
+                "saving": 0.33966352375670184,
+                "outcome": "节省"
+              }
+            ]
+          },
+          "positive": true
+        },
+        {
+          "ids": [
+            "skill-0001",
+            "skill-0002"
+          ],
+          "gate": {
+            "probability": 0.3125,
+            "wins": 1,
+            "losses": 2,
+            "status": "补测",
+            "gain": -1.3410980846568057,
+            "evidence": [
+              {
+                "id": "trial_T20190906_202601_548273",
+                "saving": -6.856406916153482,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190908_230702_962704",
+                "saving": -0.6404655770183258,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190909_150916_682139",
+                "saving": 0.09845073026437423,
+                "outcome": "节省"
+              }
+            ]
+          },
+          "positive": false
+        }
+      ],
+      "selected": []
+    },
+    "5": {
+      "quality": {
+        "skill-0001": -2.6011908237118972,
+        "skill-0002": 0.3688641616105862
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -25.0,
+            "tokens_saved": -61385.5
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": 4.0,
+            "tokens_saved": 25655.5
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -2.0,
+            "tokens_saved": -2128.0
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": -2.0,
+            "tokens_saved": -708.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -1.5,
+            "tokens_saved": -5164.0
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": 2.5,
+            "tokens_saved": 6453.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -2.0,
+            "tokens_saved": -10199.5
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": -2.0,
+            "tokens_saved": -9129.5
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -3.0,
+            "tokens_saved": -4157.0
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": -3.0,
+            "tokens_saved": -3203.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.34375,
+            "wins": 2,
+            "losses": 3,
+            "status": "暂缓",
+            "gain": -1.6697293464796479,
+            "evidence": [
+              {
+                "id": "trial_T20190906_202601_548273",
+                "saving": -14.169351018474657,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190908_230702_962704",
+                "saving": 0.2566617137196632,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_150916_682139",
+                "saving": -0.26914771676834914,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190907_150418_457594",
+                "saving": 0.1388080914920342,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_193045_208933",
+                "saving": -0.4535155768993966,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": false
+        },
+        {
+          "ids": [
+            "skill-0002"
+          ],
+          "gate": {
+            "probability": 0.65625,
+            "wins": 3,
+            "losses": 2,
+            "status": "暂缓",
+            "gain": 0.19592185752213276,
+            "evidence": [
+              {
+                "id": "trial_T20190906_202601_548273",
+                "saving": -0.23632164850781612,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190908_230702_962704",
+                "saving": 0.32699356116889544,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_150916_682139",
+                "saving": 0.33966352375670184,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190907_150418_457594",
+                "saving": 0.20070073378726772,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_193045_208933",
+                "saving": -0.2773057505233345,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": true
+        },
+        {
+          "ids": [
+            "skill-0001",
+            "skill-0002"
+          ],
+          "gate": {
+            "probability": 0.109375,
+            "wins": 1,
+            "losses": 4,
+            "status": "暂缓",
+            "gain": -1.4155879025512625,
+            "evidence": [
+              {
+                "id": "trial_T20190906_202601_548273",
+                "saving": -6.856406916153482,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190908_230702_962704",
+                "saving": -0.6404655770183258,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190909_150916_682139",
+                "saving": 0.09845073026437423,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190907_150418_457594",
+                "saving": -1.4037730548026706,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190909_193045_208933",
+                "saving": -2.3594384927964533,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": false
+        }
+      ],
+      "selected": []
+    }
+  },
+  "two": {
+    "3": {
+      "quality": {
+        "skill-0001": 0.09694586965500629,
+        "skill-0002": 0.0001315518523170208
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 1.5,
+            "tokens_saved": 3023.0
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": -0.5,
+            "tokens_saved": -4563.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 3.0,
+            "tokens_saved": 4468.5
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": 2.0,
+            "tokens_saved": 2345.5
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 0.0,
+            "tokens_saved": -2416.0
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": 0.0,
+            "tokens_saved": -2141.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.75,
+            "wins": 1,
+            "losses": 0,
+            "status": "补测",
+            "gain": 0.04717206859091605,
+            "evidence": [
+              {
+                "id": "trial_T20190907_144556_144188",
+                "saving": 0.02677884176000489,
+                "outcome": "持平"
+              },
+              {
+                "id": "trial_T20190907_201917_045715",
+                "saving": 0.12992891303640564,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190907_182211_592010",
+                "saving": 0.014058235041751854,
+                "outcome": "持平"
+              }
+            ]
+          },
+          "positive": true
+        },
+        {
+          "ids": [
+            "skill-0002"
+          ],
+          "gate": {
+            "probability": 0.25,
+            "wins": 0,
+            "losses": 1,
+            "status": "补测",
+            "gain": -0.044965003231528744,
+            "evidence": [
+              {
+                "id": "trial_T20190907_144556_144188",
+                "saving": -0.17221584735522,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190907_201917_045715",
+                "saving": 0.03377850798711646,
+                "outcome": "持平"
+              },
+              {
+                "id": "trial_T20190907_182211_592010",
+                "saving": 0.018760375798198115,
+                "outcome": "持平"
+              }
+            ]
+          },
+          "positive": true
+        },
+        {
+          "ids": [
+            "skill-0001",
+            "skill-0002"
+          ],
+          "gate": {
+            "probability": 0.5,
+            "wins": 1,
+            "losses": 1,
+            "status": "补测",
+            "gain": 0.05947525474072135,
+            "evidence": [
+              {
+                "id": "trial_T20190907_144556_144188",
+                "saving": -0.0033967322318917414,
+                "outcome": "持平"
+              },
+              {
+                "id": "trial_T20190907_201917_045715",
+                "saving": 0.3725477437615903,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190907_182211_592010",
+                "saving": -0.0779187470077285,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": true
+        }
+      ],
+      "selected": []
+    },
+    "5": {
+      "quality": {
+        "skill-0001": 0.03909840080701295,
+        "skill-0002": -0.02238216789639233
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 1.5,
+            "tokens_saved": 3023.0
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": -0.5,
+            "tokens_saved": -4563.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 3.0,
+            "tokens_saved": 4468.5
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": 2.0,
+            "tokens_saved": 2345.5
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 0.0,
+            "tokens_saved": -2416.0
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": 0.0,
+            "tokens_saved": -2141.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -1.5,
+            "tokens_saved": -3152.0
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": 0.5,
+            "tokens_saved": -932.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 1.5,
+            "tokens_saved": 2761.0
+          },
+          "skill-0002": {
+            "success": 0.0,
+            "steps_saved": -0.5,
+            "tokens_saved": -5626.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.5,
+            "wins": 1,
+            "losses": 1,
+            "status": "暂缓",
+            "gain": 0.005054320311750571,
+            "evidence": [
+              {
+                "id": "trial_T20190907_144556_144188",
+                "saving": 0.02677884176000489,
+                "outcome": "持平"
+              },
+              {
+                "id": "trial_T20190907_201917_045715",
+                "saving": 0.12992891303640564,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190907_182211_592010",
+                "saving": 0.014058235041751854,
+                "outcome": "持平"
+              },
+              {
+                "id": "trial_T20190909_055649_717880",
+                "saving": -0.21395851959777912,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190907_012519_974044",
+                "saving": 0.014451630822415518,
+                "outcome": "持平"
+              }
+            ]
+          },
+          "positive": true
+        },
+        {
+          "ids": [
+            "skill-0002"
+          ],
+          "gate": {
+            "probability": 0.0625,
+            "wins": 0,
+            "losses": 3,
+            "status": "保留",
+            "gain": -0.07703143659697576,
+            "evidence": [
+              {
+                "id": "trial_T20190907_144556_144188",
+                "saving": -0.17221584735522,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190907_201917_045715",
+                "saving": 0.03377850798711646,
+                "outcome": "持平"
+              },
+              {
+                "id": "trial_T20190907_182211_592010",
+                "saving": 0.018760375798198115,
+                "outcome": "持平"
+              },
+              {
+                "id": "trial_T20190909_055649_717880",
+                "saving": -0.05739704405223134,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190907_012519_974044",
+                "saving": -0.15906973483209086,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": false
+        },
+        {
+          "ids": [
+            "skill-0001",
+            "skill-0002"
+          ],
+          "gate": {
+            "probability": 0.3125,
+            "wins": 1,
+            "losses": 2,
+            "status": "暂缓",
+            "gain": 0.006761458816022969,
+            "evidence": [
+              {
+                "id": "trial_T20190907_144556_144188",
+                "saving": -0.0033967322318917414,
+                "outcome": "持平"
+              },
+              {
+                "id": "trial_T20190907_201917_045715",
+                "saving": 0.3725477437615903,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190907_182211_592010",
+                "saving": -0.0779187470077285,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190909_055649_717880",
+                "saving": -0.18496749340485885,
+                "outcome": "增耗"
+              },
+              {
+                "id": "trial_T20190907_012519_974044",
+                "saving": -0.02268360656400814,
+                "outcome": "持平"
+              }
+            ]
+          },
+          "positive": false
+        }
+      ],
+      "selected": []
+    }
+  }
+}

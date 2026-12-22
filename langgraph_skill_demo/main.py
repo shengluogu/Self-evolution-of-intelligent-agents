@@ -28,6 +28,8 @@ def main() -> None:
     parser.add_argument("--miniwob-config", type=Path, default=Path(__file__).parent / "config" / "miniwob.yaml")
     parser.add_argument("--alf-history", type=int, default=24, help="ALFWorld 近期动作窗口")
     parser.add_argument("--no-alf-memory", action="store_true", help="关闭 ALFWorld 局内结构化记忆")
+    parser.add_argument("--evolve", action="store_true", help="ALFWorld 自动验证和晋升")
+    parser.add_argument("--trial-id", help="指定自动进化的 ALFWorld 场景")
     args = parser.parse_args()
     if args.alf_history < 1:
         parser.error("--alf-history 必须为正整数")
@@ -38,6 +40,12 @@ def main() -> None:
     if args.mode == "mock" and args.save_hook:
         parser.error("模拟模式不可连接正式 save_skill；请用真实 ALFWorld 任务保存 Skill")
 
+    if args.evolve:
+        if args.mode != "alfworld" or args.search_hook or args.extract_hook or args.save_hook or args.graph:
+            parser.error("--evolve 使用内置 ALFWorld 钩子")
+        from closed_loop import daily
+        daily(args)
+        return
     if args.skills_dir:
         from skill_tools import store
         store.configure(args.skills_dir)
