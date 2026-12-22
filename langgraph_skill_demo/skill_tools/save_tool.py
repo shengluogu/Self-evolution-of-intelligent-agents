@@ -6,6 +6,7 @@ from pydantic import ValidationError
 
 from llm import deepseek_json
 from skill_tools import store
+from skill_tools.index import candidates, SAVE_K
 from skill_tools.registry import tool
 from skill_tools.schemas import SaveInput, SaveOutput, Skill, SkillCandidate
 
@@ -28,7 +29,7 @@ def save_skill(candidate: dict) -> dict:
     except ValidationError as exc:
         raise ValueError(f"candidate 不符合 SkillCandidate 结构: {exc}") from exc
 
-    library = store.load_all()
+    library = candidates(f"{draft.name} {draft.description}", SAVE_K)
     if not library:
         saved = store.save(Skill(id=store.next_id(), **draft.model_dump()))
         return {"action": "created", "id": saved.stem}
