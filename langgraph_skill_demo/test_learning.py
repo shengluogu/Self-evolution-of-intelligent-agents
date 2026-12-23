@@ -9,6 +9,81 @@ from skill_tools.schemas import Skill
 
 
 class LearningTests(unittest.TestCase):
+    def test_graph_passes_skill_guidance_without_private_metadata(self):
+        import json
+        from core.runner import build_graph
+        from environments.mock import MockEnvironment
+        from policies.llm_policy import choose_first_legal_action
+        from skill_hooks import SkillHooks
+
+        visible = dict(id="skill-0001", name="take", description="Pick up an object",
+                       steps=["take object from shelf"], preconditions="Object visible",
+                       effects="Object held", success_criteria="Check inventory",
+                       recovery_rules=["Open the container first"])
+        hooks = SkillHooks()
+        hooks.search = lambda task: [dict(visible, evidence=[1], loop_score=1, usage={})]
+        graph = build_graph(MockEnvironment(), hooks, choose_first_legal_action)
+        self.assertEqual(json.loads(graph.invoke({})["agent_context"]), [visible])
+
+    def test_verified_operation_gets_a_slot_only_after_screening(self):
+        from loop_support import screen
+        drafts = [dict(name=name, evidence=[{}]) for name in ("take", "move", "heat", "cool")]
+        for draft in drafts[2:]:
+            draft["evidence"][0]["changes"] = {"last_operations": {"egg 1": draft["name"]}}
+        grades = [dict(score=s) for s in (.95, .9, .8, .55)]
+        with TemporaryDirectory() as tmp, patch("loop_support.review", return_value={}), \
+                patch("loop_support.assess", side_effect=grades):
+            results = screen(Path(tmp), {"task_id": "trial"}, drafts)
+        self.assertEqual([item["name"] for item in results], ["heat", "take", "move"])
+
+    def test_cumulative_replay_rejects_joint_removal(self):
+        from loop_support import deletion_probes
+        rows = [dict(step=i, observation="room", action="look", feedback="room", valid=True)
+                for i in (1, 2)]
+        source = dict(trace=rows, task_id="scene")
+        opts = dict(config="config", data="data", split="valid_seen")
+        with TemporaryDirectory() as tmp, patch("environments.alfworld_adapter.ALFWorldAdapter"), \
+                patch("evolution.replay") as replay:
+            replay.side_effect = [
+                dict(success=True),
+                dict(success=True, trace=[dict(step=2, observation="confirmed")]),
+                dict(success=False, trace=[]),
+            ]
+            kept = deletion_probes(Path(tmp), source, opts)
+        self.assertEqual(replay.call_args.args[2], [1, 2])
+        self.assertEqual([r["step"] for r in kept], [2])
+        self.assertEqual(kept[0]["feedback"], "confirmed")
+        self.assertEqual(rows[1]["feedback"], "room")
+
+    def test_effect_evidence_and_policy_fields(self):
+        from multi_extract import Parts, extract_skills
+        from loop_support import public_skill
+        from closed_loop import review_drafts
+        part = dict(name="heat", description="heat held food", steps=["heat held item"],
+                    source_steps=[7], preconditions="holding food", effects="hot food",
+                    success_criteria="environment confirms heat")
+        trace = [dict(step=7, valid=True, action="heat egg 1 with microwave 1",
+                      feedback="You heat the egg 1 using the microwave 1.")]
+        with patch("multi_extract.deepseek_json", return_value=Parts(skills=[part])), \
+                patch("skill_tools.extract_tool.candidates", return_value=[]), \
+                patch("closed_loop.candidates", return_value=[]):
+            drafts = review_drafts(extract_skills("heat egg", trace))
+        self.assertEqual(drafts[0]["evidence"][0]["changes"]["last_operations"], {"egg 1":"heat"})
+        visible = public_skill(drafts[0])
+        for key in ("preconditions", "effects", "success_criteria"):
+            self.assertEqual(visible[key], part[key])
+        self.assertNotIn("evidence", visible)
+
+    def test_composite_uses_outer_boundaries_only(self):
+        from skill_tools.save_tool import skill_conditions
+        source = Skill(id="a", name="first", description="first", steps=["take"],
+                       preconditions="empty hands", effects="holding", success_criteria="picked up")
+        end = Skill(id="b", name="last", description="last", steps=["put"],
+                    preconditions="holding", effects="placed", success_criteria="moved")
+        self.assertEqual(skill_conditions(["take", "put"], [end, source]),
+                         dict(preconditions="empty hands", effects="placed", success_criteria="moved"))
+        self.assertEqual(skill_conditions(["take", "unknown"], [end, source]), {})
+
     def test_paired_draft_is_gated_and_survives_ranking(self):
         from closed_loop import failure_path, prepare, publish, ranked, store, write
 

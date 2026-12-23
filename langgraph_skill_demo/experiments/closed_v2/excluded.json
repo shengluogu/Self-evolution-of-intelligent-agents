@@ -1,0 +1,32 @@
+[
+  {
+    "path": "heat/trial_T20190908_070946_578973/1/run2/api.jsonl",
+    "tokens": 40659,
+    "complete": true
+  },
+  {
+    "path": "heat/trial_T20190908_070946_578973/12/run2/api.jsonl",
+    "tokens": 58992,
+    "complete": true
+  },
+  {
+    "path": "heat/trial_T20190908_070946_578973/2/run2/api.jsonl",
+    "tokens": 49555,
+    "complete": false
+  },
+  {
+    "path": "heat/trial_T20190908_070946_578973/none/run2/api.jsonl",
+    "tokens": 78749,
+    "complete": true
+  },
+  {
+    "path": "light/trial_T20190907_074425_330493/1/run1/api.jsonl",
+    "tokens": 42544,
+    "complete": false
+  },
+  {
+    "path": "light/trial_T20190907_074425_330493/none/run1/api.jsonl",
+    "tokens": 25004,
+    "complete": false
+  }
+]

@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Literal, TypedDict
 from langgraph.graph import END, START, StateGraph
-from core.contracts import Action, Environment, Snapshot
+from core.contracts import Action, Environment, Snapshot, public_skill
 from skill_hooks import SkillHooks
 from policies.recovery import blocked, command, learning_trace, recoveries, temperature_correction
 
@@ -94,7 +94,7 @@ def build_graph(environment: Environment, hooks: SkillHooks, chooser: Callable[[
     def inject_skills(state: State) -> dict[str, Any]:
         # Search results can be empty; no artificial skill is created.
         return {"agent_context": json.dumps([
-            {k: v for k, v in skill.items() if k not in ("evidence", "source_steps", "source_task")}
+            public_skill(skill)
             for skill in state["retrieved_skills"]
         ], ensure_ascii=False)}
 

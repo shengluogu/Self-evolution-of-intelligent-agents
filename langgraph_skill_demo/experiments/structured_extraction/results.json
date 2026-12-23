@@ -1,0 +1,613 @@
+{
+  "heat": {
+    "source_id": "trial_T20190909_062333_424779",
+    "original_steps": 21,
+    "old": {
+      "skills": [
+        {
+          "id": "skill-0001",
+          "name": "locate_and_take_target_item",
+          "description": "When the target item is not initially visible, search the environment and pick it up.",
+          "steps": [
+            "If a container is closed, open it to check for the target item.",
+            "If the target item is visible on an accessible surface, take it."
+          ]
+        },
+        {
+          "id": "skill-0002",
+          "name": "heat_item_with_microwave",
+          "description": "When holding the target item and the task requires heating it.",
+          "steps": [
+            "If holding the target item, go to the microwave.",
+            "Heat the held item with the microwave."
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "locate_and_take_target_item",
+          "score": 0.8875000000000001,
+          "metrics": {
+            "generality": 0.75,
+            "economy": 1.0,
+            "completeness": 1.0,
+            "boundary": 0.5,
+            "evidence": 1.0
+          }
+        },
+        {
+          "name": "heat_item_with_microwave",
+          "score": 0.8875000000000001,
+          "metrics": {
+            "generality": 0.75,
+            "economy": 1.0,
+            "completeness": 1.0,
+            "boundary": 0.5,
+            "evidence": 1.0
+          }
+        },
+        {
+          "name": "place_heated_item_in_cabinet",
+          "score": 0.8875000000000001,
+          "metrics": {
+            "generality": 0.75,
+            "economy": 1.0,
+            "completeness": 1.0,
+            "boundary": 0.5,
+            "evidence": 1.0
+          }
+        }
+      ],
+      "test": {
+        "task_id": "trial_T20190907_083346_800823",
+        "task": "put a hot cup in cabinet.",
+        "model": "deepseek-flash",
+        "status": "success",
+        "step_count": 9,
+        "tokens": 11406,
+        "retry_tokens": 0
+      },
+      "holdout": {
+        "task_id": "trial_T20190906_182259_116320",
+        "task": "heat some apple and put it in fridge.",
+        "model": "deepseek-flash",
+        "status": "step_limit",
+        "step_count": 30,
+        "tokens": 69704,
+        "retry_tokens": 0
+      }
+    },
+    "removed": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    "structured": {
+      "skills": [
+        {
+          "id": "skill-0001",
+          "name": "heat_held_target",
+          "description": "when holding the target object near the required appliance",
+          "steps": [
+            "Go to the appliance.",
+            "Heat the held target object with the appliance."
+          ]
+        },
+        {
+          "id": "skill-0002",
+          "name": "acquire_visible_target",
+          "description": "when the target object is visible on a reachable surface",
+          "steps": [
+            "Go to the surface containing the target object.",
+            "Pick up the target object from that surface."
+          ]
+        }
+      ],
+      "test": {
+        "task_id": "trial_T20190907_083346_800823",
+        "task": "put a hot cup in cabinet.",
+        "model": "deepseek-flash",
+        "status": "success",
+        "step_count": 10,
+        "tokens": 12645,
+        "retry_tokens": 0
+      },
+      "holdout": {
+        "task_id": "trial_T20190906_182259_116320",
+        "task": "heat some apple and put it in fridge.",
+        "model": "deepseek-flash",
+        "status": "step_limit",
+        "step_count": 30,
+        "tokens": 66858,
+        "retry_tokens": 0
+      }
+    },
+    "full": {
+      "skills": [
+        {
+          "id": "skill-0001",
+          "name": "heat_held_target",
+          "description": "when holding the target object near the required appliance",
+          "steps": [
+            "Go to the appliance.",
+            "Heat the held target object with the appliance."
+          ],
+          "preconditions": "target object is held and appliance is reachable",
+          "effects": "target object is heated",
+          "success_criteria": "feedback confirms the target object was heated"
+        },
+        {
+          "id": "skill-0002",
+          "name": "acquire_visible_target",
+          "description": "when the target object is visible on a reachable surface",
+          "steps": [
+            "Go to the surface containing the target object.",
+            "Pick up the target object from that surface."
+          ],
+          "preconditions": "target object is visible on a reachable surface",
+          "effects": "target object is held",
+          "success_criteria": "feedback confirms the target object was picked up"
+        }
+      ],
+      "scores": [
+        {
+          "name": "acquire_visible_target",
+          "score": 0.9750000000000001,
+          "metrics": {
+            "generality": 1.0,
+            "economy": 1.0,
+            "completeness": 1.0,
+            "boundary": 0.75,
+            "evidence": 1.0
+          }
+        },
+        {
+          "name": "heat_held_target",
+          "score": 0.9125000000000001,
+          "metrics": {
+            "generality": 0.75,
+            "economy": 1.0,
+            "completeness": 1.0,
+            "boundary": 0.75,
+            "evidence": 1.0
+          }
+        },
+        {
+          "name": "place_held_target",
+          "score": 0.8250000000000001,
+          "metrics": {
+            "generality": 0.5,
+            "economy": 1.0,
+            "completeness": 1.0,
+            "boundary": 0.5,
+            "evidence": 1.0
+          }
+        }
+      ],
+      "test": {
+        "task_id": "trial_T20190907_083346_800823",
+        "task": "put a hot cup in cabinet.",
+        "model": "deepseek-flash",
+        "status": "success",
+        "step_count": 10,
+        "tokens": 13415,
+        "retry_tokens": 0
+      },
+      "holdout": {
+        "task_id": "trial_T20190906_182259_116320",
+        "task": "heat some apple and put it in fridge.",
+        "model": "deepseek-flash",
+        "status": "step_limit",
+        "step_count": 30,
+        "tokens": 72796,
+        "retry_tokens": 0
+      }
+    }
+  },
+  "light": {
+    "source_id": "trial_T20190907_154618_526741",
+    "original_steps": 23,
+    "old": {
+      "skills": [
+        {
+          "id": "skill-0001",
+          "name": "search_and_acquire_target",
+          "description": "When the target object is not visible, search receptacles and acquire it.",
+          "steps": [
+            "Move to candidate receptacles when the target is not visible.",
+            "Open a closed container before inspecting its contents.",
+            "Take the target object once it is found."
+          ]
+        },
+        {
+          "id": "skill-0002",
+          "name": "activate_required_tool",
+          "description": "When the task requires a tool such as a desklamp, keep the target and activate the tool.",
+          "steps": [
+            "Keep the target in inventory and move directly to the required tool without unnecessary drop-and-retrieve detours.",
+            "Use the tool to activate it."
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "search_and_acquire_target",
+          "score": 0.9750000000000001,
+          "metrics": {
+            "generality": 1.0,
+            "economy": 1.0,
+            "completeness": 1.0,
+            "boundary": 0.75,
+            "evidence": 1.0
+          }
+        },
+        {
+          "name": "activate_required_tool",
+          "score": 0.7875000000000001,
+          "metrics": {
+            "generality": 0.5,
+            "economy": 1.0,
+            "completeness": 0.75,
+            "boundary": 0.5,
+            "evidence": 1.0
+          }
+        }
+      ],
+      "test": {
+        "task_id": "trial_T20190908_020029_636862",
+        "task": "examine the book with the desklamp.",
+        "model": "deepseek-flash",
+        "status": "success",
+        "step_count": 25,
+        "tokens": 45155,
+        "retry_tokens": 0
+      },
+      "holdout": {
+        "task_id": "trial_T20190908_222917_366542",
+        "task": "examine the alarmclock with the desklamp.",
+        "model": "deepseek-flash",
+        "status": "success",
+        "step_count": 6,
+        "tokens": 7199,
+        "retry_tokens": 0
+      }
+    },
+    "removed": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        19,
+        20,
+        21
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        14,
+        19,
+        20,
+        21
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        14,
+        15,
+        19,
+        20,
+        21
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        14,
+        15,
+        17,
+        19,
+        20,
+        21
+      ]
+    ],
+    "structured": {
+      "skills": [
+        {
+          "id": "skill-0001",
+          "name": "Enable examination tool",
+          "description": "When the required tool is at another location, carry the held target there and turn the tool on.",
+          "steps": [
+            "Go to the location containing the required tool.",
+            "Turn on the required tool."
+          ]
+        },
+        {
+          "id": "skill-0002",
+          "name": "Acquire target object",
+          "description": "When the target object is located on a container, navigate there and take it.",
+          "steps": [
+            "Navigate to the container holding the target object.",
+            "Take the target object from that container."
+          ]
+        }
+      ],
+      "test": {
+        "task_id": "trial_T20190908_020029_636862",
+        "task": "examine the book with the desklamp.",
+        "model": "deepseek-flash",
+        "status": "success",
+        "step_count": 11,
+        "tokens": 15132,
+        "retry_tokens": 0
+      },
+      "holdout": {
+        "task_id": "trial_T20190908_222917_366542",
+        "task": "examine the alarmclock with the desklamp.",
+        "model": "deepseek-flash",
+        "status": "success",
+        "step_count": 6,
+        "tokens": 7082,
+        "retry_tokens": 0
+      }
+    },
+    "full": {
+      "skills": [
+        {
+          "id": "skill-0001",
+          "name": "Enable examination tool",
+          "description": "When the required tool is at another location, carry the held target there and turn the tool on.",
+          "steps": [
+            "Go to the location containing the required tool.",
+            "Turn on the required tool."
+          ],
+          "preconditions": "Target object is held and the required tool is at another location.",
+          "effects": "Required tool is turned on at its location.",
+          "success_criteria": "Feedback confirms the required tool was turned on."
+        },
+        {
+          "id": "skill-0002",
+          "name": "Acquire target object",
+          "description": "When the target object is located on a container, navigate there and take it.",
+          "steps": [
+            "Navigate to the container holding the target object.",
+            "Take the target object from that container."
+          ],
+          "preconditions": "Target object is on a container and not currently held.",
+          "effects": "Target object is held.",
+          "success_criteria": "Feedback confirms the target object was picked up."
+        }
+      ],
+      "scores": [
+        {
+          "name": "Acquire target object",
+          "score": 0.8500000000000001,
+          "metrics": {
+            "generality": 0.5,
+            "economy": 1.0,
+            "completeness": 1.0,
+            "boundary": 0.75,
+            "evidence": 1.0
+          }
+        },
+        {
+          "name": "Enable examination tool",
+          "score": 0.9125000000000001,
+          "metrics": {
+            "generality": 0.75,
+            "economy": 1.0,
+            "completeness": 1.0,
+            "boundary": 0.75,
+            "evidence": 1.0
+          }
+        }
+      ],
+      "test": {
+        "task_id": "trial_T20190908_020029_636862",
+        "task": "examine the book with the desklamp.",
+        "model": "deepseek-flash",
+        "status": "success",
+        "step_count": 16,
+        "tokens": 26552,
+        "retry_tokens": 0
+      },
+      "holdout": {
+        "task_id": "trial_T20190908_222917_366542",
+        "task": "examine the alarmclock with the desklamp.",
+        "model": "deepseek-flash",
+        "status": "success",
+        "step_count": 5,
+        "tokens": 5534,
+        "retry_tokens": 0
+      }
+    }
+  },
+  "two": {
+    "source_id": "trial_T20190907_165826_194855",
+    "original_steps": 8,
+    "old": {
+      "skills": [
+        {
+          "id": "skill-0001",
+          "name": "Transfer multiple required objects between surfaces",
+          "description": "When the task requires moving a specified number of matching objects from a source surface to a destination surface, and the objects are initially co-located at the source.",
+          "steps": [
+            "If required objects are co-located at a source, navigate to that source first.",
+            "When at the source and an object is still needed, take one required object.",
+            "When carrying a required object, navigate to the destination surface.",
+            "When at the destination with a required object, move it there and repeat for any remaining required objects."
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "name": "Transfer multiple required objects between surfaces",
+          "score": 0.8500000000000001,
+          "metrics": {
+            "generality": 0.75,
+            "economy": 1.0,
+            "completeness": 0.75,
+            "boundary": 0.5,
+            "evidence": 1.0
+          }
+        }
+      ],
+      "test": {
+        "task_id": "trial_T20190907_050942_897916",
+        "task": "put two cd in safe.",
+        "model": "deepseek-flash",
+        "status": "success",
+        "step_count": 27,
+        "tokens": 47203,
+        "retry_tokens": 0
+      },
+      "holdout": {
+        "task_id": "trial_T20190909_011803_423115",
+        "task": "put two keychain in safe.",
+        "model": "deepseek-flash",
+        "status": "step_limit",
+        "step_count": 30,
+        "tokens": 57741,
+        "retry_tokens": 0
+      }
+    },
+    "removed": [],
+    "structured": {
+      "skills": [
+        {
+          "id": "skill-0001",
+          "name": "deliver_target_to_destination",
+          "description": "when a target object is at a reachable location and destination is known",
+          "steps": [
+            "Go to the location containing the target object.",
+            "Take the target object from that location.",
+            "Go to the destination.",
+            "Move the held target object to the destination."
+          ]
+        }
+      ],
+      "test": {
+        "task_id": "trial_T20190907_050942_897916",
+        "task": "put two cd in safe.",
+        "model": "deepseek-flash",
+        "status": "success",
+        "step_count": 24,
+        "tokens": 37224,
+        "retry_tokens": 0
+      },
+      "holdout": {
+        "task_id": "trial_T20190909_011803_423115",
+        "task": "put two keychain in safe.",
+        "model": "deepseek-flash",
+        "status": "step_limit",
+        "step_count": 30,
+        "tokens": 50923,
+        "retry_tokens": 0
+      }
+    },
+    "full": {
+      "skills": [
+        {
+          "id": "skill-0001",
+          "name": "deliver_target_to_destination",
+          "description": "when a target object is at a reachable location and destination is known",
+          "steps": [
+            "Go to the location containing the target object.",
+            "Take the target object from that location.",
+            "Go to the destination.",
+            "Move the held target object to the destination."
+          ],
+          "preconditions": "target object is at a reachable location; destination is known",
+          "effects": "target object is at destination; holding is empty",
+          "success_criteria": "move feedback confirms target object at destination"
+        }
+      ],
+      "scores": [
+        {
+          "name": "deliver_target_to_destination",
+          "score": 0.8250000000000001,
+          "metrics": {
+            "generality": 0.5,
+            "economy": 1.0,
+            "completeness": 1.0,
+            "boundary": 0.5,
+            "evidence": 1.0
+          }
+        }
+      ],
+      "test": {
+        "task_id": "trial_T20190907_050942_897916",
+        "task": "put two cd in safe.",
+        "model": "deepseek-flash",
+        "status": "success",
+        "step_count": 24,
+        "tokens": 37674,
+        "retry_tokens": 0
+      },
+      "holdout": {
+        "task_id": "trial_T20190909_011803_423115",
+        "task": "put two keychain in safe.",
+        "model": "deepseek-flash",
+        "status": "step_limit",
+        "step_count": 30,
+        "tokens": 60103,
+        "retry_tokens": 0
+      }
+    }
+  }
+}

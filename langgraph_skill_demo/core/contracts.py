@@ -4,6 +4,13 @@ from typing import Any, Protocol
 
 Action = str | dict[str, Any]
 
+
+def public_skill(skill):
+    """Expose only executable guidance, never evidence, usage statistics or scores."""
+    fields = ("id", "name", "description", "steps", "recovery_rules",
+              "preconditions", "effects", "success_criteria")
+    return {key: skill[key] for key in fields if key in skill}
+
 @dataclass(frozen=True)
 class Snapshot:
     task: str

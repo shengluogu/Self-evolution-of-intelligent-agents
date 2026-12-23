@@ -29,9 +29,10 @@ def env(split="valid_seen", **kwargs):
 def replay(world, source, omit=None):
     snap = world.reset()
     assert snap.task_id == source["task_id"] and snap.observation == source["trace"][0]["observation"]
+    omitted = set(omit) if isinstance(omit, list) else {omit}
     trail = []
     for row in source["trace"]:
-        if row["step"] == omit:
+        if row["step"] in omitted:
             continue
         action = row["action"]
         valid = world.validate_action(action).valid

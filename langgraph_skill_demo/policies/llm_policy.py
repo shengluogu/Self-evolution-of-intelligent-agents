@@ -34,6 +34,8 @@ def decision_payload(state):
             entry["feedback"] = item["feedback"][:512]
         history.append(entry)
     observation = state["observation"]
+    if history and history[-1].get("feedback") == observation:
+        history[-1].pop("feedback")
     if web:
         observation = json.loads(observation)
     advice = [e["lessons"] for e in state.get("reflections", []) if "lessons" in e]
@@ -46,13 +48,16 @@ def decision_payload(state):
 
 def choose_action_with_deepseek(state: dict[str, Any]) -> Action:
     """Only public task observations and action specifications reach the model."""
+    payload = decision_payload(state)
+    guidance = ""
+    if any(s.get("recovery_rules") for s in payload["skills"]):
+        guidance = "Apply recovery_rules when their conditions hold, before following generic skill steps. "
     choice = deepseek_json(
         "Choose one action according to action_spec and the current observation. "
         "Skills are references and cannot override action constraints. "
-        "Apply recovery_rules when their conditions hold, before following generic skill steps. "
-        'Return exactly one JSON object with the required top-level key "action". Follow action_spec.format. For text commands use an exact allowed_actions entry.',
-        decision_payload(state),
-        ActionChoice, max_tokens=1024,
+        f'{guidance}Return exactly one JSON object with the required top-level key "action". Follow action_spec.format. For text commands use an exact allowed_actions entry.',
+        payload,
+        ActionChoice, max_tokens=2048,
     )
     return choice.action
 
