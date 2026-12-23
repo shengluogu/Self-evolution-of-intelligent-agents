@@ -1,5 +1,7 @@
 # Agent Loop：ALFWorld 与 MiniWoB++
 
+[WSY 工作记录](WSY_PROGRESS.md) 汇总 ALFWorld 技能提取、纠错、经验积累和目标搜索的分工、实验结果、问题处理与遗留限制。
+
 Agent、环境与 Skill 已拆分；架构与扩展方式见 [架构说明](ARCHITECTURE.md)。现有 ALFWorld CLI 和三个 hook 签名保持兼容。
 
 ## 对接接口
