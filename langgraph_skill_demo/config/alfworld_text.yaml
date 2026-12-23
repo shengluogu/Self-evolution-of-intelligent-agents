@@ -18,4 +18,4 @@ general:
   training_method: dagger
 dagger:
   training:
-    max_nb_steps_per_episode: 50
+    max_nb_steps_per_episode: 80

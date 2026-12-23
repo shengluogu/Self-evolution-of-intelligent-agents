@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillEvo · 版本实验室</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1621;color:#e7eff8;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif;margin:auto;max-width:1180px;padding:32px}small,label{color:#89b5c9;letter-spacing:1px}h1{font-size:34px;letter-spacing:-1px;margin:8px 0}h2{font-size:19px}button,select{cursor:pointer;font:inherit;border:1px solid #38506a;background:#152638;color:#dae9fa;border-radius:9px;padding:8px 16px;margin:3px}button:hover,button.on{background:#67e4ca;color:#072426}section{background:#112334;border:1px solid #243c50;border-radius:14px;padding:20px;margin:16px 0}b,strong{color:#6ee5cb}i{font-style:normal;color:#ffce85}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:9px;border-bottom:1px solid #2a4053}th{color:#95b5cd;font-size:13px}a{color:#93caf7}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{background:#0b1927;padding:15px;border-radius:9px}ol{padding-left:22px}summary{cursor:pointer;color:#a0c6de}input{width:100%;accent-color:#62dbc5}.bar{height:6px;border-radius:6px;background:#5adfc3;margin:7px 0}#probe button{padding:3px 10px}.scroll{overflow:auto}@media(max-width:720px){body{padding:14px}.pair{grid-template-columns:1fr}}
+</style>
+<small>ALFWORLD　 /　 DEEPSEEK FLASH　 /　 真实轨迹回放</small>
+<h1>SkillEvo　技能版本实验室</h1>
+<p><span id="result"></span></p>
+<nav id="tabs"></nav><main id="screen"></main>
+<script>
+const D=__DATA__,L={parent:'原版',repair:'修复版',compact:'压缩版',hybrid:'反馈版'},$=x=>document.getElementById(x),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let key,version,phase,timer
+function view(k,v,p='test'){
+ clearInterval(timer);key=k;let d=D[k],j=d.decision;version=v||(d.skills.hybrid?'hybrid':j.challenger);phase=p
+ $('tabs').innerHTML=Object.keys(D).map(x=>'<button class="'+(x==k?'on':'')+'" onclick="view(\''+x+'\')">'+D[x].name+'</button>').join('')
+ let probes=d.probes,rows=d.runs[p],alt=rows[version]?version:(rows[j.challenger]?j.challenger:Object.keys(rows)[1]);if(alt)version=alt
+ $('screen').innerHTML=`
+ <section><small>01　诊断与反事实验证</small><h2>下列动作中，有  ${probes.filter(t=>t.success).length} 个可以单独删除，原计划仍能成功</h2>
+ <div id="probe">${probes.map(t=>'<button class="'+(t.success?'on':'')+'" onclick="probe('+t.step+')">'+t.step+'</button>').join('')}</div>
+ <p id="detail"></p><details><summary>展开模型诊断</summary>${esc(d.proposal.diagnosis)}</details></section>
+ <section><small>02　原版 → 定向变异 → 竞争选择</small><h2>本轮选中 <strong>${L[j.winner]}</strong></h2>
+ <div class="scroll"><table><tr><th>版本</th><th>命中</th><th>完成</th><th>两局总步数</th><th>Token</th><th>迁移场景</th><th>稳健性*</th><th>成本比</th><th>筛选依据</th></tr>
+ ${Object.entries(j.profiles).map(([x,q])=>`<tr><td>${L[x]}</td><td>${q.hits}/2</td><td>${q.wins}/2</td><td>${q.steps}</td><td>${q.tokens}</td><td>${q.transfer?'通过':'失败'}</td><td>${(100*q.robustness_proxy).toFixed(0)}%</td><td>${(100*q.cost_ratio).toFixed(1)}%</td><td>${x=='parent'?'参照':q.blocked.length?'<i>'+q.blocked.join('，')+'</i>':x==j.winner?'<b>试用</b>':'成本较高'}</td></tr>`).join('')}</table></div>
+ <small>* 稳健性为有效且非重复的动作比例。成本比按步数与 Token 各占一半计算，原版为 100%。仅有正例，组合性未测。</small><p>选择候选查看具体改动（第二轮根据首轮缺陷生成反馈版）　${Object.keys(j.profiles).slice(1).map(x=>'<button class="'+(x==version?'on':'')+'" onclick="view(key,\''+x+'\',\'anchor\')">'+L[x]+'</button>').join('')}</p>
+ ${esc(d.proposal[version].reason)}
+ <details><summary>对比技能原文</summary><div class="pair">${['parent',version].map(x=>'<article><b>'+L[x]+'</b> · '+esc(d.skills[x].description)+'<ol>'+d.skills[x].steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></article>').join('')}</div></details></section>
+ <section><small>03　同步回放</small><p>${Object.entries({anchor:'来源场景',transfer:'换物体',test:'最终复测'}).map(([x,t])=>'<button class="'+(p==x?'on':'')+'" onclick="view(key,version,\''+x+'\')">'+t+'</button>').join('')}</p>
+ ${p=='test'&&j.winner=='parent'?'<i>本轮保留原版。右侧为落选挑战者，仅供诊断。</i>':''}
+ <p>${esc(rows.parent.task)}</p>
+ <div class="pair">${['parent',alt].map(x=>`<article><b>${L[x]}</b> · ${rows[x].status=='success'?'成功':'失败'} · ${rows[x].hit?'已命中':'未命中'}<h2>${rows[x].step_count} 步　${rows[x].tokens} Token</h2><div id="b${x}" class="bar"></div><div id="a${x}"></div><a href="${k}/${p}/${x}/episode.json">完整轨迹 ↗</a></article>`).join('')}</div>
+ <p><small>切换右侧对照版本</small> ${Object.keys(rows).filter(x=>x!='parent').map(x=>'<button class="'+(x==alt?'on':'')+'" onclick="view(key,this.value,phase)" value="'+x+'">'+L[x]+'</button>').join('')}</p>
+ <input id="time" type="range" min="1" max="${Math.max(rows.parent.step_count,rows[alt].step_count)}" value="1"><button id="play">播放 / 暂停</button> <span id="count"></span></section>
+ <small>每个场景每版一次。绿色编号表示单步删除实验成功，不能据此同时删除。 <a href="README.md">评价口径</a></small>`
+ probe((probes.find(t=>t.success)||probes[0]).step)
+ let t=$('time');t.oninput=()=>{let i=+t.value;$('count').textContent=i+' / '+t.max;for(let x of ['parent',alt]){let a=rows[x].actions;$('b'+x).style.width=100*Math.min(i/a.length,1)+'%';$('a'+x).textContent=i>a.length?'本局已结束':i+' · '+a[i-1]}};t.oninput()
+ $('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;return}if(t.value==t.max)t.value=1;t.oninput();timer=setInterval(()=>{t.stepUp();t.oninput();if(t.value==t.max){clearInterval(timer);timer=null}},850)};timer=null
+}
+function probe(i){let t=D[key].probes[i-1];$('detail').textContent='第 '+i+' 步　'+t.action+'　→　'+(t.success?'删除后仍成功':'删除后原计划未完成')}
+const sum=x=>Object.values(D).reduce((a,d)=>a+d.runs.test[x||d.decision.winner].step_count,0)
+if(Object.values(D).every(d=>d.runs.test.hybrid))$('result').textContent='原任务总步数　原版 '+sum('parent')+'　/　全用反馈版 '+sum('hybrid')+'　/　规则选用 '+sum(null)+'（保留原版时复用原版数据）'
+view('light')
+</script></html>

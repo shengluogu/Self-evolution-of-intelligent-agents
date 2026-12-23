@@ -1,7 +1,6 @@
 """CLI assembly. Environment, agent and skill components are independent."""
 from __future__ import annotations
 import argparse
-from functools import partial
 import json
 import os
 from pathlib import Path
@@ -15,10 +14,10 @@ def main() -> None:
     parser.add_argument("--graph", action="store_true", help="输出 LangGraph Mermaid 流程图")
     parser.add_argument("--mode", choices=["mock", "alfworld", "miniwob"], default="mock")
     parser.add_argument("--episodes", type=int, default=1)
-    parser.add_argument("--max-steps", type=int, default=30)
+    parser.add_argument("--max-steps", type=int)
     parser.add_argument("--recovery", action="store_true", help="ALFWorld 纠错提取与受阻重检索")
     parser.add_argument("--goal-check", action="store_true", help="检查 ALFWorld 取放任务的加热或冷却前置条件")
-    parser.add_argument("--memory", action="store_true", help="根据本局反馈记录已探索位置和物品")
+    parser.add_argument("--memory", action="store_true", help="兼容旧命令，ALFWorld 默认启用记忆")
     parser.add_argument("--alfworld-data", default=os.getenv("ALFWORLD_DATA", str(Path.home() / ".cache" / "alfworld")))
     parser.add_argument("--alfworld-config", default=str(Path(__file__).parent / "config" / "alfworld_text.yaml"))
     parser.add_argument("--split", choices=["valid_seen", "valid_unseen"], default="valid_seen")
@@ -30,14 +29,32 @@ def main() -> None:
     parser.add_argument("--task", default="click-test-2", help="MiniWoB task name")
     parser.add_argument("--seed", type=int, default=0, help="MiniWoB initial seed, incremented per episode")
     parser.add_argument("--miniwob-config", type=Path, default=Path(__file__).parent / "config" / "miniwob.yaml")
+    parser.add_argument("--alf-history", type=int, default=24, help="ALFWorld 近期动作窗口")
+    parser.add_argument("--no-alf-memory", action="store_true", help="关闭 ALFWorld 局内结构化记忆")
+    parser.add_argument("--evolve", action="store_true", help="ALFWorld 自动验证和晋升")
+    parser.add_argument("--trial-id", help="指定自动进化的 ALFWorld 场景")
     args = parser.parse_args()
-    if (args.recovery or args.goal_check or args.memory) and args.mode != "alfworld":
-        parser.error("--recovery、--memory 和 --goal-check 仅适用于 --mode alfworld")
+    if (args.goal_check or args.recovery or args.memory) and args.mode != "alfworld":
+        parser.error("纠错和记忆选项仅适用于 ALFWorld")
+    if args.memory and args.no_alf_memory:
+        parser.error("不能同时启用和关闭记忆")
+    if args.evolve and (args.recovery or args.goal_check):
+        parser.error("--evolve 使用内置反思与验证，请单独运行手写规则对照")
+    if args.alf_history < 1:
+        parser.error("--alf-history 必须为正整数")
+    if args.max_steps is None:
+        args.max_steps = 80 if args.mode == 'alfworld' else 30
     if args.episodes < 1 or args.max_steps < 1:
         parser.error("--episodes 和 --max-steps 必须大于零")
     if args.mode == "mock" and args.save_hook:
         parser.error("模拟模式不可连接正式 save_skill；请用真实 ALFWorld 任务保存 Skill")
 
+    if args.evolve:
+        if args.mode != "alfworld" or args.search_hook or args.extract_hook or args.save_hook or args.graph:
+            parser.error("--evolve 使用内置 ALFWorld 钩子")
+        from closed_loop import daily
+        daily(args)
+        return
     if args.skills_dir:
         from skill_tools import store
         store.configure(args.skills_dir)
@@ -67,9 +84,15 @@ def main() -> None:
     try:
         hooks = SkillHooks(args.search_hook, args.extract_hook, args.save_hook)
         chooser = choose_first_legal_action if args.mode == "mock" else choose_action_with_deepseek
-        if args.memory:
-            chooser = partial(choose_action_with_deepseek, memory=True)
-        graph = build_graph(environment, hooks, chooser, args.max_steps,
+        reflector = None
+        if args.mode == "alfworld":
+            from policies.reflection import reflect
+            reflector = reflect
+
+            def chooser(state):
+                return choose_action_with_deepseek(dict(state, history_limit=args.alf_history,
+                                                        use_memory=not args.no_alf_memory))
+        graph = build_graph(environment, hooks, chooser, args.max_steps, reflector=reflector,
                             recovery=args.recovery, goal_check=args.goal_check)
         for episode in range(1, args.episodes + 1):
             # Two graph nodes run per attempt, plus initialization, retrieval, injection, and finish.

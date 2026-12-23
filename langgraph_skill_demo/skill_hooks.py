@@ -30,12 +30,14 @@ class SkillHooks:
             raise TypeError("search_skill(task) 必须返回 list[dict]")
         return result
 
-    def extract_skill(self, task: str, trace: list[dict[str, Any]]) -> dict[str, Any] | None:
+    def extract_skill(self, task: str, trace: list[dict[str, Any]]) -> dict[str, Any] | list[dict[str, Any]] | None:
         if self.extract is None:
             return None
         result = self.extract(task, trace)
+        if isinstance(result, list) and all(isinstance(x, dict) for x in result):
+            return result
         if result is not None and not isinstance(result, dict):
-            raise TypeError("extract_skill(task, trace) 必须返回 dict 或 None")
+            raise TypeError("extract_skill(task, trace) 必须返回 dict、list[dict] 或 None")
         return result
 
     def save_skill(self, candidate: dict[str, Any]) -> Any:

@@ -5,6 +5,8 @@
 
 from __future__ import annotations
 
+from contextlib import contextmanager, nullcontext
+from contextvars import ContextVar
 import json
 import os
 from pathlib import Path
@@ -32,6 +34,23 @@ _load_env()
 MODEL_NAME = os.getenv("DEEPSEEK_MODEL", "deepseek-flash")
 
 
+_batch = ContextVar("batch_client", default=None)
+
+
+@contextmanager
+def batch_client():
+    """Reuse HTTPS connections in evaluation jobs only."""
+    import httpx
+
+    with OpenAI(api_key=os.environ["DEEPSEEK_API_KEY"], base_url="https://api.deepseek.com",
+                timeout=httpx.Timeout(60, connect=8), max_retries=3) as client:
+        token = _batch.set(client)
+        try:
+            yield
+        finally:
+            _batch.reset(token)
+
+
 def deepseek_json(system_prompt: str, payload: dict[str, Any], schema: type[BaseModel], *,
                   max_tokens: int = 256) -> BaseModel:
     """Keep the original DeepSeek JSON + Pydantic boundary for action selection."""
@@ -45,8 +64,8 @@ def deepseek_json(system_prompt: str, payload: dict[str, Any], schema: type[Base
                              {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
                    max_tokens=max_tokens)
     log = os.getenv("DEEPSEEK_LOG_PATH")
-    with OpenAI(api_key=api_key, base_url="https://api.deepseek.com", timeout=60.0,
-                max_retries=2) as client:
+    with (nullcontext(_batch.get()) if _batch.get() else OpenAI(api_key=api_key, base_url="https://api.deepseek.com", timeout=60.0,
+                max_retries=2)) as client:
         for attempt in range(3):
             start = time.monotonic()
             content = None

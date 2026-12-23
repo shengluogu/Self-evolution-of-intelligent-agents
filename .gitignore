@@ -222,3 +222,4 @@ __marimo__/
 # Local ALFWorld run artifacts
 /langgraph_skill_demo/logs/
 /langgraph_skill_demo/data/
+.minilm-v1.sqlite3*

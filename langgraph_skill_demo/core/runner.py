@@ -30,6 +30,8 @@ class State(TypedDict, total=False):
     success: bool
     status: str
     reward: float
+    candidate_skills: list[dict[str, Any]]
+    save_results: list[Any]
     candidate_skill: dict[str, Any] | None
     save_result: Any
     skill_status: str
@@ -37,10 +39,12 @@ class State(TypedDict, total=False):
     recovery_events: list[dict[str, Any]]
     retry_search: dict[str, Any]
     error: str | None
+    reflections: list[dict[str, Any]]
+    stall_warning: str
 
 
 def build_graph(environment: Environment, hooks: SkillHooks, chooser: Callable[[State], Action],
-                max_steps: int = 30, *, recovery: bool = False, goal_check: bool = False):
+                max_steps: int = 30, *, reflector=None, recovery: bool = False, goal_check: bool = False):
     if max_steps < 1:
         raise ValueError("max_steps 必须大于零")
 
@@ -63,6 +67,7 @@ def build_graph(environment: Environment, hooks: SkillHooks, chooser: Callable[[
             "status": ("success" if snapshot.success else "truncated" if snapshot.truncated else "failed") if snapshot.finished else "running",
             "reward": snapshot.reward,
             "error": None,
+            "reflections": [], "stall_warning": "",
             "skill_status": "not_started",
             "skill_errors": [],
         }
@@ -89,22 +94,23 @@ def build_graph(environment: Environment, hooks: SkillHooks, chooser: Callable[[
     def inject_skills(state: State) -> dict[str, Any]:
         # Search results can be empty; no artificial skill is created.
         return {"agent_context": json.dumps([
-            {k: v for k, v in skill.items() if k != "evidence"}
+            {k: v for k, v in skill.items() if k not in ("evidence", "source_steps", "source_task")}
             for skill in state["retrieved_skills"]
         ], ensure_ascii=False)}
 
     def agent_choose(state: State) -> dict[str, Any]:
         if not state["allowed_actions"] and not state.get("action_spec"):
             return {"proposed_action": "", "status": "no_legal_actions", "error": "环境未提供合法动作"}
+        update = reflector(state) if reflector else {}
         try:
-            proposal = chooser(state)
+            proposal = chooser({**state, **update})
             if goal_check:
                 correction = temperature_correction(state, proposal)
-                return {"proposed_action": correction["replacement"] if correction else proposal,
+                return {**update, "proposed_action": correction["replacement"] if correction else proposal,
                         "goal_check": correction}
-            return {"proposed_action": proposal}
+            return {**update, "proposed_action": proposal}
         except Exception as exc:
-            return {"proposed_action": "", "status": "model_error", "error": str(exc)}
+            return {**update, "proposed_action": "", "status": "model_error", "error": str(exc)}
 
     def execute_action(state: State) -> dict[str, Any]:
         action = state["proposed_action"]
@@ -177,13 +183,27 @@ def build_graph(environment: Environment, hooks: SkillHooks, chooser: Callable[[
 
     def extract_and_save(state: State, trace: list[dict]) -> dict[str, Any]:
         if not state["success"]:
-            return {"skill_status": "skipped_failed_task", "candidate_skill": None}
+            return {"skill_status": "skipped_failed_task", "candidate_skill": None,
+                    **(reflector(state, final=True) if reflector else {})}
         if hooks.extract is None:
             return {"skill_status": "pending_extract_hook", "candidate_skill": None}
         try:
             candidate = hooks.extract_skill(state["task"], trace)
             if not candidate:
                 return {"skill_status": "no_candidate", "candidate_skill": None}
+            if isinstance(candidate, list):
+                batch = {"candidate_skills": candidate, "candidate_skill": None, "save_results": []}
+                if hooks.save is None:
+                    return {**batch, "skill_status": "pending_save_hook"}
+                errors = []
+                for i, item in enumerate(candidate):
+                    try:
+                        batch["save_results"].append(hooks.save_skill(item))
+                    except Exception as exc:
+                        batch["save_results"].append(None)
+                        errors.append(f"save_skill[{i}]: {exc}")
+                return {**batch, "skill_status": "hook_error" if errors else "saved",
+                        "skill_errors": [*state["skill_errors"], *errors]}
             if hooks.save is None:
                 return {"candidate_skill": candidate, "skill_status": "pending_save_hook"}
             saved = hooks.save_skill(candidate)
@@ -219,5 +239,3 @@ def save_run(result: State, log_dir: Path, episode: int) -> Path:
     destination = log_dir / f"{timestamp}_episode{episode}.json"
     destination.write_text(json.dumps(result, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     return destination
-
-

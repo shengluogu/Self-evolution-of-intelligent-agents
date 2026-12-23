@@ -1,34 +1,49 @@
 import unittest
+from contextlib import nullcontext
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from policies.exploration import exploration_memory
 from skill_tools.learn_rule import Contrast, learn_rule
 from skill_tools.schemas import Skill
 
 
 class LearningTests(unittest.TestCase):
-    def test_memory_distinguishes_arrival_inspection_and_movement(self):
-        trace = []
+    def test_paired_draft_is_gated_and_survives_ranking(self):
+        from closed_loop import failure_path, prepare, publish, ranked, store, write
 
-        def observe(feedback):
-            trace.append({"valid": True, "feedback": feedback})
-            return exploration_memory(trace)
-
-        memory = observe("You arrive at fridge 1. The fridge 1 is closed.")
-        self.assertEqual(memory["visited_only"], ["fridge 1"])
-        self.assertEqual(memory["inspected"], {})
-        memory = observe("You open the fridge 1. The fridge 1 is open. In it, you see a egg 3.")
-        self.assertEqual(memory["visited_only"], [])
-        self.assertEqual(memory["inspected"]["fridge 1"], ["egg 3"])
-        observe("You pick up the egg 3 from the fridge 1.")
-        trace.extend([{"valid": False, "feedback": "You arrive at cabinet 1."}] * 15)
-        memory = observe("On the countertop 1, you see nothing.")
-        self.assertEqual(memory["holding"], "egg 3")
-        self.assertEqual(memory["inspected"], {"fridge 1": [], "countertop 1": []})
-        memory = observe("You move the egg 3 to the countertop 1.")
-        self.assertIsNone(memory["holding"])
-        self.assertEqual(memory["inspected"]["countertop 1"], ["egg 3"])
-        self.assertEqual(exploration_memory([])["inspected"], {})
+        self.addCleanup(store.configure, store.SKILLS_DIR)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            db = root / "library"
+            store.configure(db)
+            original = Skill(id="skill-0007", name="heat", description="heat food",
+                             steps=["heat"], recovery_rules=["old"])
+            store.save(original)
+            common = dict(task_id="trial", task="heat food", split="valid_seen",
+                          retrieved_skill_ids=[original.id], retrieved_skills=[original.model_dump()])
+            failure = failure_path(db, common)
+            failure.parent.mkdir()
+            write(failure, dict(common, success=False, status="step_limit",
+                                trace=[dict(step=1, valid=True, action="close", feedback="closed")]))
+            source = dict(common, success=True,
+                          trace=[dict(step=2, valid=True, action="heat", feedback="heated")])
+            rule = Contrast(rule="Use heat", failed_steps=[1], successful_steps=[2])
+            with patch("closed_loop.logging_to", return_value=nullcontext()), \
+                    patch("skill_tools.learn_rule.deepseek_json", return_value=rule):
+                skills = prepare(root, source)
+            self.assertEqual(skills[0]["recovery_rules"], ["old", "Use heat"])
+            self.assertNotIn("evidence", skills[0])
+            decision = dict(selected=[], quality={skills[0]["id"]: .5})
+            self.assertEqual(publish(root, db, skills, decision), [])
+            self.assertEqual(store.load_all(), [original])
+            decision["selected"] = [skills[0]["id"]]
+            saved, = publish(root, db, skills, decision)
+            self.assertEqual(saved["id"], original.id)
+            self.assertEqual(saved["evidence"][-1]["failure"][0]["step"], 1)
+            with patch("closed_loop.search_skill", return_value=[saved]):
+                chosen, = ranked("heat food", root)
+            self.assertEqual(chosen, dict(skills[0], id=original.id))
 
     @patch("skill_tools.learn_rule.deepseek_json")
     def test_rule_needs_both_traces_and_preserves_existing_skill(self, model):

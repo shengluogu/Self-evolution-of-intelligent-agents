@@ -1,0 +1,33 @@
+family,phase,version,hit,task_id,task,model,success,status,step_count,tokens,seconds,attempt
+heat,extra1,parent,True,trial_T20190908_001247_096796,put a hot plate in diningtable.,deepseek-flash,True,success,6,8324,12.351415485999993,1
+heat,extra1,hybrid,True,trial_T20190908_001247_096796,put a hot plate in diningtable.,deepseek-flash,True,success,15,21056,21.71145007700001,1
+heat,extra2,parent,True,trial_T20190909_082320_103350,heat some tomato and put it in fridge.,deepseek-flash,True,success,7,10444,15.399117856000004,1
+heat,extra2,hybrid,True,trial_T20190909_082320_103350,heat some tomato and put it in fridge.,deepseek-flash,True,success,7,9580,13.739226237000011,1
+heat,extra3,parent,True,trial_T20190909_011341_436523,put a hot potato in fridge.,deepseek-flash,True,success,16,27674,24.338704008999997,1
+heat,extra3,hybrid,True,trial_T20190909_011341_436523,put a hot potato in fridge.,deepseek-flash,True,success,39,82162,57.01057393399999,1
+heat,extra4,parent,True,trial_T20190907_173251_960848,put a hot cup in cabinet.,deepseek-flash,False,failed,80,259905,396.95027650699996,1
+heat,extra4,hybrid,True,trial_T20190907_173251_960848,put a hot cup in cabinet.,deepseek-flash,False,failed,80,271673,436.6069345359999,1
+heat,extra5,parent,True,trial_T20190908_122951_021026,heat some egg and put it in countertop.,deepseek-flash,True,success,34,83362,54.351097493000026,1
+heat,extra5,hybrid,True,trial_T20190908_122951_021026,heat some egg and put it in countertop.,deepseek-flash,True,success,48,118125,90.13557558099998,1
+heat,test,parent,True,trial_T20190907_083346_800823,put a hot cup in cabinet.,deepseek-flash,True,success,9,12378,14.901274121999904,1
+heat,test,hybrid,True,trial_T20190907_083346_800823,put a hot cup in cabinet.,deepseek-flash,True,success,10,15990,26.770553791999987,1
+light,extra1,parent,True,trial_T20190906_202601_548273,examine the keychain with the desklamp.,deepseek-flash,True,success,19,30934,33.48266125900001,1
+light,extra1,hybrid,True,trial_T20190906_202601_548273,examine the keychain with the desklamp.,deepseek-flash,True,success,20,30320,38.259598564,1
+light,extra2,parent,True,trial_T20190908_230702_962704,examine the bowl with the desklamp.,deepseek-flash,True,success,3,3183,4.944138314,1
+light,extra2,hybrid,True,trial_T20190908_230702_962704,examine the bowl with the desklamp.,deepseek-flash,True,success,3,3089,3.801373717000004,1
+light,extra3,parent,False,trial_T20190909_150916_682139,look at pillow under the desklamp.,deepseek-flash,True,success,9,16720,43.617925443999994,1
+light,extra3,hybrid,False,trial_T20190909_150916_682139,look at pillow under the desklamp.,deepseek-flash,True,success,9,15967,44.96858051000001,1
+light,test,parent,True,trial_T20190908_020029_636862,examine the book with the desklamp.,deepseek-flash,True,success,17,28752,28.376064236000047,1
+light,test,hybrid,True,trial_T20190908_020029_636862,examine the book with the desklamp.,deepseek-flash,True,success,19,32621,32.64900796000006,1
+two,extra1,parent,True,trial_T20190907_144556_144188,put two spraybottle in cabinet.,deepseek-flash,True,success,18,27597,30.544927653000002,1
+two,extra1,hybrid,True,trial_T20190907_144556_144188,put two spraybottle in cabinet.,deepseek-flash,True,success,19,28412,29.760895133999995,1
+two,extra2,parent,True,trial_T20190907_201917_045715,put two creditcard in dresser.,deepseek-flash,True,success,15,22167,21.656678287999995,1
+two,extra2,hybrid,True,trial_T20190907_201917_045715,put two creditcard in dresser.,deepseek-flash,True,success,8,9737,14.405199616999994,1
+two,extra3,parent,True,trial_T20190907_182211_592010,put two watch in dresser.,deepseek-flash,True,success,21,33176,33.161702641000005,1
+two,extra3,hybrid,True,trial_T20190907_182211_592010,put two watch in dresser.,deepseek-flash,True,success,22,33444,32.652947676999986,1
+two,extra4,parent,True,trial_T20190909_055649_717880,find two soapbar and put them in garbagecan.,deepseek-flash,True,success,10,11627,11.961188120000003,1
+two,extra4,hybrid,True,trial_T20190909_055649_717880,find two soapbar and put them in garbagecan.,deepseek-flash,True,success,13,16133,28.815879418999998,1
+two,extra5,parent,True,trial_T20190907_012519_974044,find two pan and put them in countertop.,deepseek-flash,True,success,26,49008,33.794552573999994,1
+two,extra5,hybrid,True,trial_T20190907_012519_974044,find two pan and put them in countertop.,deepseek-flash,True,success,23,38105,33.055706276999985,1
+two,test,parent,True,trial_T20190907_050942_897916,put two cd in safe.,deepseek-flash,True,success,19,29917,29.084950009999943,1
+two,test,hybrid,True,trial_T20190907_050942_897916,put two cd in safe.,deepseek-flash,True,success,25,40850,37.78440596100006,1

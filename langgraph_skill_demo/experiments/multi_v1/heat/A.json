@@ -1,0 +1,126 @@
+{
+  "task": "put a hot cup in cabinet.",
+  "task_id": "trial_T20190907_083346_800823",
+  "game": "pick_heat_then_place_in_recep-Cup-None-Cabinet-10",
+  "success": true,
+  "status": "success",
+  "step_count": 10,
+  "retrieved_skill_ids": [
+    "skill-0001"
+  ],
+  "model": "deepseek-flash",
+  "tokens": 12660,
+  "seconds": 20.745252228,
+  "trace": [
+    {
+      "step": 1,
+      "observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a hot cup in cabinet.",
+      "action": {
+        "tool": "execute",
+        "command": "go to countertop 1"
+      },
+      "feedback": "You arrive at countertop 1. On the countertop 1, you see a cellphone 2, a egg 2, and a lettuce 1.",
+      "valid": true,
+      "reward": 0.0
+    },
+    {
+      "step": 2,
+      "observation": "You arrive at countertop 1. On the countertop 1, you see a cellphone 2, a egg 2, and a lettuce 1.",
+      "action": {
+        "tool": "execute",
+        "command": "go to cabinet 1"
+      },
+      "feedback": "You arrive at cabinet 1. On the cabinet 1, you see a saltshaker 1.",
+      "valid": true,
+      "reward": 0.0
+    },
+    {
+      "step": 3,
+      "observation": "You arrive at cabinet 1. On the cabinet 1, you see a saltshaker 1.",
+      "action": {
+        "tool": "execute",
+        "command": "go to cabinet 2"
+      },
+      "feedback": "You arrive at cabinet 2. The cabinet 2 is closed.",
+      "valid": true,
+      "reward": 0.0
+    },
+    {
+      "step": 4,
+      "observation": "You arrive at cabinet 2. The cabinet 2 is closed.",
+      "action": {
+        "tool": "execute",
+        "command": "open cabinet 2"
+      },
+      "feedback": "You open the cabinet 2. The cabinet 2 is open. In it, you see a cup 2, and a vase 1.",
+      "valid": true,
+      "reward": 0.0
+    },
+    {
+      "step": 5,
+      "observation": "You open the cabinet 2. The cabinet 2 is open. In it, you see a cup 2, and a vase 1.",
+      "action": {
+        "tool": "execute",
+        "command": "take cup 2 from cabinet 2"
+      },
+      "feedback": "You pick up the cup 2 from the cabinet 2.",
+      "valid": true,
+      "reward": 0.0
+    },
+    {
+      "step": 6,
+      "observation": "You pick up the cup 2 from the cabinet 2.",
+      "action": {
+        "tool": "execute",
+        "command": "go to microwave 1"
+      },
+      "feedback": "You arrive at microwave 1. The microwave 1 is closed.",
+      "valid": true,
+      "reward": 0.0
+    },
+    {
+      "step": 7,
+      "observation": "You arrive at microwave 1. The microwave 1 is closed.",
+      "action": {
+        "tool": "execute",
+        "command": "open microwave 1"
+      },
+      "feedback": "You open the microwave 1. The microwave 1 is open. In it, you see nothing.",
+      "valid": true,
+      "reward": 0.0
+    },
+    {
+      "step": 8,
+      "observation": "You open the microwave 1. The microwave 1 is open. In it, you see nothing.",
+      "action": {
+        "tool": "execute",
+        "command": "heat cup 2 with microwave 1"
+      },
+      "feedback": "You heat the cup 2 using the microwave 1.",
+      "valid": true,
+      "reward": 0.0
+    },
+    {
+      "step": 9,
+      "observation": "You heat the cup 2 using the microwave 1.",
+      "action": {
+        "tool": "execute",
+        "command": "go to cabinet 2"
+      },
+      "feedback": "You arrive at cabinet 2. The cabinet 2 is open. In it, you see a vase 1.",
+      "valid": true,
+      "reward": 0.0
+    },
+    {
+      "step": 10,
+      "observation": "You arrive at cabinet 2. The cabinet 2 is open. In it, you see a vase 1.",
+      "action": {
+        "tool": "execute",
+        "command": "move cup 2 to cabinet 2"
+      },
+      "feedback": "You move the cup 2 to the cabinet 2.",
+      "valid": true,
+      "reward": 1.0
+    }
+  ]
+}
