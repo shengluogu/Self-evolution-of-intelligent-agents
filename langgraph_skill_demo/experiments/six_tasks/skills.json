@@ -1,0 +1,42 @@
+{
+  "simple": {
+    "source": "trial_T20190910_155319_795672",
+    "skills": []
+  },
+  "cool": {
+    "source": "trial_T20190909_045605_307949",
+    "skills": [
+      {
+        "id": "skill-0001",
+        "name": "cool_and_place_target",
+        "description": "When a target must be cooled and positioned on a destination surface.",
+        "steps": [
+          "Inspect unchecked candidate surfaces until the target appears, then stop searching.",
+          "Take the revealed target and carry it to the cooling appliance.",
+          "Cool the held target with the cooling appliance without first opening it.",
+          "Return the cooled target to a valid destination surface and move it there, even if that is the original surface."
+        ],
+        "preconditions": "The target is not yet held and its location may be unknown.",
+        "effects": "The target is cooled, no longer held, and located on the destination surface.",
+        "success_criteria": "Cooling feedback is followed by move feedback, and the target is no longer held."
+      }
+    ]
+  },
+  "clean": {
+    "source": "trial_T20190909_012550_586494",
+    "skills": [
+      {
+        "id": "skill-0001",
+        "name": "Clean held target before delivery",
+        "description": "When a held target object must be cleaned and then placed at a destination.",
+        "steps": [
+          "At a cleaning fixture, run `clean <target> with <fixture>` and require the cleaning-success feedback before proceeding.",
+          "Once cleaning is confirmed, at the destination run `move <target> to <destination>` and confirm the move feedback."
+        ],
+        "preconditions": "The target object is held, with access to a cleaning fixture and the requested destination.",
+        "effects": "The target becomes clean and is moved to the destination.",
+        "success_criteria": "Feedback confirms cleaning, then confirms the target was moved to the destination."
+      }
+    ]
+  }
+}
