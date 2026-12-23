@@ -4,6 +4,37 @@ import re
 ITEM = r"[a-z]+ \d+"
 
 
+def target_search(task, memory, allowed, trace):
+    """Only constrain pickup for unambiguous ALFWorld task templates."""
+    goal = re.fullmatch(
+        r"(?:put|find|heat|cool|clean|examine|look at) "
+        r"(?:(?:a|an|the|some|two) )?(?:(?:hot|cool|clean|cold|heated|cooled) )?"
+        r"([a-z]+) (?:and put (?:it|them) )?(?:in|on|under|with|in/on) "
+        r"(?:(?:a|an|the) )?([a-z]+)\.?", task.lower().strip())
+    if not goal or memory["holding"]:
+        return allowed, None
+    target, destination = goal.groups()
+    delivered = set()
+    if " two " in task.lower():
+        for row in trace:
+            placed = re.match(rf"you move the ({target} \d+) to the {destination} \d+\b",
+                              row["feedback"].lower())
+            if placed and row["valid"] and not row.get("environment_error"):
+                delivered.add(placed[1])
+
+    choices, pickup = [], []
+    for action in allowed:
+        take = re.fullmatch(rf"take ({ITEM}) from .+", action)
+        if take:
+            if take[1].split()[0] != target or take[1] in delivered:
+                continue
+            pickup.append(action)
+        choices.append(action)
+    known = {item:place for item,place in memory["known_objects"].items()
+             if item.split()[0] == target and item not in delivered}
+    return choices or allowed, dict(target=target, pickup=pickup, known=known)
+
+
 def build_memory(trace, allowed):
     locations = set()
     visited, inspected, opened, closed = set(), set(), set(), set()
