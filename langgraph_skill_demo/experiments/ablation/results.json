@@ -1,0 +1,2442 @@
+{
+  "summary": {
+    "all": {
+      "n": 34,
+      "success": {
+        "totals": {
+          "base": 27,
+          "skill": 31,
+          "search": 32,
+          "both": 32
+        },
+        "credit": {
+          "skill": 2.0,
+          "search": 3.0
+        },
+        "paired_interval": {
+          "skill": [
+            0.5,
+            4.0
+          ],
+          "search": [
+            0.5,
+            6.0
+          ]
+        }
+      },
+      "steps": {
+        "totals": {
+          "base": 588,
+          "skill": 492,
+          "search": 400,
+          "both": 337
+        },
+        "credit": {
+          "skill": 79.5,
+          "search": 171.5
+        },
+        "paired_interval": {
+          "skill": [
+            29.0,
+            140.0
+          ],
+          "search": [
+            111.5,
+            234.5
+          ]
+        }
+      },
+      "adjusted": {
+        "totals": {
+          "base": 973850,
+          "skill": 818035,
+          "search": 582702,
+          "both": 532940
+        },
+        "credit": {
+          "skill": 102788.5,
+          "search": 338121.5
+        }
+      },
+      "wrong": {
+        "totals": {
+          "base": 8,
+          "skill": 2,
+          "search": 0,
+          "both": 0
+        },
+        "credit": {
+          "skill": 3.0,
+          "search": 5.0
+        }
+      }
+    },
+    "common": {
+      "n": 27,
+      "success": {
+        "totals": {
+          "base": 27,
+          "skill": 27,
+          "search": 27,
+          "both": 27
+        },
+        "credit": {
+          "skill": 0.0,
+          "search": 0.0
+        },
+        "paired_interval": {
+          "skill": [
+            0.0,
+            0.0
+          ],
+          "search": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "steps": {
+        "totals": {
+          "base": 378,
+          "skill": 339,
+          "search": 241,
+          "both": 218
+        },
+        "credit": {
+          "skill": 31.0,
+          "search": 129.0
+        },
+        "paired_interval": {
+          "skill": [
+            4.0,
+            62.5
+          ],
+          "search": [
+            81.0,
+            178.5
+          ]
+        }
+      },
+      "adjusted": {
+        "totals": {
+          "base": 524438,
+          "skill": 492178,
+          "search": 277604,
+          "both": 279058
+        },
+        "credit": {
+          "skill": 15403.0,
+          "search": 229977.0
+        }
+      },
+      "wrong": {
+        "totals": {
+          "base": 2,
+          "skill": 0,
+          "search": 0,
+          "both": 0
+        },
+        "credit": {
+          "skill": 1.0,
+          "search": 1.0
+        }
+      },
+      "first": {
+        "totals": {
+          "base": 225,
+          "skill": 223,
+          "search": 87,
+          "both": 85
+        },
+        "credit": {
+          "skill": 2.0,
+          "search": 138.0
+        }
+      },
+      "after": {
+        "totals": {
+          "base": 153,
+          "skill": 116,
+          "search": 154,
+          "both": 133
+        },
+        "credit": {
+          "skill": 29.0,
+          "search": -9.0
+        }
+      }
+    },
+    "fresh": {
+      "n": 10,
+      "success": {
+        "totals": {
+          "base": 8,
+          "skill": 9,
+          "search": 9,
+          "both": 9
+        },
+        "credit": {
+          "skill": 0.5,
+          "search": 0.5
+        },
+        "paired_interval": {
+          "skill": [
+            0.0,
+            1.5
+          ],
+          "search": [
+            0.0,
+            1.5
+          ]
+        }
+      },
+      "steps": {
+        "totals": {
+          "base": 153,
+          "skill": 130,
+          "search": 115,
+          "both": 91
+        },
+        "credit": {
+          "skill": 23.5,
+          "search": 38.5
+        },
+        "paired_interval": {
+          "skill": [
+            0.5,
+            64.5
+          ],
+          "search": [
+            15.5,
+            63.0
+          ]
+        }
+      },
+      "adjusted": {
+        "totals": {
+          "base": 242833,
+          "skill": 211411,
+          "search": 171491,
+          "both": 150535
+        },
+        "credit": {
+          "skill": 26189.0,
+          "search": 66109.0
+        }
+      },
+      "wrong": {
+        "totals": {
+          "base": 2,
+          "skill": 0,
+          "search": 0,
+          "both": 0
+        },
+        "credit": {
+          "skill": 1.0,
+          "search": 1.0
+        }
+      }
+    },
+    "earlier": {
+      "n": 24,
+      "success": {
+        "totals": {
+          "base": 19,
+          "skill": 22,
+          "search": 23,
+          "both": 23
+        },
+        "credit": {
+          "skill": 1.5,
+          "search": 2.5
+        },
+        "paired_interval": {
+          "skill": [
+            0.0,
+            3.0
+          ],
+          "search": [
+            0.5,
+            5.0
+          ]
+        }
+      },
+      "steps": {
+        "totals": {
+          "base": 435,
+          "skill": 362,
+          "search": 285,
+          "both": 246
+        },
+        "credit": {
+          "skill": 56.0,
+          "search": 133.0
+        },
+        "paired_interval": {
+          "skill": [
+            17.5,
+            103.0
+          ],
+          "search": [
+            79.0,
+            190.0
+          ]
+        }
+      },
+      "adjusted": {
+        "totals": {
+          "base": 731017,
+          "skill": 606624,
+          "search": 411211,
+          "both": 382405
+        },
+        "credit": {
+          "skill": 76599.5,
+          "search": 272012.5
+        }
+      },
+      "wrong": {
+        "totals": {
+          "base": 6,
+          "skill": 2,
+          "search": 0,
+          "both": 0
+        },
+        "credit": {
+          "skill": 2.0,
+          "search": 4.0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "group": "earlier",
+      "case": "heat",
+      "task": "heat some egg and put it in garbagecan.",
+      "trial": "trial_T20190908_113610_425142",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 24,
+          "first": 5,
+          "after": 19,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 8,
+          "tokens": 43020,
+          "adjusted": 43020
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 11,
+          "first": 7,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 16389,
+          "adjusted": 16389
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 11,
+          "first": 2,
+          "after": 9,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 13007,
+          "adjusted": 13007
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 6,
+          "first": 2,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7571,
+          "adjusted": 7571
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "heat",
+      "task": "heat some apple and put it in garbagecan.",
+      "trial": "trial_T20190908_145356_918528",
+      "arms": {
+        "base": {
+          "success": false,
+          "attempt": 1,
+          "steps": 30,
+          "first": null,
+          "after": null,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 72315,
+          "adjusted": 72315
+        },
+        "skill": {
+          "success": false,
+          "attempt": 1,
+          "steps": 30,
+          "first": null,
+          "after": null,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 79966,
+          "adjusted": 79966
+        },
+        "search": {
+          "success": false,
+          "attempt": 1,
+          "steps": 30,
+          "first": null,
+          "after": null,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 73149,
+          "adjusted": 73149
+        },
+        "both": {
+          "success": false,
+          "attempt": 1,
+          "steps": 30,
+          "first": null,
+          "after": null,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 81156,
+          "adjusted": 81156
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "heat",
+      "task": "heat some tomato and put it in garbagecan.",
+      "trial": "trial_T20190908_225359_617900",
+      "arms": {
+        "base": {
+          "success": false,
+          "attempt": 1,
+          "steps": 30,
+          "first": 15,
+          "after": 15,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 4,
+          "tokens": 65079,
+          "adjusted": 65079
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 10,
+          "first": 6,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 16771,
+          "adjusted": 16771
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 22,
+          "first": 4,
+          "after": 18,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 6,
+          "tokens": 39526,
+          "adjusted": 39526
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 4,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 12024,
+          "adjusted": 12024
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "heat",
+      "task": "put a hot potato in garbagecan.",
+      "trial": "trial_T20190907_161853_945788",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 23,
+          "first": 5,
+          "after": 18,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 7,
+          "tokens": 48344,
+          "adjusted": 44482
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 9,
+          "first": 5,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 14364,
+          "adjusted": 14364
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 14,
+          "first": 3,
+          "after": 11,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 19980,
+          "adjusted": 19980
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 3,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 10381,
+          "adjusted": 10381
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "heat",
+      "task": "put a hot cup in cabinet.",
+      "trial": "trial_T20190907_083429_887065",
+      "arms": {
+        "base": {
+          "success": false,
+          "attempt": 1,
+          "steps": 30,
+          "first": null,
+          "after": null,
+          "wrong": 3,
+          "tool_errors": 0,
+          "repeats": 9,
+          "tokens": 86556,
+          "adjusted": 66509
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 28,
+          "first": 24,
+          "after": 4,
+          "wrong": 1,
+          "tool_errors": 0,
+          "repeats": 6,
+          "tokens": 64695,
+          "adjusted": 60939
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 18,
+          "first": 7,
+          "after": 11,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 30372,
+          "adjusted": 30372
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 9,
+          "first": 5,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 14609,
+          "adjusted": 14609
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "light",
+      "task": "look at mug under the desklamp.",
+      "trial": "trial_T20190908_161733_213242",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 10,
+          "first": 9,
+          "after": 1,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 12445,
+          "adjusted": 12445
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 6,
+          "first": 4,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 6741,
+          "adjusted": 6741
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 6,
+          "after": 1,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7278,
+          "adjusted": 7278
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 6,
+          "first": 4,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7061,
+          "adjusted": 7061
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "light",
+      "task": "examine the alarmclock with the desklamp.",
+      "trial": "trial_T20190908_222933_607649",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 6,
+          "first": 4,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 5974,
+          "adjusted": 5974
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 5,
+          "first": 3,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 5440,
+          "adjusted": 5440
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 5,
+          "first": 3,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 4560,
+          "adjusted": 4560
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 6,
+          "first": 4,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7041,
+          "adjusted": 7041
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "light",
+      "task": "examine the book with the desklamp.",
+      "trial": "trial_T20190908_020048_814402",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 20,
+          "first": 18,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 28778,
+          "adjusted": 28778
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 15,
+          "first": 13,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 23248,
+          "adjusted": 23248
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 6,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 8494,
+          "adjusted": 8494
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 12,
+          "first": 10,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 17343,
+          "adjusted": 17343
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "light",
+      "task": "examine the pencil with the desklamp.",
+      "trial": "trial_T20190908_220656_510400",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 5,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7082,
+          "adjusted": 7082
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 5,
+          "first": 3,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 5820,
+          "adjusted": 5820
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 3,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7039,
+          "adjusted": 7039
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 5,
+          "first": 3,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 5538,
+          "adjusted": 5538
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "light",
+      "task": "examine the bowl with the desklamp.",
+      "trial": "trial_T20190907_133953_562557",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 14,
+          "first": 4,
+          "after": 10,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 3,
+          "tokens": 20517,
+          "adjusted": 20517
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 14,
+          "first": 12,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 19709,
+          "adjusted": 19709
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 4,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 8513,
+          "adjusted": 8513
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 5,
+          "first": 3,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 5927,
+          "adjusted": 5927
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "two",
+      "task": "find two pillow and put them in sofa.",
+      "trial": "trial_T20190907_163240_345855",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 2,
+          "after": 6,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 8224,
+          "adjusted": 8224
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 2,
+          "after": 6,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 9433,
+          "adjusted": 9433
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 9,
+          "first": 3,
+          "after": 6,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 9612,
+          "adjusted": 9612
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 2,
+          "after": 6,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 9788,
+          "adjusted": 9788
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "two",
+      "task": "find two soapbar and put them in cabinet.",
+      "trial": "trial_T20190909_081720_491733",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 18,
+          "first": 10,
+          "after": 8,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 22442,
+          "adjusted": 22442
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 18,
+          "first": 10,
+          "after": 8,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 24330,
+          "adjusted": 24330
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 17,
+          "first": 2,
+          "after": 15,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 21323,
+          "adjusted": 21323
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 19,
+          "first": 2,
+          "after": 17,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 27802,
+          "adjusted": 27802
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "two",
+      "task": "put two keychain in safe.",
+      "trial": "trial_T20190909_012027_782483",
+      "arms": {
+        "base": {
+          "success": false,
+          "attempt": 1,
+          "steps": 30,
+          "first": 9,
+          "after": 21,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 51904,
+          "adjusted": 51904
+        },
+        "skill": {
+          "success": false,
+          "attempt": 1,
+          "steps": 30,
+          "first": 28,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 54916,
+          "adjusted": 54916
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 30,
+          "first": 15,
+          "after": 15,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 53720,
+          "adjusted": 53720
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 28,
+          "first": 21,
+          "after": 7,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 50605,
+          "adjusted": 50605
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "two",
+      "task": "put two peppershaker in drawer.",
+      "trial": "trial_T20190912_221016_460197",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 20,
+          "first": 13,
+          "after": 7,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 31379,
+          "adjusted": 31379
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 16,
+          "first": 7,
+          "after": 9,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 26554,
+          "adjusted": 26554
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 10,
+          "first": 3,
+          "after": 7,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 13463,
+          "adjusted": 13463
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 10,
+          "first": 3,
+          "after": 7,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 15037,
+          "adjusted": 15037
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "two",
+      "task": "find two toiletpaper and put them in cabinet.",
+      "trial": "trial_T20190906_202926_527010",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 17,
+          "first": 11,
+          "after": 6,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 20614,
+          "adjusted": 20614
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 17,
+          "first": 11,
+          "after": 6,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 22893,
+          "adjusted": 22893
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 17,
+          "first": 3,
+          "after": 14,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 21906,
+          "adjusted": 21906
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 17,
+          "first": 3,
+          "after": 14,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 24243,
+          "adjusted": 24243
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "simple",
+      "task": "put a soapbottle in toilet.",
+      "trial": "trial_T20190907_004351_281384",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 11,
+          "first": 9,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 10075,
+          "adjusted": 10075
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 4,
+          "first": 2,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 3072,
+          "adjusted": 3072
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "simple",
+      "task": "put a pencil in shelf.",
+      "trial": "trial_T20190908_122154_042763",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 4,
+          "first": 2,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 3062,
+          "adjusted": 3062
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 4,
+          "first": 2,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 3147,
+          "adjusted": 3147
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "simple",
+      "task": "put some saltshaker on cabinet.",
+      "trial": "trial_T20190906_191501_563086",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 14,
+          "first": 12,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 18278,
+          "adjusted": 18278
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 6,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 9371,
+          "adjusted": 9371
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "simple",
+      "task": "put a peppershaker in drawer.",
+      "trial": "trial_T20190918_154326_823501",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 5,
+          "first": 2,
+          "after": 3,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 4683,
+          "adjusted": 4683
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 5,
+          "first": 2,
+          "after": 3,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 4807,
+          "adjusted": 4807
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "simple",
+      "task": "put a vase in safe.",
+      "trial": "trial_T20190908_205204_244321",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 15,
+          "first": 12,
+          "after": 3,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 17294,
+          "adjusted": 17294
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 16,
+          "first": 13,
+          "after": 3,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 19444,
+          "adjusted": 19444
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "cool",
+      "task": "cool some pan and put it in countertop.",
+      "trial": "trial_T20190908_114545_244903",
+      "arms": {
+        "base": {
+          "success": false,
+          "attempt": 1,
+          "steps": 30,
+          "first": null,
+          "after": null,
+          "wrong": 1,
+          "tool_errors": 0,
+          "repeats": 7,
+          "tokens": 63879,
+          "adjusted": 63879
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 19,
+          "first": 15,
+          "after": 4,
+          "wrong": 1,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 30036,
+          "adjusted": 30036
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 9,
+          "first": 5,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 10219,
+          "adjusted": 10219
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 4,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 10093,
+          "adjusted": 10093
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "cool",
+      "task": "put a cool tomato in microwave.",
+      "trial": "trial_T20190909_102710_795182",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 9,
+          "first": 4,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 10465,
+          "adjusted": 10465
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 9,
+          "first": 4,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 11769,
+          "adjusted": 11769
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 2,
+          "after": 6,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 8690,
+          "adjusted": 8690
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 2,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 8425,
+          "adjusted": 8425
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "cool",
+      "task": "put a cool bread in countertop.",
+      "trial": "trial_T20190908_091747_866951",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 24,
+          "first": 20,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 37827,
+          "adjusted": 37827
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 26,
+          "first": 22,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 48788,
+          "adjusted": 48788
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 4,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 9565,
+          "adjusted": 9565
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 4,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 10751,
+          "adjusted": 10751
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "cool",
+      "task": "cool some mug and put it in cabinet.",
+      "trial": "trial_T20190909_121710_650938",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 2,
+          "after": 6,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 9574,
+          "adjusted": 9574
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 6,
+          "first": 2,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 6813,
+          "adjusted": 6813
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 2,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7387,
+          "adjusted": 7387
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 2,
+          "after": 6,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 9643,
+          "adjusted": 9643
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "cool",
+      "task": "cool some potato and put it in microwave.",
+      "trial": "trial_T20190907_033306_962974",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 15,
+          "first": 10,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 20926,
+          "adjusted": 20926
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 19,
+          "first": 14,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 31872,
+          "adjusted": 31872
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 10,
+          "first": 3,
+          "after": 7,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 12726,
+          "adjusted": 12726
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 3,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 10640,
+          "adjusted": 10640
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "clean",
+      "task": "clean some cloth and put it in countertop.",
+      "trial": "trial_T20190908_114340_674467",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 4,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7090,
+          "adjusted": 7090
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 3,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 6602,
+          "adjusted": 6602
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 4,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7083,
+          "adjusted": 7083
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 9,
+          "first": 5,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 10026,
+          "adjusted": 10026
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "clean",
+      "task": "clean some soapbar and put it in countertop.",
+      "trial": "trial_T20190907_074124_966890",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 20,
+          "first": 16,
+          "after": 4,
+          "wrong": 2,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 25499,
+          "adjusted": 25499
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 16,
+          "first": 12,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 20493,
+          "adjusted": 20493
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 3,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 6136,
+          "adjusted": 6136
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 3,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7021,
+          "adjusted": 7021
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "clean",
+      "task": "put a clean spatula in drawer.",
+      "trial": "trial_T20190907_080730_211959",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 27,
+          "first": 22,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 47842,
+          "adjusted": 47842
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 21,
+          "first": 17,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 37603,
+          "adjusted": 37603
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 9,
+          "first": 4,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 11548,
+          "adjusted": 11548
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 9,
+          "first": 4,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 12896,
+          "adjusted": 12896
+        }
+      }
+    },
+    {
+      "group": "earlier",
+      "case": "clean",
+      "task": "put a clean pan in countertop.",
+      "trial": "trial_T20190908_032543_712058",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 2,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7151,
+          "adjusted": 7151
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 17,
+          "first": 13,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 25135,
+          "adjusted": 25135
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 6,
+          "first": 2,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 5915,
+          "adjusted": 5915
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 6,
+          "first": 2,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 6784,
+          "adjusted": 6784
+        }
+      }
+    },
+    {
+      "group": "fresh",
+      "case": "heat",
+      "task": "heat some egg and put it in garbagecan.",
+      "trial": "trial_T20190908_113523_123938",
+      "arms": {
+        "base": {
+          "success": false,
+          "attempt": 1,
+          "steps": 30,
+          "first": null,
+          "after": null,
+          "wrong": 2,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 64829,
+          "adjusted": 64829
+        },
+        "skill": {
+          "success": false,
+          "attempt": 1,
+          "steps": 30,
+          "first": null,
+          "after": null,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 75759,
+          "adjusted": 75759
+        },
+        "search": {
+          "success": false,
+          "attempt": 1,
+          "steps": 30,
+          "first": null,
+          "after": null,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 68787,
+          "adjusted": 68787
+        },
+        "both": {
+          "success": false,
+          "attempt": 1,
+          "steps": 30,
+          "first": null,
+          "after": null,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 77833,
+          "adjusted": 77833
+        }
+      }
+    },
+    {
+      "group": "fresh",
+      "case": "heat",
+      "task": "put a hot mug in cabinet.",
+      "trial": "trial_T20190909_021100_341887",
+      "arms": {
+        "base": {
+          "success": false,
+          "attempt": 1,
+          "steps": 30,
+          "first": 2,
+          "after": 28,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 16,
+          "tokens": 64897,
+          "adjusted": 64897
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 6,
+          "first": 2,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7470,
+          "adjusted": 7470
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 20,
+          "first": 2,
+          "after": 18,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 6,
+          "tokens": 32434,
+          "adjusted": 29325
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 6,
+          "first": 2,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7562,
+          "adjusted": 7562
+        }
+      }
+    },
+    {
+      "group": "fresh",
+      "case": "light",
+      "task": "look at cd under the desklamp.",
+      "trial": "trial_T20190908_141942_810052",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 9,
+          "first": 8,
+          "after": 1,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 12141,
+          "adjusted": 12141
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 5,
+          "first": 3,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 5818,
+          "adjusted": 5818
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 7,
+          "after": 1,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 9915,
+          "adjusted": 9915
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 5,
+          "first": 3,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 5850,
+          "adjusted": 5850
+        }
+      }
+    },
+    {
+      "group": "fresh",
+      "case": "light",
+      "task": "examine the mug with the desklamp.",
+      "trial": "trial_T20190908_201444_037645",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 6,
+          "first": 4,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 5585,
+          "adjusted": 5585
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 5,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 8888,
+          "adjusted": 8888
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 3,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7710,
+          "adjusted": 7710
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 5,
+          "first": 3,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 5855,
+          "adjusted": 5855
+        }
+      }
+    },
+    {
+      "group": "fresh",
+      "case": "two",
+      "task": "find two cd and put them in safe.",
+      "trial": "trial_T20190907_051013_060265",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 17,
+          "first": 9,
+          "after": 8,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 22676,
+          "adjusted": 22676
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 21,
+          "first": 13,
+          "after": 8,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 31123,
+          "adjusted": 31123
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 14,
+          "first": 2,
+          "after": 12,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 17246,
+          "adjusted": 17246
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 9,
+          "first": 2,
+          "after": 7,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 10520,
+          "adjusted": 10520
+        }
+      }
+    },
+    {
+      "group": "fresh",
+      "case": "two",
+      "task": "put two soapbar in garbagecan.",
+      "trial": "trial_T20190909_064053_839817",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 16,
+          "first": 10,
+          "after": 6,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 18086,
+          "adjusted": 18086
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 16,
+          "first": 10,
+          "after": 6,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 20459,
+          "adjusted": 20459
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 2,
+          "after": 6,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7440,
+          "adjusted": 7440
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 2,
+          "after": 6,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 8713,
+          "adjusted": 8713
+        }
+      }
+    },
+    {
+      "group": "fresh",
+      "case": "simple",
+      "task": "put a pencil in shelf.",
+      "trial": "trial_T20190908_121952_610012",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 4,
+          "first": 2,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 3086,
+          "adjusted": 3086
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 4,
+          "first": 2,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 3237,
+          "adjusted": 3237
+        }
+      }
+    },
+    {
+      "group": "fresh",
+      "case": "simple",
+      "task": "put some mug on desk.",
+      "trial": "trial_T20190909_203041_433487",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 4,
+          "first": 2,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 2978,
+          "adjusted": 2978
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 4,
+          "first": 2,
+          "after": 2,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 3121,
+          "adjusted": 3121
+        }
+      }
+    },
+    {
+      "group": "fresh",
+      "case": "cool",
+      "task": "cool some lettuce and put it in countertop.",
+      "trial": "trial_T20190909_123133_763972",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 18,
+          "first": 14,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 26273,
+          "adjusted": 26273
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 18,
+          "first": 14,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 29574,
+          "adjusted": 29574
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 3,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 9825,
+          "adjusted": 9825
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 3,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 9239,
+          "adjusted": 9239
+        }
+      }
+    },
+    {
+      "group": "fresh",
+      "case": "cool",
+      "task": "put a cool pan in countertop.",
+      "trial": "trial_T20190908_114622_738670",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 6,
+          "first": 2,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 5804,
+          "adjusted": 5804
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 6,
+          "first": 2,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 6686,
+          "adjusted": 6686
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 5,
+          "first": 2,
+          "after": 3,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 5018,
+          "adjusted": 5018
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 6,
+          "first": 2,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 6893,
+          "adjusted": 6893
+        }
+      }
+    },
+    {
+      "group": "fresh",
+      "case": "clean",
+      "task": "clean some spatula and put it in drawer.",
+      "trial": "trial_T20190907_080825_222432",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 3,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 9587,
+          "adjusted": 9587
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 3,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 10684,
+          "adjusted": 10684
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 3,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 9633,
+          "adjusted": 9633
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 8,
+          "first": 3,
+          "after": 5,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 10754,
+          "adjusted": 10754
+        }
+      }
+    },
+    {
+      "group": "fresh",
+      "case": "clean",
+      "task": "put a clean soapbar in countertop.",
+      "trial": "trial_T20190907_074106_050405",
+      "arms": {
+        "base": {
+          "success": true,
+          "attempt": 1,
+          "steps": 13,
+          "first": 9,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 12955,
+          "adjusted": 12955
+        },
+        "skill": {
+          "success": true,
+          "attempt": 1,
+          "steps": 13,
+          "first": 9,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 14950,
+          "adjusted": 14950
+        },
+        "search": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 3,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 6592,
+          "adjusted": 6592
+        },
+        "both": {
+          "success": true,
+          "attempt": 1,
+          "steps": 7,
+          "first": 3,
+          "after": 4,
+          "wrong": 0,
+          "tool_errors": 0,
+          "repeats": 0,
+          "tokens": 7316,
+          "adjusted": 7316
+        }
+      }
+    }
+  ]
+}
