@@ -1,0 +1,473 @@
+{
+  "heat": {
+    "source": "trial_T20190909_062333_424779",
+    "history": {
+      "patterns": [],
+      "examples": [
+        {
+          "task_id": "trial_T20190908_070946_578973",
+          "task": "put a hot plate in cabinet.",
+          "status": "success",
+          "facts": [
+            {
+              "step": 17,
+              "context": "take countertop held=empty local=True door=unknown",
+              "result": "confirmed",
+              "command": "take plate 2 from countertop 2",
+              "feedback": "You pick up the plate 2 from the countertop 2."
+            },
+            {
+              "step": 22,
+              "context": "heat microwave held=same local=True door=closed",
+              "result": "confirmed",
+              "command": "heat plate 2 with microwave 1",
+              "feedback": "You heat the plate 2 using the microwave 1."
+            },
+            {
+              "step": 24,
+              "context": "move cabinet held=same local=True door=open",
+              "result": "confirmed",
+              "command": "move plate 2 to cabinet 1",
+              "feedback": "You move the plate 2 to the cabinet 1."
+            }
+          ],
+          "inspected": 11
+        },
+        {
+          "task_id": "trial_T20190908_122951_021026",
+          "task": "heat some egg and put it in countertop.",
+          "status": "step_limit",
+          "facts": [],
+          "inspected": 17
+        }
+      ],
+      "successful_paths": {
+        "take@source1 heat move": 1
+      }
+    },
+    "skills": [
+      {
+        "id": "skill-0001",
+        "name": "heat-and-deliver-target",
+        "description": "When the goal requires a heated target to reach a destination, complete heating and final placement without stopping early.",
+        "steps": [
+          "Take one matching target from its observed location and confirm that it is held.",
+          "At the microwave, issue the heat command for the held target and confirm the heating feedback; a reported closed microwave did not prevent success.",
+          "Move the heated target to the requested destination and confirm placement feedback before treating the goal as complete."
+        ],
+        "preconditions": "A matching target is observed and accessible.",
+        "effects": "The target is heated and then placed at the requested destination.",
+        "success_criteria": "Feedback confirms both heating of the target and its move to the destination."
+      },
+      {
+        "id": "skill-0002",
+        "name": "locate-target-without-rechecking",
+        "description": "When the requested target's location is unknown, discover it by inspecting candidates while tracking cleared locations.",
+        "steps": [
+          "Inspect candidate locations for the requested target, stop when its presence is observed, and avoid rechecking locations already cleared during discovery."
+        ],
+        "preconditions": "The target's location is unknown and no matching target is held.",
+        "effects": "The requested target is found at an inspected location.",
+        "success_criteria": "The observation lists the requested target at the current location."
+      }
+    ],
+    "scores": [
+      0.8500000000000001,
+      0.8875000000000001
+    ],
+    "dev": {
+      "none": {
+        "task_id": "trial_T20190907_161745_664033",
+        "task": "heat some potato and put it in garbagecan.",
+        "step_count": 25,
+        "status": "success",
+        "tokens": 43517,
+        "model": "deepseek-flash"
+      },
+      "single": {
+        "task_id": "trial_T20190907_161745_664033",
+        "task": "heat some potato and put it in garbagecan.",
+        "step_count": 8,
+        "status": "success",
+        "tokens": 11128,
+        "model": "deepseek-flash"
+      },
+      "final": {
+        "task_id": "trial_T20190907_161745_664033",
+        "task": "heat some potato and put it in garbagecan.",
+        "step_count": 8,
+        "status": "success",
+        "tokens": 11278,
+        "model": "deepseek-flash"
+      },
+      "pooled": {
+        "task_id": "trial_T20190907_161745_664033",
+        "task": "heat some potato and put it in garbagecan.",
+        "step_count": 17,
+        "status": "success",
+        "tokens": 29265,
+        "model": "deepseek-flash"
+      },
+      "joint": {
+        "task_id": "trial_T20190907_161745_664033",
+        "task": "heat some potato and put it in garbagecan.",
+        "step_count": 11,
+        "status": "success",
+        "tokens": 16927,
+        "model": "deepseek-flash"
+      }
+    },
+    "blind": {
+      "none": {
+        "task_id": "trial_T20190907_083507_594820",
+        "task": "put a hot cup in cabinet.",
+        "step_count": 30,
+        "status": "step_limit",
+        "tokens": 68863,
+        "model": "deepseek-flash"
+      },
+      "single": {
+        "task_id": "trial_T20190907_083507_594820",
+        "task": "put a hot cup in cabinet.",
+        "step_count": 30,
+        "status": "step_limit",
+        "tokens": 79260,
+        "model": "deepseek-flash"
+      },
+      "final": {
+        "task_id": "trial_T20190907_083507_594820",
+        "task": "put a hot cup in cabinet.",
+        "step_count": 30,
+        "status": "step_limit",
+        "tokens": 76322,
+        "model": "deepseek-flash"
+      }
+    }
+  },
+  "light": {
+    "source": "trial_T20190907_154618_526741",
+    "history": {
+      "patterns": [
+        {
+          "context": "use desklamp held=empty local=True door=unknown",
+          "confirmed": 2,
+          "rejected": 0,
+          "possible_conflict": false
+        },
+        {
+          "context": "take desk held=empty local=True door=unknown",
+          "confirmed": 2,
+          "rejected": 0,
+          "possible_conflict": false
+        }
+      ],
+      "examples": [
+        {
+          "task_id": "trial_T20190907_150418_457594",
+          "task": "look at vase under the desklamp.",
+          "status": "success",
+          "facts": [
+            {
+              "step": 2,
+              "context": "use desklamp held=empty local=True door=unknown",
+              "result": "confirmed",
+              "command": "use desklamp 1",
+              "feedback": "You turn on the desklamp 1."
+            },
+            {
+              "step": 7,
+              "context": "take desk held=empty local=True door=unknown",
+              "result": "confirmed",
+              "command": "take vase 4 from desk 1",
+              "feedback": "You pick up the vase 4 from the desk 1."
+            }
+          ],
+          "inspected": 1
+        },
+        {
+          "task_id": "trial_T20190908_201550_622420",
+          "task": "look at laptop under the desklamp.",
+          "status": "success",
+          "facts": [
+            {
+              "step": 2,
+              "context": "use desklamp held=empty local=True door=unknown",
+              "result": "confirmed",
+              "command": "use desklamp 1",
+              "feedback": "You turn on the desklamp 1."
+            },
+            {
+              "step": 7,
+              "context": "take desk held=empty local=True door=unknown",
+              "result": "confirmed",
+              "command": "take laptop 1 from desk 1",
+              "feedback": "You pick up the laptop 1 from the desk 1."
+            }
+          ],
+          "inspected": 1
+        }
+      ],
+      "successful_paths": {
+        "use take@source1": 2
+      }
+    },
+    "skills": [
+      {
+        "id": "skill-0001",
+        "name": "Inspect a portable target under an active desklamp",
+        "description": "When the task asks to examine or look at a portable target with a desklamp.",
+        "steps": [
+          "Search only unchecked locations and containers until the target object appears; do not revisit already cleared locations.",
+          "Take the discovered target object, or take it after the desklamp is already active, and keep it held for the final condition.",
+          "Carry the held target object to the desklamp location; if the desklamp is not active, run `use desklamp`.",
+          "Confirm the shared end state: the target object remains held and the desklamp activation feedback has been observed."
+        ],
+        "preconditions": "A portable target object is available and the desklamp is reachable.",
+        "effects": "The target object is held and the desklamp is active.",
+        "success_criteria": "Desklamp activation feedback is observed while the target object is held."
+      }
+    ],
+    "scores": [
+      0.9125000000000001
+    ],
+    "dev": {
+      "none": {
+        "task_id": "trial_T20190907_133935_066606",
+        "task": "look at bowl under the desklamp.",
+        "step_count": 7,
+        "status": "success",
+        "tokens": 7264,
+        "model": "deepseek-flash"
+      },
+      "single": {
+        "task_id": "trial_T20190907_133935_066606",
+        "task": "look at bowl under the desklamp.",
+        "step_count": 5,
+        "status": "success",
+        "tokens": 6529,
+        "model": "deepseek-flash"
+      },
+      "final": {
+        "task_id": "trial_T20190907_133935_066606",
+        "task": "look at bowl under the desklamp.",
+        "step_count": 6,
+        "status": "success",
+        "tokens": 7298,
+        "model": "deepseek-flash"
+      },
+      "pooled": {
+        "task_id": "trial_T20190907_133935_066606",
+        "task": "look at bowl under the desklamp.",
+        "step_count": 12,
+        "status": "success",
+        "tokens": 29867,
+        "model": "deepseek-flash"
+      },
+      "joint": {
+        "task_id": "trial_T20190907_133935_066606",
+        "task": "look at bowl under the desklamp.",
+        "step_count": 7,
+        "status": "success",
+        "tokens": 9300,
+        "model": "deepseek-flash"
+      }
+    },
+    "blind": {
+      "none": {
+        "task_id": "trial_T20190908_220545_153480",
+        "task": "look at pencil under the desklamp.",
+        "step_count": 11,
+        "status": "success",
+        "tokens": 27779,
+        "model": "deepseek-flash"
+      },
+      "single": {
+        "task_id": "trial_T20190908_220545_153480",
+        "task": "look at pencil under the desklamp.",
+        "step_count": 11,
+        "status": "success",
+        "tokens": 16841,
+        "model": "deepseek-flash"
+      },
+      "final": {
+        "task_id": "trial_T20190908_220545_153480",
+        "task": "look at pencil under the desklamp.",
+        "step_count": 5,
+        "status": "success",
+        "tokens": 5810,
+        "model": "deepseek-flash"
+      }
+    }
+  },
+  "two": {
+    "source": "trial_T20190907_165826_194855",
+    "history": {
+      "patterns": [],
+      "examples": [
+        {
+          "task_id": "trial_T20190910_222914_814642",
+          "task": "find two spraybottle and put them in toilet.",
+          "status": "success",
+          "facts": [
+            {
+              "step": 7,
+              "context": "take cabinet held=empty local=True door=open",
+              "result": "confirmed",
+              "command": "take spraybottle 2 from cabinet 3",
+              "feedback": "You pick up the spraybottle 2 from the cabinet 3."
+            },
+            {
+              "step": 12,
+              "context": "move toilet held=same local=True door=unknown",
+              "result": "confirmed",
+              "command": "move spraybottle 2 to toilet 1",
+              "feedback": "You move the spraybottle 2 to the toilet 1."
+            },
+            {
+              "step": 18,
+              "context": "take garbagecan held=empty local=True door=unknown",
+              "result": "confirmed",
+              "command": "take spraybottle 1 from garbagecan 1",
+              "feedback": "You pick up the spraybottle 1 from the garbagecan 1."
+            },
+            {
+              "step": 20,
+              "context": "move toilet held=same local=True door=unknown",
+              "result": "confirmed",
+              "command": "move spraybottle 1 to toilet 1",
+              "feedback": "You move the spraybottle 1 to the toilet 1."
+            }
+          ],
+          "inspected": 11
+        },
+        {
+          "task_id": "trial_T20190907_111251_461099",
+          "task": "put two toiletpaper in drawer.",
+          "status": "success",
+          "facts": [
+            {
+              "step": 20,
+              "context": "take toilet held=empty local=True door=unknown",
+              "result": "confirmed",
+              "command": "take toiletpaper 1 from toilet 1",
+              "feedback": "You pick up the toiletpaper 1 from the toilet 1."
+            },
+            {
+              "step": 22,
+              "context": "move drawer held=same local=True door=open",
+              "result": "confirmed",
+              "command": "move toiletpaper 1 to drawer 1",
+              "feedback": "You move the toiletpaper 1 to the drawer 1."
+            },
+            {
+              "step": 24,
+              "context": "take toilet held=empty local=True door=unknown",
+              "result": "confirmed",
+              "command": "take toiletpaper 2 from toilet 1",
+              "feedback": "You pick up the toiletpaper 2 from the toilet 1."
+            },
+            {
+              "step": 26,
+              "context": "move drawer held=same local=True door=open",
+              "result": "confirmed",
+              "command": "move toiletpaper 2 to drawer 1",
+              "feedback": "You move the toiletpaper 2 to the drawer 1."
+            }
+          ],
+          "inspected": 11
+        }
+      ],
+      "successful_paths": {
+        "take@source1 move take@source1 move": 1,
+        "take@source1 move take@source2 move": 1
+      }
+    },
+    "skills": [
+      {
+        "id": "skill-0001",
+        "name": "multi-target delivery loop",
+        "description": "When a task requests multiple matching target objects at one destination.",
+        "steps": [
+          "Discover a source containing matching target objects and record how many remain.",
+          "Carry one target to the destination and place it with \"move <target> to <destination>\".",
+          "Revisit a known source only while it still contains matching targets; otherwise resume discovery.",
+          "Repeat until the final placement confirms the requested count, then stop."
+        ],
+        "preconditions": "Task requests multiple matching target objects at a known destination.",
+        "effects": "The requested number of target objects is placed at the destination.",
+        "success_criteria": "Final placement feedback confirms delivery count equals the requested count."
+      }
+    ],
+    "scores": [
+      0.9750000000000001
+    ],
+    "dev": {
+      "none": {
+        "task_id": "trial_T20190912_221141_608117",
+        "task": "find two peppershaker and put them in drawer.",
+        "step_count": 14,
+        "status": "success",
+        "tokens": 18388,
+        "model": "deepseek-flash"
+      },
+      "single": {
+        "task_id": "trial_T20190912_221141_608117",
+        "task": "find two peppershaker and put them in drawer.",
+        "step_count": 16,
+        "status": "success",
+        "tokens": 27354,
+        "model": "deepseek-flash"
+      },
+      "final": {
+        "task_id": "trial_T20190912_221141_608117",
+        "task": "find two peppershaker and put them in drawer.",
+        "step_count": 14,
+        "status": "success",
+        "tokens": 22342,
+        "model": "deepseek-flash"
+      },
+      "pooled": {
+        "task_id": "trial_T20190912_221141_608117",
+        "task": "find two peppershaker and put them in drawer.",
+        "step_count": 14,
+        "status": "success",
+        "tokens": 22343,
+        "model": "deepseek-flash"
+      },
+      "joint": {
+        "task_id": "trial_T20190912_221141_608117",
+        "task": "find two peppershaker and put them in drawer.",
+        "step_count": 13,
+        "status": "success",
+        "tokens": 22515,
+        "model": "deepseek-flash"
+      }
+    },
+    "blind": {
+      "none": {
+        "task_id": "trial_T20190907_163327_486300",
+        "task": "put two pillow in sofa.",
+        "step_count": 9,
+        "status": "success",
+        "tokens": 9218,
+        "model": "deepseek-flash"
+      },
+      "single": {
+        "task_id": "trial_T20190907_163327_486300",
+        "task": "put two pillow in sofa.",
+        "step_count": 8,
+        "status": "success",
+        "tokens": 9777,
+        "model": "deepseek-flash"
+      },
+      "final": {
+        "task_id": "trial_T20190907_163327_486300",
+        "task": "put two pillow in sofa.",
+        "step_count": 8,
+        "status": "success",
+        "tokens": 9466,
+        "model": "deepseek-flash"
+      }
+    }
+  }
+}

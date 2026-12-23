@@ -17,7 +17,7 @@ def check_cache(folder, inputs):
     path = folder / "inputs.json"
     root = Path(__file__).resolve().parent
     code = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
-            for pattern in ("llm.py","closed_loop.py","loop_support.py","multi_extract.py","skill_quality.py","quality_report.py","promotion.py","multi_quality.py","evolution.py", "policies/*.py", "skill_tools/*.py", "core/*.py", "environments/*.py")
+            for pattern in ("llm.py","closed_loop.py","loop_support.py","multi_extract.py","experience.py","skill_quality.py","quality_report.py","promotion.py","multi_quality.py","evolution.py", "policies/*.py", "skill_tools/*.py", "core/*.py", "environments/*.py")
             for p in root.glob(pattern) if not p.name.startswith("test_")}
     stamp = dict(model=llm.MODEL_NAME, code=fingerprint(code), inputs=fingerprint(inputs))
     if path.exists():
@@ -72,6 +72,16 @@ def deletion_probes(folder, source, opts):
     rows = [t for t in trace if t["valid"] and not t.get("environment_error")]
     # Try skipping complete search segments before the last approach to a target.
     proposals = []
+    # A deposit followed by retrieving the very same item may be pure backtracking.
+    # Probe the whole interval together; never drop it on syntax alone.
+    for i, row in enumerate(rows):
+        cmd = command(row)
+        if cmd.startswith("move ") and " to " in cmd:
+            item, place = cmd[5:].split(" to ", 1)
+            for j in range(i + 1, len(rows)):
+                if command(rows[j]) == f"take {item} from {place}":
+                    proposals.append([r["step"] for r in rows[i:j+1]])
+                    break
     start = last_go = 0
     for i, row in enumerate(rows):
         cmd = command(row)

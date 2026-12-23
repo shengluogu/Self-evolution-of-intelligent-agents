@@ -15,6 +15,7 @@ from policies.llm_policy import choose_action_with_deepseek
 from policies.reflection import reflect
 from environments.alfworld_adapter import ALFWorldAdapter
 from multi_extract import extract_skills
+from experience import history, induction
 from quality_report import read, write, load_episode
 from skill_quality import score_group
 from promotion import evaluate
@@ -167,7 +168,11 @@ def review_drafts(drafts):
 def prepare(folder,source,feedback=None,opts=None):
     if not source["success"]:
         return []
-    check_cache(folder/"preparation", [source,feedback,opts,snapshot(store.SKILLS_DIR)])
+    prior = history(store.SKILLS_DIR, source) if source.get("game") else []
+    context = induction(prior) if prior else None
+    check_cache(folder/"preparation", [source,feedback,opts,snapshot(store.SKILLS_DIR),context])
+    if context:
+        write(folder/"experience.json", context)
     path=folder/"drafts.json"
     if path.exists() and not (folder/"preparation"/"complete").exists():
         raise ValueError("Unversioned drafts; use fresh directory")
@@ -178,10 +183,11 @@ def prepare(folder,source,feedback=None,opts=None):
                 drafts = [revision.model_dump()]
                 write(folder/"revision.json", drafts[0])
             else:
-                trace = deletion_probes(folder, source, opts)
-                drafts = extract_skills(source["task"], trace, feedback=feedback)
+                replay_trace = deletion_probes(folder, source, opts)
+                drafts = extract_skills(source["task"], source["trace"], feedback=feedback,
+                                        replay_trace=replay_trace, experience=context)
                 write(folder/"extracted.json", drafts)
-                drafts = review_drafts(screen(folder, dict(source, trace=trace), drafts))
+                drafts = review_drafts(screen(folder, source, drafts))
         write(path,drafts)
         (folder/"preparation"/"complete").touch()
     return [dict(public_skill(p), id=f"skill-{i:04}")
@@ -345,9 +351,10 @@ def learn(folder,opts,source,workers=4,*,validation=None,fixed_budget=False,prep
         if (folder/"screen.json").exists() and read(folder/"screen.json"):
             write(feedback,dict(reason="static or merge rejection",screen=read(folder/"screen.json")))
         return []
-    trials=validation_ids(opts,source) if validation is None else validation
-    if source["task_id"] in trials:
-        raise ValueError("Source in validation set")
+    used = {r["task_id"] for r in history(library, source)} | {source["task_id"]}
+    trials=validation_ids(opts,source,exclude=used) if validation is None else validation
+    if used.intersection(trials):
+        raise ValueError("Source in validation set (including prior experience)")
     opts=dict(opts,split="valid_seen")
     if len(trials)<3:
         raise ValueError("Too few distinct validation objects")
@@ -415,6 +422,7 @@ def daily(args):
                 print("Log:",folder,flush=True)
                 r=episode((folder/"task",opts,trial,None))
                 record_use(folder,library,r)
+                history(library, r, record=True)
                 if r["success"]:
                     learn(folder,opts,r)
                 elif r.get("status") != "no_legal_actions":

@@ -55,6 +55,7 @@ def skill_conditions(steps, sources):
 def merged_evidence(steps, sources):
     """Only verbatim, supported rules may survive a merge."""
     by_rule = {}
+    references = {}
     for source in sources:
         rows = getattr(source, "evidence", [])
         for i, row in enumerate(rows):
@@ -62,11 +63,22 @@ def merged_evidence(steps, sources):
             if not rule and len(rows)==len(source.steps):
                 rule = source.steps[i]
             if rule and row.get("step") and row.get("action") and row.get("feedback"):
+                # Keep a single primary row for the scorer, but retain independent
+                # scene references for the exact same rule across repeated merges.
+                refs = references.setdefault(rule, {})
+                if row.get("source_id"):
+                    refs.setdefault(row["source_id"], row["step"])
+                for ref in row.get("supporting_steps", []):
+                    refs.setdefault(ref["source_id"], ref["step"])
                 by_rule.setdefault(rule, dict(row, rule=rule, source_id=row.get("source_id")
                                                or getattr(source, "source_task", None)
                                                or getattr(source, "id", "candidate")))
     if not steps or any(rule not in by_rule for rule in steps):
         return None
+    for rule, refs in references.items():
+        if len(refs) > 1:
+            by_rule[rule]["supporting_steps"] = [
+                dict(source_id=scene, step=step) for scene, step in refs.items()]
     return [by_rule[rule] for rule in steps]
 
 

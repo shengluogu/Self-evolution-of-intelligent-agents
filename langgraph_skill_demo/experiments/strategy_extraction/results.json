@@ -1,0 +1,281 @@
+{
+  "heat": {
+    "source": "trial_T20190909_062333_424779",
+    "skills": [
+      {
+        "id": "skill-0001",
+        "name": "Heat then deliver target",
+        "description": "Starting with the target held, use the heating appliance and place the target at the requested destination.",
+        "steps": [
+          "Carry the target to the heating appliance.",
+          "Heat the target with the appliance; this succeeded even when the appliance was reported closed.",
+          "Carry the heated target to the destination.",
+          "Move the target into the destination and stop once placement is confirmed."
+        ],
+        "preconditions": "Target is held and a heating appliance and destination are available.",
+        "effects": "Target is heated and placed at the destination.",
+        "success_criteria": "Feedback confirms heating, then confirms the target was moved to the destination."
+      },
+      {
+        "id": "skill-0002",
+        "name": "Stop search once target is exposed",
+        "description": "When the target's location is unknown, inspect candidate locations once and stop discovery as soon as the observation reveals the target on an exposed surface.",
+        "steps": [
+          "Inspect a new candidate location and look for the target among visible objects; cease further location searches once it appears."
+        ],
+        "preconditions": "Target is not held and its location is unknown; candidate locations remain unvisited.",
+        "effects": "Target location is identified without revisiting cleared locations.",
+        "success_criteria": "Observation lists the target at the current location and search stops."
+      }
+    ],
+    "evidence": {
+      "Stop search once target is exposed": [
+        16
+      ],
+      "Heat then deliver target": [
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "grades": [
+      [
+        "Stop search once target is exposed",
+        0.9750000000000001
+      ],
+      [
+        "Heat then deliver target",
+        0.9125000000000001
+      ]
+    ],
+    "test": {
+      "structured": {
+        "task": "put a hot cup in cabinet.",
+        "task_id": "trial_T20190907_083346_800823",
+        "model": "deepseek-flash",
+        "step_count": 10,
+        "status": "success",
+        "tokens": 13415
+      },
+      "strategy": {
+        "task": "put a hot cup in cabinet.",
+        "task_id": "trial_T20190907_083346_800823",
+        "model": "deepseek-flash",
+        "step_count": 9,
+        "status": "success",
+        "tokens": 12398
+      }
+    },
+    "holdout": {
+      "structured": {
+        "task": "heat some apple and put it in fridge.",
+        "task_id": "trial_T20190906_182259_116320",
+        "model": "deepseek-flash",
+        "step_count": 30,
+        "status": "step_limit",
+        "tokens": 72796
+      },
+      "strategy": {
+        "task": "heat some apple and put it in fridge.",
+        "task_id": "trial_T20190906_182259_116320",
+        "model": "deepseek-flash",
+        "step_count": 30,
+        "status": "step_limit",
+        "tokens": 77170
+      }
+    },
+    "fresh": {
+      "structured": {
+        "task": "put a hot tomato in garbagecan.",
+        "task_id": "trial_T20190908_225453_272533",
+        "model": "deepseek-flash",
+        "step_count": 7,
+        "status": "success",
+        "tokens": 9342
+      },
+      "strategy": {
+        "task": "put a hot tomato in garbagecan.",
+        "task_id": "trial_T20190908_225453_272533",
+        "model": "deepseek-flash",
+        "step_count": 7,
+        "status": "success",
+        "tokens": 9414
+      }
+    }
+  },
+  "light": {
+    "source": "trial_T20190907_154618_526741",
+    "skills": [
+      {
+        "id": "skill-0001",
+        "name": "Locate and activate tool for held target",
+        "description": "When a target must be examined using a required tool, discover both without revisiting cleared locations.",
+        "steps": [
+          "Inspect only unvisited receptacles until the target object is observed, then stop searching for it.",
+          "Pick up the target object and keep it in inventory.",
+          "While carrying the target, inspect remaining unvisited receptacles until the required desk lamp is found; avoid parking and retaking the target on an intermediate surface.",
+          "Activate the desk lamp with the environment's use action while still holding the target."
+        ],
+        "preconditions": "The target and required desk lamp are not yet identified, and the agent is not holding the target.",
+        "effects": "The target is held and the required desk lamp is activated at its discovered location.",
+        "success_criteria": "The desk lamp reports that it turns on while the target remains in inventory."
+      }
+    ],
+    "evidence": {
+      "Locate and activate tool for held target": [
+        11,
+        12,
+        22,
+        23
+      ]
+    },
+    "grades": [
+      [
+        "Locate and activate tool for held target",
+        0.9500000000000001
+      ]
+    ],
+    "test": {
+      "structured": {
+        "task": "examine the book with the desklamp.",
+        "task_id": "trial_T20190908_020029_636862",
+        "model": "deepseek-flash",
+        "step_count": 16,
+        "status": "success",
+        "tokens": 26552
+      },
+      "strategy": {
+        "task": "examine the book with the desklamp.",
+        "task_id": "trial_T20190908_020029_636862",
+        "model": "deepseek-flash",
+        "step_count": 11,
+        "status": "success",
+        "tokens": 16544
+      }
+    },
+    "holdout": {
+      "structured": {
+        "task": "examine the alarmclock with the desklamp.",
+        "task_id": "trial_T20190908_222917_366542",
+        "model": "deepseek-flash",
+        "step_count": 5,
+        "status": "success",
+        "tokens": 5534
+      },
+      "strategy": {
+        "task": "examine the alarmclock with the desklamp.",
+        "task_id": "trial_T20190908_222917_366542",
+        "model": "deepseek-flash",
+        "step_count": 5,
+        "status": "success",
+        "tokens": 5733
+      }
+    },
+    "fresh": {
+      "structured": {
+        "task": "examine the pencil with the desklamp.",
+        "task_id": "trial_T20190908_220604_010430",
+        "model": "deepseek-flash",
+        "step_count": 3,
+        "status": "success",
+        "tokens": 3640
+      },
+      "strategy": {
+        "task": "examine the pencil with the desklamp.",
+        "task_id": "trial_T20190908_220604_010430",
+        "model": "deepseek-flash",
+        "step_count": 3,
+        "status": "success",
+        "tokens": 3297
+      }
+    }
+  },
+  "two": {
+    "source": "trial_T20190907_165826_194855",
+    "skills": [
+      {
+        "id": "skill-0001",
+        "name": "multi_target_delivery_loop",
+        "description": "When a request requires multiple target objects at one destination and several matching objects may be found together.",
+        "steps": [
+          "Inspect a candidate location and record every matching target object exposed there; keep remaining targets at that known location rather than re-searching cleared places.",
+          "Take one distinct tracked target object.",
+          "Move the held target object to the destination and count the delivery only after confirmation that it was moved there.",
+          "If the delivered count is below the requested count, repeat taking and moving a distinct remaining target from known locations; stop immediately after the final required move confirmation."
+        ],
+        "preconditions": "A location with enough distinct matching target objects is known or discoverable, and the destination is reachable one object at a time.",
+        "effects": "The requested number of distinct target objects are placed at the destination without collecting extras.",
+        "success_criteria": "The final move-to-destination feedback confirms the requested-number delivery and no target object remains held."
+      }
+    ],
+    "evidence": {
+      "multi_target_delivery_loop": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    "grades": [
+      [
+        "multi_target_delivery_loop",
+        0.875
+      ]
+    ],
+    "test": {
+      "structured": {
+        "task": "put two cd in safe.",
+        "task_id": "trial_T20190907_050942_897916",
+        "model": "deepseek-flash",
+        "step_count": 24,
+        "status": "success",
+        "tokens": 37674
+      },
+      "strategy": {
+        "task": "put two cd in safe.",
+        "task_id": "trial_T20190907_050942_897916",
+        "model": "deepseek-flash",
+        "step_count": 23,
+        "status": "success",
+        "tokens": 36952
+      }
+    },
+    "holdout": {
+      "structured": {
+        "task": "put two keychain in safe.",
+        "task_id": "trial_T20190909_011803_423115",
+        "model": "deepseek-flash",
+        "step_count": 30,
+        "status": "step_limit",
+        "tokens": 60103
+      },
+      "strategy": {
+        "task": "put two keychain in safe.",
+        "task_id": "trial_T20190909_011803_423115",
+        "model": "deepseek-flash",
+        "step_count": 30,
+        "status": "step_limit",
+        "tokens": 57982
+      }
+    },
+    "fresh": {
+      "structured": {
+        "task": "find two soapbar and put them in cabinet.",
+        "task_id": "trial_T20190909_081746_857594",
+        "model": "deepseek-flash",
+        "step_count": 9,
+        "status": "success",
+        "tokens": 10137
+      },
+      "strategy": {
+        "task": "find two soapbar and put them in cabinet.",
+        "task_id": "trial_T20190909_081746_857594",
+        "model": "deepseek-flash",
+        "step_count": 17,
+        "status": "success",
+        "tokens": 23588
+      }
+    }
+  }
+}

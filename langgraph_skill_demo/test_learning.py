@@ -9,6 +9,26 @@ from skill_tools.schemas import Skill
 
 
 class LearningTests(unittest.TestCase):
+    def test_replay_compares_but_never_replaces_original_evidence(self):
+        from unittest.mock import patch
+        from multi_extract import Parts, extract_skills
+
+        search = dict(step=1, valid=True, observation="room", action="look", feedback="box")
+        use = dict(search, step=3, action="open box", feedback="original")
+        item = dict(name="discover", description="closed container", steps=["inspect"], source_steps=[1])
+        result = Parts(skills=[dict(item, insight="look reveals box"),
+                               dict(item, name="open", insight="   ")])
+        with patch("skill_tools.extract_tool.candidates", return_value=[]), patch(
+                "multi_extract.deepseek_json", return_value=result) as model:
+            drafts = extract_skills("find item", [search, use], replay_trace=[dict(use, feedback="replayed")])
+        data = model.call_args.args[1]
+        self.assertEqual(data["successful_replay"], {
+            "omitted": [1], "retained": [3], "changed_feedback": {3: "replayed"}})
+        self.assertEqual(data["trace"][1]["feedback"], "original")
+        self.assertEqual([s["name"] for s in drafts], ["discover"])
+        self.assertEqual(drafts[0]["evidence"][0]["step"], 1)
+        self.assertNotIn("insight", drafts[0])
+
     def test_graph_passes_skill_guidance_without_private_metadata(self):
         import json
         from core.runner import build_graph
@@ -60,7 +80,7 @@ class LearningTests(unittest.TestCase):
         from loop_support import public_skill
         from closed_loop import review_drafts
         part = dict(name="heat", description="heat held food", steps=["heat held item"],
-                    source_steps=[7], preconditions="holding food", effects="hot food",
+                    source_steps=[7], insight="Heating works directly", preconditions="holding food", effects="hot food",
                     success_criteria="environment confirms heat")
         trace = [dict(step=7, valid=True, action="heat egg 1 with microwave 1",
                       feedback="You heat the egg 1 using the microwave 1.")]

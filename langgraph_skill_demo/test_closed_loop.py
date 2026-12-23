@@ -65,7 +65,8 @@ class ValidationRegressionTests(unittest.TestCase):
     def test_index_and_evidence(self):
         from multi_extract import extract_skills, Parts
         row = dict(step=1, valid=True, observation="visible", action="open", feedback="x"*400)
-        item = dict(name="open", description="closed box", steps=["open it"], source_steps=[1])
+        item = dict(name="open", description="closed box", steps=["open it"], source_steps=[1],
+                    insight="Opening reveals contents")
         output = Parts(skills=[item, dict(item,name="missing",source_steps=[2]),
                                dict(item,name="extra",steps=["first","second"])])
         old = store.Skill(id="skill-0001", **item)
