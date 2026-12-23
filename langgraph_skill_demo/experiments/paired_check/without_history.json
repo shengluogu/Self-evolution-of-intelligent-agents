@@ -1,0 +1,59 @@
+{
+  "heat": [
+    {
+      "id": "skill-0001",
+      "name": "discover-heat-deliver",
+      "description": "When a target object must be heated and placed in a destination.",
+      "steps": [
+        "Inspect uninspected locations until the target object is observed; stop and avoid revisiting cleared locations.",
+        "Heat the held target with the microwave; if the heat command is accepted while the microwave is closed, do not detour to open it.",
+        "Move the heated target to the destination and confirm the delivery feedback."
+      ],
+      "preconditions": "Target object location is unknown and the object is not yet heated.",
+      "effects": "Target object is heated and moved to the destination.",
+      "success_criteria": "Heat feedback for the target is followed by delivery feedback placing it at the destination."
+    }
+  ],
+  "light": [
+    {
+      "id": "skill-0001",
+      "name": "Inspect held target under discovered desklamp",
+      "description": "Use when the goal is to examine a portable target with a desklamp found elsewhere.",
+      "steps": [
+        "When the target is observable at the current location, take it and keep it held.",
+        "When the desklamp becomes observable, move to its location without dropping the target.",
+        "Use the desklamp while still holding the target.",
+        "Stop when feedback confirms the desklamp is on; do not examine the target alone or relocate it to unrelated furniture first."
+      ],
+      "preconditions": "The target and desklamp are not yet both in hand/reachable, and the target can be carried.",
+      "effects": "The target remains held while the desklamp is activated.",
+      "success_criteria": "Feedback confirms the desklamp is turned on while the target is held."
+    }
+  ],
+  "two": [
+    {
+      "id": "skill-0001",
+      "name": "locate multiple targets once",
+      "description": "When target location is unknown and multiple target objects are required.",
+      "steps": [
+        "If the target location is unknown, inspect a candidate surface or container and record all target instances found."
+      ],
+      "preconditions": "Target location is unknown and a candidate surface or container is reachable.",
+      "effects": "Target instances and their source location are known.",
+      "success_criteria": "Inspection feedback lists available target instances."
+    },
+    {
+      "id": "skill-0002",
+      "name": "multi-target delivery loop",
+      "description": "When multiple target objects must be delivered to one destination and the source is known.",
+      "steps": [
+        "If a target is available at the known source, take one target.",
+        "If holding a target, move it to the destination and verify placement feedback.",
+        "If the delivered count is below the requested count, return to the known source, take another distinct target, and repeat delivery until the requested count is reached."
+      ],
+      "preconditions": "At least one target is known and reachable, the destination is reachable, and the required count is not yet met.",
+      "effects": "The requested number of target objects is placed at the destination.",
+      "success_criteria": "Placement feedback confirms each target and the delivered count equals the requested count."
+    }
+  ]
+}

@@ -1,0 +1,724 @@
+{
+  "model": "deepseek-flash",
+  "rows": [
+    {
+      "case": "heat",
+      "trial": "trial_T20190908_113610_425142",
+      "task": "heat some egg and put it in garbagecan.",
+      "arms": {
+        "none": {
+          "status": "success",
+          "step_count": 24,
+          "tokens": 43020,
+          "retry_tokens": 0
+        },
+        "single": {
+          "status": "success",
+          "step_count": 15,
+          "tokens": 25106,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "success",
+          "step_count": 8,
+          "tokens": 10113,
+          "retry_tokens": 0
+        },
+        "multi": {
+          "status": "success",
+          "step_count": 11,
+          "tokens": 16389,
+          "retry_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "heat",
+      "trial": "trial_T20190908_145356_918528",
+      "task": "heat some apple and put it in garbagecan.",
+      "arms": {
+        "none": {
+          "status": "step_limit",
+          "step_count": 30,
+          "tokens": 72315,
+          "retry_tokens": 0
+        },
+        "single": {
+          "status": "success",
+          "step_count": 30,
+          "tokens": 73389,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "step_limit",
+          "step_count": 30,
+          "tokens": 75427,
+          "retry_tokens": 0
+        },
+        "multi": {
+          "status": "step_limit",
+          "step_count": 30,
+          "tokens": 79966,
+          "retry_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "heat",
+      "trial": "trial_T20190908_225359_617900",
+      "task": "heat some tomato and put it in garbagecan.",
+      "arms": {
+        "none": {
+          "status": "step_limit",
+          "step_count": 30,
+          "tokens": 65079,
+          "retry_tokens": 0
+        },
+        "single": {
+          "status": "success",
+          "step_count": 17,
+          "tokens": 31192,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "success",
+          "step_count": 19,
+          "tokens": 33049,
+          "retry_tokens": 0
+        },
+        "multi": {
+          "status": "success",
+          "step_count": 10,
+          "tokens": 16771,
+          "retry_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "heat",
+      "trial": "trial_T20190907_161853_945788",
+      "task": "put a hot potato in garbagecan.",
+      "arms": {
+        "none": {
+          "status": "success",
+          "step_count": 23,
+          "tokens": 48344,
+          "retry_tokens": 3862
+        },
+        "single": {
+          "status": "success",
+          "step_count": 12,
+          "tokens": 20214,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "success",
+          "step_count": 9,
+          "tokens": 13015,
+          "retry_tokens": 0
+        },
+        "multi": {
+          "status": "success",
+          "step_count": 9,
+          "tokens": 14364,
+          "retry_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "heat",
+      "trial": "trial_T20190907_083429_887065",
+      "task": "put a hot cup in cabinet.",
+      "arms": {
+        "none": {
+          "status": "step_limit",
+          "step_count": 30,
+          "tokens": 86556,
+          "retry_tokens": 20047
+        },
+        "single": {
+          "status": "success",
+          "step_count": 9,
+          "tokens": 11992,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "step_limit",
+          "step_count": 30,
+          "tokens": 88785,
+          "retry_tokens": 16634
+        },
+        "multi": {
+          "status": "success",
+          "step_count": 28,
+          "tokens": 64695,
+          "retry_tokens": 3756
+        }
+      }
+    },
+    {
+      "case": "light",
+      "trial": "trial_T20190908_161733_213242",
+      "task": "look at mug under the desklamp.",
+      "arms": {
+        "none": {
+          "status": "success",
+          "step_count": 10,
+          "tokens": 12445,
+          "retry_tokens": 0
+        },
+        "single": {
+          "status": "success",
+          "step_count": 5,
+          "tokens": 6039,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "success",
+          "step_count": 6,
+          "tokens": 7562,
+          "retry_tokens": 0
+        },
+        "multi": {
+          "status": "success",
+          "step_count": 6,
+          "tokens": 6741,
+          "retry_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "light",
+      "trial": "trial_T20190908_222933_607649",
+      "task": "examine the alarmclock with the desklamp.",
+      "arms": {
+        "none": {
+          "status": "success",
+          "step_count": 6,
+          "tokens": 5974,
+          "retry_tokens": 0
+        },
+        "single": {
+          "status": "success",
+          "step_count": 5,
+          "tokens": 6038,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "success",
+          "step_count": 6,
+          "tokens": 7025,
+          "retry_tokens": 0
+        },
+        "multi": {
+          "status": "success",
+          "step_count": 5,
+          "tokens": 5440,
+          "retry_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "light",
+      "trial": "trial_T20190908_020048_814402",
+      "task": "examine the book with the desklamp.",
+      "arms": {
+        "none": {
+          "status": "success",
+          "step_count": 20,
+          "tokens": 28778,
+          "retry_tokens": 0
+        },
+        "single": {
+          "status": "success",
+          "step_count": 19,
+          "tokens": 31311,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "success",
+          "step_count": 12,
+          "tokens": 17168,
+          "retry_tokens": 0
+        },
+        "multi": {
+          "status": "success",
+          "step_count": 15,
+          "tokens": 23248,
+          "retry_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "light",
+      "trial": "trial_T20190908_220656_510400",
+      "task": "examine the pencil with the desklamp.",
+      "arms": {
+        "none": {
+          "status": "success",
+          "step_count": 7,
+          "tokens": 7082,
+          "retry_tokens": 0
+        },
+        "single": {
+          "status": "success",
+          "step_count": 14,
+          "tokens": 20639,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "success",
+          "step_count": 7,
+          "tokens": 8405,
+          "retry_tokens": 0
+        },
+        "multi": {
+          "status": "success",
+          "step_count": 5,
+          "tokens": 5820,
+          "retry_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "light",
+      "trial": "trial_T20190907_133953_562557",
+      "task": "examine the bowl with the desklamp.",
+      "arms": {
+        "none": {
+          "status": "success",
+          "step_count": 14,
+          "tokens": 20517,
+          "retry_tokens": 0
+        },
+        "single": {
+          "status": "success",
+          "step_count": 5,
+          "tokens": 5309,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "success",
+          "step_count": 6,
+          "tokens": 6908,
+          "retry_tokens": 0
+        },
+        "multi": {
+          "status": "success",
+          "step_count": 14,
+          "tokens": 19709,
+          "retry_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "two",
+      "trial": "trial_T20190907_163240_345855",
+      "task": "find two pillow and put them in sofa.",
+      "arms": {
+        "none": {
+          "status": "success",
+          "step_count": 8,
+          "tokens": 8224,
+          "retry_tokens": 0
+        },
+        "single": {
+          "status": "success",
+          "step_count": 8,
+          "tokens": 9943,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "success",
+          "step_count": 8,
+          "tokens": 10565,
+          "retry_tokens": 0
+        },
+        "multi": {
+          "status": "success",
+          "step_count": 8,
+          "tokens": 9433,
+          "retry_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "two",
+      "trial": "trial_T20190909_081720_491733",
+      "task": "find two soapbar and put them in cabinet.",
+      "arms": {
+        "none": {
+          "status": "success",
+          "step_count": 18,
+          "tokens": 22442,
+          "retry_tokens": 0
+        },
+        "single": {
+          "status": "success",
+          "step_count": 18,
+          "tokens": 26471,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "success",
+          "step_count": 18,
+          "tokens": 27618,
+          "retry_tokens": 0
+        },
+        "multi": {
+          "status": "success",
+          "step_count": 18,
+          "tokens": 24330,
+          "retry_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "two",
+      "trial": "trial_T20190909_012027_782483",
+      "task": "put two keychain in safe.",
+      "arms": {
+        "none": {
+          "status": "step_limit",
+          "step_count": 30,
+          "tokens": 51904,
+          "retry_tokens": 0
+        },
+        "single": {
+          "status": "step_limit",
+          "step_count": 30,
+          "tokens": 60099,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "step_limit",
+          "step_count": 30,
+          "tokens": 59603,
+          "retry_tokens": 0
+        },
+        "multi": {
+          "status": "step_limit",
+          "step_count": 30,
+          "tokens": 54916,
+          "retry_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "two",
+      "trial": "trial_T20190912_221016_460197",
+      "task": "put two peppershaker in drawer.",
+      "arms": {
+        "none": {
+          "status": "success",
+          "step_count": 20,
+          "tokens": 31379,
+          "retry_tokens": 0
+        },
+        "single": {
+          "status": "success",
+          "step_count": 21,
+          "tokens": 37747,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "success",
+          "step_count": 12,
+          "tokens": 20596,
+          "retry_tokens": 0
+        },
+        "multi": {
+          "status": "success",
+          "step_count": 16,
+          "tokens": 26554,
+          "retry_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "two",
+      "trial": "trial_T20190906_202926_527010",
+      "task": "find two toiletpaper and put them in cabinet.",
+      "arms": {
+        "none": {
+          "status": "success",
+          "step_count": 17,
+          "tokens": 20614,
+          "retry_tokens": 0
+        },
+        "single": {
+          "status": "success",
+          "step_count": 17,
+          "tokens": 24126,
+          "retry_tokens": 0
+        },
+        "off": {
+          "status": "success",
+          "step_count": 18,
+          "tokens": 28107,
+          "retry_tokens": 0
+        },
+        "multi": {
+          "status": "success",
+          "step_count": 17,
+          "tokens": 22893,
+          "retry_tokens": 0
+        }
+      }
+    }
+  ],
+  "gates": {
+    "none": {
+      "probability": 0.980712890625,
+      "wins": 9,
+      "losses": 2,
+      "status": "晋升",
+      "gain": 0.27169821739946587,
+      "evidence": [
+        {
+          "id": "trial_T20190908_113610_425142",
+          "saving": 0.5803521617852162,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190908_145356_918528",
+          "saving": -0.05290050473622343,
+          "outcome": "均失败"
+        },
+        {
+          "id": "trial_T20190908_225359_617900",
+          "saving": 0.7044822446564944,
+          "outcome": "挽救"
+        },
+        {
+          "id": "trial_T20190907_161853_945788",
+          "saving": 0.6428892585765028,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190907_083429_887065",
+          "saving": 0.07520736541921647,
+          "outcome": "挽救"
+        },
+        {
+          "id": "trial_T20190908_161733_213242",
+          "saving": 0.42916834069907595,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190908_222933_607649",
+          "saving": 0.12802700591451843,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190908_020048_814402",
+          "saving": 0.22108033914796033,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190908_220656_510400",
+          "saving": 0.23195626739823294,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190907_133953_562557",
+          "saving": 0.019690987961202833,
+          "outcome": "持平"
+        },
+        {
+          "id": "trial_T20190907_163240_345855",
+          "saving": -0.07350437743190663,
+          "outcome": "增耗"
+        },
+        {
+          "id": "trial_T20190909_081720_491733",
+          "saving": -0.04206398716691906,
+          "outcome": "持平"
+        },
+        {
+          "id": "trial_T20190909_012027_782483",
+          "saving": -0.029015104808877812,
+          "outcome": "均失败"
+        },
+        {
+          "id": "trial_T20190912_221016_460197",
+          "saving": 0.17688262850951264,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190906_202926_527010",
+          "saving": -0.05527796643058114,
+          "outcome": "增耗"
+        }
+      ]
+    },
+    "single": {
+      "probability": 0.7255859375,
+      "wins": 6,
+      "losses": 4,
+      "status": "否决",
+      "gain": 0.01591564838040216,
+      "evidence": [
+        {
+          "id": "trial_T20190908_113610_425142",
+          "saving": 0.3069372527151544,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190908_145356_918528",
+          "saving": -0.04480916758642306,
+          "outcome": "退化"
+        },
+        {
+          "id": "trial_T20190908_225359_617900",
+          "saving": 0.4370473952597197,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190907_161853_945788",
+          "saving": 0.26970169189670523,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190907_083429_887065",
+          "saving": -3.096374434808391,
+          "outcome": "增耗"
+        },
+        {
+          "id": "trial_T20190908_161733_213242",
+          "saving": -0.15812220566318924,
+          "outcome": "增耗"
+        },
+        {
+          "id": "trial_T20190908_222933_607649",
+          "saving": 0.04951970851275256,
+          "outcome": "持平"
+        },
+        {
+          "id": "trial_T20190908_020048_814402",
+          "saving": 0.2340198248807801,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190908_220656_510400",
+          "saving": 0.6804333681725997,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190907_133953_562557",
+          "saving": -2.2561876059521566,
+          "outcome": "增耗"
+        },
+        {
+          "id": "trial_T20190907_163240_345855",
+          "saving": 0.025646183244493637,
+          "outcome": "持平"
+        },
+        {
+          "id": "trial_T20190909_081720_491733",
+          "saving": 0.04044048203694617,
+          "outcome": "持平"
+        },
+        {
+          "id": "trial_T20190909_012027_782483",
+          "saving": 0.04312051781227644,
+          "outcome": "均失败"
+        },
+        {
+          "id": "trial_T20190912_221016_460197",
+          "saving": 0.2673110572016446,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190906_202926_527010",
+          "saving": 0.02555334493906991,
+          "outcome": "持平"
+        }
+      ]
+    },
+    "off": {
+      "probability": 0.78802490234375,
+      "wins": 8,
+      "losses": 5,
+      "status": "暂缓",
+      "gain": -0.023484909364204665,
+      "evidence": [
+        {
+          "id": "trial_T20190908_113610_425142",
+          "saving": -0.497793681400178,
+          "outcome": "增耗"
+        },
+        {
+          "id": "trial_T20190908_145356_918528",
+          "saving": -0.030088695029631296,
+          "outcome": "均失败"
+        },
+        {
+          "id": "trial_T20190908_225359_617900",
+          "saving": 0.4831127942401314,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190907_161853_945788",
+          "saving": -0.05182481751824808,
+          "outcome": "增耗"
+        },
+        {
+          "id": "trial_T20190907_083429_887065",
+          "saving": 0.11103149413498548,
+          "outcome": "挽救"
+        },
+        {
+          "id": "trial_T20190908_161733_213242",
+          "saving": 0.05428458079873044,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190908_222933_607649",
+          "saving": 0.1961447212336892,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190908_020048_814402",
+          "saving": -0.30207362534948734,
+          "outcome": "增耗"
+        },
+        {
+          "id": "trial_T20190908_220656_510400",
+          "saving": 0.2966346562420328,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190907_133953_562557",
+          "saving": -1.5932011194750046,
+          "outcome": "增耗"
+        },
+        {
+          "id": "trial_T20190907_163240_345855",
+          "saving": 0.0535731187884525,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190909_081720_491733",
+          "saving": 0.059526395828807255,
+          "outcome": "节省"
+        },
+        {
+          "id": "trial_T20190909_012027_782483",
+          "saving": 0.03931849067999926,
+          "outcome": "均失败"
+        },
+        {
+          "id": "trial_T20190912_221016_460197",
+          "saving": -0.31130640253770947,
+          "outcome": "增耗"
+        },
+        {
+          "id": "trial_T20190906_202926_527010",
+          "saving": 0.12053047283594842,
+          "outcome": "节省"
+        }
+      ]
+    }
+  }
+}
