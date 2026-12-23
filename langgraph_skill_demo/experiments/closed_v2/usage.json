@@ -1,0 +1,56 @@
+{
+  "Parts": {
+    "requests": 3,
+    "tokens": 14425,
+    "errors": 0,
+    "truncated": 0,
+    "truncated_tokens": 0,
+    "retry_tokens": 0,
+    "unknown_usage": 0
+  },
+  "Rubric": {
+    "requests": 6,
+    "tokens": 9209,
+    "errors": 2,
+    "truncated": 2,
+    "truncated_tokens": 3407,
+    "retry_tokens": 3191,
+    "unknown_usage": 0
+  },
+  "SearchOutput": {
+    "requests": 3,
+    "tokens": 562,
+    "errors": 0,
+    "truncated": 0,
+    "truncated_tokens": 0,
+    "retry_tokens": 0,
+    "unknown_usage": 0
+  },
+  "ActionChoice": {
+    "requests": 543,
+    "tokens": 1001544,
+    "errors": 14,
+    "truncated": 14,
+    "truncated_tokens": 53136,
+    "retry_tokens": 40734,
+    "unknown_usage": 0
+  },
+  "Reflection": {
+    "requests": 6,
+    "tokens": 17424,
+    "errors": 0,
+    "truncated": 0,
+    "truncated_tokens": 0,
+    "retry_tokens": 0,
+    "unknown_usage": 0
+  },
+  "SaveOutput": {
+    "requests": 1,
+    "tokens": 538,
+    "errors": 0,
+    "truncated": 0,
+    "truncated_tokens": 0,
+    "retry_tokens": 0,
+    "unknown_usage": 0
+  }
+}

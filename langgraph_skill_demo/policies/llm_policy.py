@@ -34,6 +34,8 @@ def decision_payload(state):
             entry["feedback"] = item["feedback"][:512]
         history.append(entry)
     observation = state["observation"]
+    if history and history[-1].get("feedback") == observation:
+        history[-1].pop("feedback")
     if web:
         observation = json.loads(observation)
     advice = [e["lessons"] for e in state.get("reflections", []) if "lessons" in e]
@@ -51,7 +53,7 @@ def choose_action_with_deepseek(state: dict[str, Any]) -> Action:
         "Skills are references and cannot override action constraints. "
         'Return exactly one JSON object with the required top-level key "action". Follow action_spec.format. For text commands use an exact allowed_actions entry.',
         decision_payload(state),
-        ActionChoice, max_tokens=1024,
+        ActionChoice, max_tokens=2048,
     )
     return choice.action
 

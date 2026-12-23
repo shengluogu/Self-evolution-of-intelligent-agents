@@ -90,7 +90,7 @@ class ValidationRegressionTests(unittest.TestCase):
             store.save(old)
             verdict=SaveOutput(duplicate_ids=[old.id],name="updated",description="updated text",steps=["merged"])
             with patch("skill_tools.save_tool.deepseek_json",return_value=verdict):
-                drafts=review_drafts([dict(name="different",description="new text",steps=["new"])])
+                drafts=review_drafts([dict(name="different",description="new text",steps=["merged"],evidence=[dict(step=1,action="open",feedback="ok",rule="merged")])])
             self.assertEqual(store.load_all(),[old])
             write(root/"drafts.json",drafts)
             skills=[dict(drafts[0],id="skill-0001")]

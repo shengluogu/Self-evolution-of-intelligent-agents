@@ -37,19 +37,19 @@ class RobustnessTests(unittest.TestCase):
     @patch("llm.OpenAI")
     def test_retries_and_log(self, client):
         create = client.return_value.__enter__.return_value.chat.completions.create
-        def reply(content):
+        def reply(content, reason="length"):
             r = MagicMock()
             r.choices[0].message.content = content
-            r.choices[0].finish_reason = "length"
+            r.choices[0].finish_reason = reason
             r.model_dump.return_value = {"content":content}
             return r
         with TemporaryDirectory() as d, patch.dict(os.environ, DEEPSEEK_LOG_PATH=d+"/api.jsonl"):
-            create.side_effect = [reply(""), reply("{}"), reply('{"action":"look"}')]
+            create.side_effect = [reply('{"action":"bad"}'), reply('{"action":"look"}', "stop")]
             self.assertEqual(deepseek_json("test", {}, ActionChoice).action, "look")
-            self.assertEqual(create.call_count, 3)
+            self.assertEqual(create.call_count, 2)
             with open(d+"/api.jsonl", encoding="utf8") as f:
-                self.assertEqual([json.loads(x)["request"]["max_tokens"] for x in f], [256,512,1024])
-            create.side_effect = [reply("")]*3
+                self.assertEqual([json.loads(x)["request"]["max_tokens"] for x in f], [2048,4096])
+            create.side_effect = [reply("")]*2
             with self.assertRaises(ValueError):
                 deepseek_json("test", {}, ActionChoice)
-            self.assertEqual(create.call_count, 6)
+            self.assertEqual(create.call_count, 4)

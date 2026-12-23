@@ -49,7 +49,7 @@ class SkillIndexTests(unittest.TestCase):
             extract_skill("edit form", trace)
         rows = llm.call_args.args[1]["skills"]
         self.assertEqual(len(rows), 10)
-        self.assertEqual(set(rows[0]), {"name", "description"})
+        self.assertEqual(set(rows[0]), {"name", "description", "steps"})
 
     def test_utf8_budget_includes_array_and_separators(self):
         skills = [Skill(id=str(i), name=name, description="", steps=[])

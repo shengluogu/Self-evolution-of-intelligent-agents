@@ -22,7 +22,7 @@ def search_skill(task: str) -> list[dict]:
     summary = prompt_rows(library, {"id", "name", "description"}, SUMMARY_BYTES)
     if not summary:
         return []
-    picked: SearchOutput = deepseek_json(_SEARCH_PROMPT, {"task": task, "skills": summary}, SearchOutput)
+    picked: SearchOutput = deepseek_json(_SEARCH_PROMPT, {"task": task, "skills": summary}, SearchOutput, max_tokens=512)
     wanted = set(picked.skill_ids).intersection(row["id"] for row in summary)
     matched: list[Skill] = [s for s in library if s.id in wanted]
     return [s.model_dump() for s in matched]

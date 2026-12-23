@@ -132,6 +132,6 @@ main.main()
                 "skill_tools.extract_tool.deepseek_json", return_value=ExtractOutput(
                     is_new=True, name="submit", description="submit form", steps=["click Submit"], source_steps=[1])) as fake:
             result = extract_skill("submit", [row])
-        self.assertEqual(fake.call_args.kwargs["max_tokens"], 1024)
+        self.assertEqual(fake.call_args.kwargs["max_tokens"], 3200)
         self.assertEqual(fake.call_args.args[1]["trace"][0]["observation"], row["observation"])
         self.assertEqual(result["evidence"][0]["action"], {"click": 17})

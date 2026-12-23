@@ -16,7 +16,10 @@ def extraction_context(task, trace):
     if not task.strip() or not evidence:
         return {}, []
 
-    summaries = prompt_rows(candidates(task, SEARCH_K), {"name", "description"}, SUMMARY_BYTES)
+    library = candidates(task, SEARCH_K)
+    summaries = prompt_rows(library, {"name", "description", "steps"}, SUMMARY_BYTES)
+    if not summaries:
+        summaries = prompt_rows(library, {"name", "description"}, SUMMARY_BYTES)
     return evidence, summaries
 
 
@@ -39,7 +42,7 @@ def extract_skill(task: str, trace: list[dict]) -> dict | None:
         "return is_new=true, name, description, steps and source_steps (one original step number per step). "
         "Use only feedback-supported valid actions. Generalize task values and temporary identifiers; "
         "describe how to identify action targets from observations, never reuse transient element IDs.",
-        {"task": task, "trace": list(evidence.values()), "skills": summaries}, ExtractOutput, max_tokens=1024,
+        {"task": task, "trace": list(evidence.values()), "skills": summaries}, ExtractOutput, max_tokens=3200,
     )
     if not result.is_new or not supported(result, evidence):
         return None

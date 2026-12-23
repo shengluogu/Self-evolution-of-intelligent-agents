@@ -49,5 +49,5 @@ class ExtractionTests(unittest.TestCase):
             self.assertEqual(second["retrieved_skill_ids"], ["skill-0001"])
             self.assertEqual(second["skill_status"], "no_candidate")
             self.assertEqual(model.call_args.args[1]["skills"],
-                             [{"name": first.name, "description": first.description}])
+                             [{"name": first.name, "description": first.description, "steps": first.steps}])
             self.assertEqual(len(list(Path(temp).glob("*.json"))), 1)
