@@ -1,0 +1,193 @@
+{
+  "initial": [
+    {
+      "id": "skill-0001",
+      "name": "direct-microwave-heat-and-refrigerate",
+      "description": "Use when a held target object must be heated and then stored in a refrigerator.",
+      "steps": [
+        "Inspect new locations until the target object is found, then take it; do not revisit cleared locations.",
+        "After acquiring the target, open the microwave to prepare it for heating.",
+        "While still holding the target and with the microwave open, heat the target directly using the microwave; do not first place it inside or cycle the door.",
+        "Open the destination, move only the held target into it even if similar objects are present, then stop after the requested delivery."
+      ],
+      "preconditions": "The target object's location is not yet identified, the microwave is accessible, and the closed destination can be opened.",
+      "effects": "The target object is heated and placed inside the destination.",
+      "success_criteria": "Feedback confirms the target was heated using the microwave and then moved into the destination.",
+      "source_task": "heat some tomato and put it in fridge.",
+      "source_steps": [
+        2,
+        5,
+        21,
+        24
+      ]
+    },
+    {
+      "id": "skill-0002",
+      "name": "Lit target inspection",
+      "description": "Use when the target and lamp are already visible on the same supporting surface and the task asks to inspect the target under the lamp.",
+      "steps": [
+        "Confirm the target and lamp are both visible on their shared surface; do not reposition the target.",
+        "Activate the lamp before handling the target.",
+        "Pick up the target while the lamp is on to inspect it under illumination."
+      ],
+      "preconditions": "The target and lamp are co-located on the same supporting surface.",
+      "effects": "The lamp is on and the target is held for inspection under it.",
+      "success_criteria": "Feedback confirms the lamp is on, followed by feedback confirming the target is picked up.",
+      "source_task": "look at vase under the desklamp.",
+      "source_steps": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "skill-0003",
+      "name": "deliver requested count of discovered targets",
+      "description": "when a task requires placing a specified count of matching objects into a destination",
+      "steps": [
+        "Inspect an uncleared location once to discover matching target objects and available count; avoid revisiting cleared locations.",
+        "Use the take-from command on one available target, then the move-to command to deposit it at the destination and record the first successful delivery.",
+        "Repeat take-from and move-to for a distinct remaining target, track distinct deliveries, and stop when the requested count is reached."
+      ],
+      "preconditions": "Requested count is known, destination is identified, and matching targets remain undiscovered.",
+      "effects": "Requested number of distinct target objects is placed in the destination.",
+      "success_criteria": "Each move feedback confirms success and final destination record lists the requested number of target objects.",
+      "source_task": "put two cd in drawer.",
+      "source_steps": [
+        1,
+        3,
+        5
+      ]
+    }
+  ],
+  "original": [
+    {
+      "id": "skill-0001",
+      "name": "direct-microwave-heat-and-store",
+      "description": "Use when a held target object must be heated with a microwave and then delivered to a destination (e.g., refrigerator).",
+      "steps": [
+        "Inspect new locations until the target object is found, then take it; do not revisit cleared locations.",
+        "After acquiring the target, open the microwave to prepare it for heating.",
+        "While still holding the target and with the microwave open, heat the target directly using the microwave; do not first place it inside or cycle the door.",
+        "Open the destination, move only the held target into it even if similar objects are present, then stop after the requested delivery."
+      ],
+      "preconditions": "The target object's location is not yet identified, the microwave is accessible, and the closed destination can be opened.",
+      "effects": "The target object is heated and placed inside the destination.",
+      "success_criteria": "Feedback confirms the target was heated using the microwave and then moved into the destination.",
+      "loop_score": 0.3918550806552225
+    },
+    {
+      "id": "skill-0002",
+      "name": "Lit target inspection",
+      "description": "Use when the target and lamp are already visible on the same supporting surface and the task asks to inspect the target under the lamp.",
+      "steps": [
+        "Confirm the target and lamp are both visible on their shared surface; do not reposition the target.",
+        "Activate the lamp before handling the target.",
+        "Pick up the target while the lamp is on to inspect it under illumination."
+      ],
+      "preconditions": "The target and lamp are co-located on the same supporting surface.",
+      "effects": "The lamp is on and the target is held for inspection under it.",
+      "success_criteria": "Feedback confirms the lamp is on, followed by feedback confirming the target is picked up.",
+      "usage": {
+        "n": 3,
+        "success": 3
+      },
+      "source_task": "look at vase under the desklamp.",
+      "source_steps": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "skill-0003",
+      "name": "deliver requested count of discovered targets",
+      "description": "when a task requires placing a specified count of matching objects into a destination",
+      "steps": [
+        "Inspect an uncleared location once to discover matching target objects and available count; avoid revisiting cleared locations.",
+        "Use the take-from command on one available target, then the move-to command to deposit it at the destination and record the first successful delivery.",
+        "Repeat take-from and move-to for a distinct remaining target, track distinct deliveries, and stop when the requested count is reached."
+      ],
+      "preconditions": "Requested count is known, destination is identified, and matching targets remain undiscovered.",
+      "effects": "Requested number of distinct target objects is placed in the destination.",
+      "success_criteria": "Each move feedback confirms success and final destination record lists the requested number of target objects.",
+      "usage": {
+        "n": 3,
+        "success": 3
+      },
+      "source_task": "put two cd in drawer.",
+      "source_steps": [
+        1,
+        3,
+        5
+      ]
+    }
+  ],
+  "rewrite": [
+    {
+      "id": "skill-0001",
+      "name": "direct-microwave-heat-and-store",
+      "description": "Goal: put a hot object in destination. Heat a generic object and put the hot object inside a generic destination.",
+      "steps": [
+        "Inspect new locations until the target object is found, then take it; do not revisit cleared locations.",
+        "After acquiring the target, open the microwave to prepare it for heating.",
+        "While still holding the target and with the microwave open, heat the target directly using the microwave; do not first place it inside or cycle the door.",
+        "Open the destination, move only the held target into it even if similar objects are present, then stop after the requested delivery."
+      ],
+      "preconditions": "The target object's location is not yet identified, the microwave is accessible, and the closed destination can be opened.",
+      "effects": "The target object is heated and placed inside the destination.",
+      "success_criteria": "Feedback confirms the target was heated using the microwave and then moved into the destination.",
+      "loop_score": 0.6424975774590062,
+      "usage": {
+        "n": 1,
+        "success": 1
+      }
+    },
+    {
+      "id": "skill-0002",
+      "name": "Lit target inspection",
+      "description": "Use when the target and lamp are already visible on the same supporting surface and the task asks to inspect the target under the lamp.",
+      "steps": [
+        "Confirm the target and lamp are both visible on their shared surface; do not reposition the target.",
+        "Activate the lamp before handling the target.",
+        "Pick up the target while the lamp is on to inspect it under illumination."
+      ],
+      "preconditions": "The target and lamp are co-located on the same supporting surface.",
+      "effects": "The lamp is on and the target is held for inspection under it.",
+      "success_criteria": "Feedback confirms the lamp is on, followed by feedback confirming the target is picked up.",
+      "usage": {
+        "n": 3,
+        "success": 3
+      },
+      "source_task": "look at vase under the desklamp.",
+      "source_steps": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "skill-0003",
+      "name": "deliver requested count of discovered targets",
+      "description": "when a task requires placing a specified count of matching objects into a destination",
+      "steps": [
+        "Inspect an uncleared location once to discover matching target objects and available count; avoid revisiting cleared locations.",
+        "Use the take-from command on one available target, then the move-to command to deposit it at the destination and record the first successful delivery.",
+        "Repeat take-from and move-to for a distinct remaining target, track distinct deliveries, and stop when the requested count is reached."
+      ],
+      "preconditions": "Requested count is known, destination is identified, and matching targets remain undiscovered.",
+      "effects": "Requested number of distinct target objects is placed in the destination.",
+      "success_criteria": "Each move feedback confirms success and final destination record lists the requested number of target objects.",
+      "usage": {
+        "n": 3,
+        "success": 3
+      },
+      "source_task": "put two cd in drawer.",
+      "source_steps": [
+        1,
+        3,
+        5
+      ]
+    }
+  ]
+}

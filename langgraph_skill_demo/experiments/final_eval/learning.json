@@ -1,0 +1,1784 @@
+[
+  {
+    "version": "first_v1",
+    "round": 1,
+    "task": "put a hot mug in cabinet.",
+    "trial": "trial_T20190909_014639_335717",
+    "steps": 12,
+    "retrieved": [],
+    "reused": false,
+    "decision": {
+      "quality": {
+        "skill-0001": 0.6484351691462097
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 10.0,
+            "tokens_saved": 19465.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 16.0,
+            "tokens_saved": 31911.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 13.0,
+            "tokens_saved": 25415.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.9375,
+            "wins": 3,
+            "losses": 0,
+            "status": "晋升",
+            "gain": 0.6505274762207149,
+            "evidence": [
+              {
+                "id": "trial_T20190908_001247_096796",
+                "saving": 0.6368837243991067,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_082320_103350",
+                "saving": 0.7118383387895177,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_011341_436523",
+                "saving": 0.5965834442500045,
+                "outcome": "节省"
+              }
+            ]
+          },
+          "positive": true
+        }
+      ],
+      "selected": [],
+      "nominated": [
+        "skill-0001"
+      ],
+      "incumbent": {
+        "probability": 0.5,
+        "wins": 0,
+        "losses": 0,
+        "status": "补测",
+        "gain": 0.01065046461758401,
+        "evidence": [
+          {
+            "id": "trial_T20190908_001247_096796",
+            "saving": 0.02164363012964743,
+            "outcome": "持平"
+          },
+          {
+            "id": "trial_T20190909_082320_103350",
+            "saving": 0.01652034362314736,
+            "outcome": "持平"
+          },
+          {
+            "id": "trial_T20190909_011341_436523",
+            "saving": -0.0002990231909096863,
+            "outcome": "持平"
+          }
+        ]
+      },
+      "reason": "incumbent comparison inconclusive or worse",
+      "published": {}
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190908_001247_096796",
+        "arm": "1",
+        "steps": 7,
+        "success": true,
+        "adjusted": 8929,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190908_001247_096796",
+        "arm": "incumbent",
+        "steps": 7,
+        "success": true,
+        "adjusted": 9333,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190908_001247_096796",
+        "arm": "none",
+        "steps": 17,
+        "success": true,
+        "adjusted": 28394,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_011341_436523",
+        "arm": "1",
+        "steps": 10,
+        "success": true,
+        "adjusted": 15058,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_011341_436523",
+        "arm": "incumbent",
+        "steps": 10,
+        "success": true,
+        "adjusted": 15049,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_011341_436523",
+        "arm": "none",
+        "steps": 23,
+        "success": true,
+        "adjusted": 40473,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_082320_103350",
+        "arm": "1",
+        "steps": 8,
+        "success": true,
+        "adjusted": 10243,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_082320_103350",
+        "arm": "incumbent",
+        "steps": 8,
+        "success": true,
+        "adjusted": 10593,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_082320_103350",
+        "arm": "none",
+        "steps": 24,
+        "success": true,
+        "adjusted": 42154,
+        "reused": false
+      }
+    ]
+  },
+  {
+    "version": "first_v1",
+    "round": 2,
+    "task": "look at laptop under the desklamp.",
+    "trial": "trial_T20190908_201550_622420",
+    "steps": 3,
+    "retrieved": [
+      "skill-0002"
+    ],
+    "reused": false,
+    "decision": {
+      "selected": [],
+      "published": {},
+      "reason": "no supported candidate"
+    },
+    "validation": []
+  },
+  {
+    "version": "first_v1",
+    "round": 3,
+    "task": "put two soapbar in garbagecan.",
+    "trial": "trial_T20190909_055538_380023",
+    "steps": 8,
+    "retrieved": [
+      "skill-0003"
+    ],
+    "reused": false,
+    "decision": {
+      "quality": {
+        "skill-0001": -0.08061220234371742
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 0.0,
+            "tokens_saved": -3866.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.25,
+            "wins": 0,
+            "losses": 1,
+            "status": "暂缓",
+            "gain": -0.08061220234371747,
+            "evidence": [
+              {
+                "id": "trial_T20190907_144556_144188",
+                "saving": -0.08061220234371747,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": false
+        }
+      ],
+      "selected": [],
+      "nominated": [],
+      "published": {}
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190907_144556_144188",
+        "arm": "1",
+        "steps": 18,
+        "success": true,
+        "adjusted": 27845,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190907_144556_144188",
+        "arm": "none",
+        "steps": 18,
+        "success": true,
+        "adjusted": 23979,
+        "reused": false
+      }
+    ]
+  },
+  {
+    "version": "first_v1",
+    "round": 4,
+    "task": "put a hot plate in cabinet.",
+    "trial": "trial_T20190908_070946_578973",
+    "steps": 9,
+    "retrieved": [],
+    "reused": false,
+    "decision": {
+      "quality": {
+        "skill-0001": 0.6424975774590062
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 12.0,
+            "tokens_saved": 20309.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 12.0,
+            "tokens_saved": 21383.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 16.0,
+            "tokens_saved": 35629.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.9375,
+            "wins": 3,
+            "losses": 0,
+            "status": "晋升",
+            "gain": 0.6447745373863807,
+            "evidence": [
+              {
+                "id": "trial_T20190909_090729_088825",
+                "saving": 0.6355417506526121,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_082320_103350",
+                "saving": 0.6338485558157689,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_011341_436523",
+                "saving": 0.6581024259086377,
+                "outcome": "节省"
+              }
+            ]
+          },
+          "positive": true
+        }
+      ],
+      "selected": [],
+      "nominated": [
+        "skill-0001"
+      ],
+      "routing": {
+        "skill-0001": {
+          "before": [
+            false,
+            false
+          ],
+          "after": [
+            false,
+            false
+          ]
+        }
+      },
+      "reason": "trigger validation failed",
+      "published": {}
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190909_011341_436523",
+        "arm": "1",
+        "steps": 10,
+        "success": true,
+        "adjusted": 15210,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_011341_436523",
+        "arm": "none",
+        "steps": 26,
+        "success": true,
+        "adjusted": 50839,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_082320_103350",
+        "arm": "1",
+        "steps": 8,
+        "success": true,
+        "adjusted": 10642,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_082320_103350",
+        "arm": "none",
+        "steps": 20,
+        "success": true,
+        "adjusted": 32025,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_090729_088825",
+        "arm": "1",
+        "steps": 8,
+        "success": true,
+        "adjusted": 9954,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_090729_088825",
+        "arm": "none",
+        "steps": 20,
+        "success": true,
+        "adjusted": 30263,
+        "reused": false
+      }
+    ]
+  },
+  {
+    "version": "first_v1",
+    "round": 5,
+    "task": "examine the cd with the desklamp.",
+    "trial": "trial_T20190907_154618_526741",
+    "steps": 13,
+    "retrieved": [
+      "skill-0002"
+    ],
+    "reused": false,
+    "decision": {
+      "quality": {
+        "skill-0001": 0.03546136830895524
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 15.0,
+            "tokens_saved": 27123.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -1.0,
+            "tokens_saved": -1809.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.5,
+            "wins": 1,
+            "losses": 1,
+            "status": "暂缓",
+            "gain": 0.5511348766386714,
+            "evidence": [
+              {
+                "id": "trial_T20190906_202601_548273",
+                "saving": 0.6408439730572032,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190908_230702_962704",
+                "saving": -0.5699212364392925,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": true
+        }
+      ],
+      "selected": [],
+      "nominated": [],
+      "published": {}
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190906_202601_548273",
+        "arm": "1",
+        "steps": 10,
+        "success": true,
+        "adjusted": 12665,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190906_202601_548273",
+        "arm": "none",
+        "steps": 25,
+        "success": true,
+        "adjusted": 39788,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190908_230702_962704",
+        "arm": "1",
+        "steps": 4,
+        "success": true,
+        "adjusted": 4052,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190908_230702_962704",
+        "arm": "none",
+        "steps": 3,
+        "success": true,
+        "adjusted": 2243,
+        "reused": false
+      }
+    ]
+  },
+  {
+    "version": "first_v1",
+    "round": 6,
+    "task": "find two pan and put them in countertop.",
+    "trial": "trial_T20190907_012519_974044",
+    "steps": 24,
+    "retrieved": [
+      "skill-0003"
+    ],
+    "reused": false,
+    "decision": {
+      "quality": {
+        "skill-0001": -0.13740211288416077
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -1.0,
+            "tokens_saved": -5276.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.25,
+            "wins": 0,
+            "losses": 1,
+            "status": "暂缓",
+            "gain": -0.13740211288416093,
+            "evidence": [
+              {
+                "id": "trial_T20190907_144556_144188",
+                "saving": -0.13740211288416093,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": false
+        }
+      ],
+      "selected": [],
+      "nominated": [],
+      "published": {}
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190907_144556_144188",
+        "arm": "1",
+        "steps": 19,
+        "success": true,
+        "adjusted": 29340,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190907_144556_144188",
+        "arm": "none",
+        "steps": 18,
+        "success": true,
+        "adjusted": 24064,
+        "reused": false
+      }
+    ]
+  },
+  {
+    "version": "first_v1",
+    "round": 7,
+    "task": "heat some tomato and put it in diningtable.",
+    "trial": "trial_T20190907_201243_698086",
+    "steps": 39,
+    "retrieved": [],
+    "reused": false,
+    "decision": {
+      "quality": {
+        "skill-0001": 0.3918550806552225
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 3.0,
+            "tokens_saved": 4073.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 5.0,
+            "tokens_saved": 9004.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 7.0,
+            "tokens_saved": 13296.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.9375,
+            "wins": 3,
+            "losses": 0,
+            "status": "晋升",
+            "gain": 0.4043725227373649,
+            "evidence": [
+              {
+                "id": "trial_T20190909_090729_088825",
+                "saving": 0.28124838309101263,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190908_001247_096796",
+                "saving": 0.45534309960130215,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_011341_436523",
+                "saving": 0.4389737592733527,
+                "outcome": "节省"
+              }
+            ]
+          },
+          "positive": true
+        }
+      ],
+      "selected": [
+        "skill-0001"
+      ],
+      "nominated": [
+        "skill-0001"
+      ],
+      "routing": {
+        "skill-0001": {
+          "before": [
+            false,
+            false
+          ],
+          "after": [
+            true,
+            false
+          ]
+        }
+      },
+      "published": {
+        "skill-0001": "skill-0001"
+      }
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190908_001247_096796",
+        "arm": "1",
+        "steps": 7,
+        "success": true,
+        "adjusted": 9222,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190908_001247_096796",
+        "arm": "none",
+        "steps": 12,
+        "success": true,
+        "adjusted": 18226,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_011341_436523",
+        "arm": "1",
+        "steps": 10,
+        "success": true,
+        "adjusted": 15225,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_011341_436523",
+        "arm": "none",
+        "steps": 17,
+        "success": true,
+        "adjusted": 28521,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_090729_088825",
+        "arm": "1",
+        "steps": 8,
+        "success": true,
+        "adjusted": 9983,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_090729_088825",
+        "arm": "none",
+        "steps": 11,
+        "success": true,
+        "adjusted": 14056,
+        "reused": false
+      }
+    ]
+  },
+  {
+    "version": "first_v1",
+    "round": 8,
+    "task": "examine the pillow with the desklamp.",
+    "trial": "trial_T20190908_053153_077977",
+    "steps": 5,
+    "retrieved": [
+      "skill-0002"
+    ],
+    "reused": false,
+    "decision": {
+      "quality": {
+        "skill-0001": -0.07635322007111814
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 0.0,
+            "tokens_saved": -773.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.25,
+            "wins": 0,
+            "losses": 1,
+            "status": "暂缓",
+            "gain": -0.07635322007111811,
+            "evidence": [
+              {
+                "id": "trial_T20190906_202601_548273",
+                "saving": -0.07635322007111811,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": false
+        }
+      ],
+      "selected": [],
+      "nominated": [],
+      "published": {}
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190906_202601_548273",
+        "arm": "1",
+        "steps": 5,
+        "success": true,
+        "adjusted": 5835,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190906_202601_548273",
+        "arm": "none",
+        "steps": 5,
+        "success": true,
+        "adjusted": 5062,
+        "reused": false
+      }
+    ]
+  },
+  {
+    "version": "first_v1",
+    "round": 9,
+    "task": "find two knife and put them in drawer.",
+    "trial": "trial_T20190907_065232_689984",
+    "steps": 11,
+    "retrieved": [
+      "skill-0003"
+    ],
+    "reused": false,
+    "decision": {
+      "quality": {
+        "skill-0001": -0.05822114595304548
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 0.0,
+            "tokens_saved": -2837.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.25,
+            "wins": 0,
+            "losses": 1,
+            "status": "暂缓",
+            "gain": -0.058221145953045506,
+            "evidence": [
+              {
+                "id": "trial_T20190907_144556_144188",
+                "saving": -0.058221145953045506,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": false
+        }
+      ],
+      "selected": [],
+      "nominated": [],
+      "published": {}
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190907_144556_144188",
+        "arm": "1",
+        "steps": 18,
+        "success": true,
+        "adjusted": 27201,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190907_144556_144188",
+        "arm": "none",
+        "steps": 18,
+        "success": true,
+        "adjusted": 24364,
+        "reused": false
+      }
+    ]
+  },
+  {
+    "version": "first_v2",
+    "round": 1,
+    "task": "put a hot mug in cabinet.",
+    "trial": "trial_T20190909_014639_335717",
+    "steps": 12,
+    "retrieved": [],
+    "reused": true,
+    "decision": {
+      "quality": {
+        "skill-0001": 0.6484351691462097
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 10.0,
+            "tokens_saved": 19465.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 16.0,
+            "tokens_saved": 31911.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 13.0,
+            "tokens_saved": 25415.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.9375,
+            "wins": 3,
+            "losses": 0,
+            "status": "晋升",
+            "gain": 0.6505274762207149,
+            "evidence": [
+              {
+                "id": "trial_T20190908_001247_096796",
+                "saving": 0.6368837243991067,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_082320_103350",
+                "saving": 0.7118383387895177,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_011341_436523",
+                "saving": 0.5965834442500045,
+                "outcome": "节省"
+              }
+            ]
+          },
+          "positive": true
+        }
+      ],
+      "selected": [],
+      "nominated": [
+        "skill-0001"
+      ],
+      "incumbent": {
+        "probability": 0.5,
+        "wins": 0,
+        "losses": 0,
+        "status": "补测",
+        "gain": 0.01065046461758401,
+        "evidence": [
+          {
+            "id": "trial_T20190908_001247_096796",
+            "saving": 0.02164363012964743,
+            "outcome": "持平"
+          },
+          {
+            "id": "trial_T20190909_082320_103350",
+            "saving": 0.01652034362314736,
+            "outcome": "持平"
+          },
+          {
+            "id": "trial_T20190909_011341_436523",
+            "saving": -0.0002990231909096863,
+            "outcome": "持平"
+          }
+        ]
+      },
+      "reason": "incumbent comparison inconclusive or worse",
+      "published": {}
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190908_001247_096796",
+        "arm": "1",
+        "steps": 7,
+        "success": true,
+        "adjusted": 8929,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190908_001247_096796",
+        "arm": "incumbent",
+        "steps": 7,
+        "success": true,
+        "adjusted": 9333,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190908_001247_096796",
+        "arm": "none",
+        "steps": 17,
+        "success": true,
+        "adjusted": 28394,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190909_011341_436523",
+        "arm": "1",
+        "steps": 10,
+        "success": true,
+        "adjusted": 15058,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190909_011341_436523",
+        "arm": "incumbent",
+        "steps": 10,
+        "success": true,
+        "adjusted": 15049,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190909_011341_436523",
+        "arm": "none",
+        "steps": 23,
+        "success": true,
+        "adjusted": 40473,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190909_082320_103350",
+        "arm": "1",
+        "steps": 8,
+        "success": true,
+        "adjusted": 10243,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190909_082320_103350",
+        "arm": "incumbent",
+        "steps": 8,
+        "success": true,
+        "adjusted": 10593,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190909_082320_103350",
+        "arm": "none",
+        "steps": 24,
+        "success": true,
+        "adjusted": 42154,
+        "reused": true
+      }
+    ]
+  },
+  {
+    "version": "first_v2",
+    "round": 2,
+    "task": "look at laptop under the desklamp.",
+    "trial": "trial_T20190908_201550_622420",
+    "steps": 3,
+    "retrieved": [
+      "skill-0002"
+    ],
+    "reused": true,
+    "decision": {
+      "selected": [],
+      "published": {},
+      "reason": "no supported candidate"
+    },
+    "validation": []
+  },
+  {
+    "version": "first_v2",
+    "round": 3,
+    "task": "put two soapbar in garbagecan.",
+    "trial": "trial_T20190909_055538_380023",
+    "steps": 8,
+    "retrieved": [
+      "skill-0003"
+    ],
+    "reused": true,
+    "decision": {
+      "quality": {
+        "skill-0001": -0.08061220234371742
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 0.0,
+            "tokens_saved": -3866.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.25,
+            "wins": 0,
+            "losses": 1,
+            "status": "暂缓",
+            "gain": -0.08061220234371747,
+            "evidence": [
+              {
+                "id": "trial_T20190907_144556_144188",
+                "saving": -0.08061220234371747,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": false
+        }
+      ],
+      "selected": [],
+      "nominated": [],
+      "published": {}
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190907_144556_144188",
+        "arm": "1",
+        "steps": 18,
+        "success": true,
+        "adjusted": 27845,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190907_144556_144188",
+        "arm": "none",
+        "steps": 18,
+        "success": true,
+        "adjusted": 23979,
+        "reused": true
+      }
+    ]
+  },
+  {
+    "version": "first_v2",
+    "round": 4,
+    "task": "put a hot plate in cabinet.",
+    "trial": "trial_T20190908_070946_578973",
+    "steps": 9,
+    "retrieved": [],
+    "reused": true,
+    "decision": {
+      "quality": {
+        "skill-0001": 0.6424975774590062
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 12.0,
+            "tokens_saved": 20309.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 12.0,
+            "tokens_saved": 21383.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 16.0,
+            "tokens_saved": 35629.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.9375,
+            "wins": 3,
+            "losses": 0,
+            "status": "晋升",
+            "gain": 0.6447745373863807,
+            "evidence": [
+              {
+                "id": "trial_T20190909_090729_088825",
+                "saving": 0.6355417506526121,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_082320_103350",
+                "saving": 0.6338485558157689,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_011341_436523",
+                "saving": 0.6581024259086377,
+                "outcome": "节省"
+              }
+            ]
+          },
+          "positive": true
+        }
+      ],
+      "selected": [
+        "skill-0001"
+      ],
+      "nominated": [
+        "skill-0001"
+      ],
+      "retrieval_checks": {
+        "skill-0001": {
+          "candidate": "skill-0001",
+          "original": "Use when a held target object must be heated with a microwave and then placed in a destination such as a refrigerator.",
+          "before": [
+            false,
+            false
+          ],
+          "initial": [
+            false,
+            false
+          ],
+          "rewrite": "Goal: put a hot object in destination. Heat a generic object and put the hot object inside a generic destination.",
+          "after": [
+            true,
+            false
+          ],
+          "passed": true
+        }
+      },
+      "routing": {
+        "skill-0001": {
+          "candidate": "skill-0001",
+          "original": "Use when a held target object must be heated with a microwave and then placed in a destination such as a refrigerator.",
+          "before": [
+            false,
+            false
+          ],
+          "initial": [
+            false,
+            false
+          ],
+          "rewrite": "Goal: put a hot object in destination. Heat a generic object and put the hot object inside a generic destination.",
+          "after": [
+            true,
+            false
+          ],
+          "passed": true
+        }
+      },
+      "published": {
+        "skill-0001": "skill-0001"
+      }
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190909_011341_436523",
+        "arm": "1",
+        "steps": 10,
+        "success": true,
+        "adjusted": 15210,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190909_011341_436523",
+        "arm": "none",
+        "steps": 26,
+        "success": true,
+        "adjusted": 50839,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190909_082320_103350",
+        "arm": "1",
+        "steps": 8,
+        "success": true,
+        "adjusted": 10642,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190909_082320_103350",
+        "arm": "none",
+        "steps": 20,
+        "success": true,
+        "adjusted": 32025,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190909_090729_088825",
+        "arm": "1",
+        "steps": 8,
+        "success": true,
+        "adjusted": 9954,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190909_090729_088825",
+        "arm": "none",
+        "steps": 20,
+        "success": true,
+        "adjusted": 30263,
+        "reused": true
+      }
+    ]
+  },
+  {
+    "version": "first_v2",
+    "round": 5,
+    "task": "examine the cd with the desklamp.",
+    "trial": "trial_T20190907_154618_526741",
+    "steps": 8,
+    "retrieved": [
+      "skill-0002"
+    ],
+    "reused": false,
+    "decision": {
+      "quality": {
+        "skill-0001": 0.3422707984955126
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 20.0,
+            "tokens_saved": 33960.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 0.0,
+            "tokens_saved": -638.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.5,
+            "wins": 1,
+            "losses": 1,
+            "status": "暂缓",
+            "gain": 0.7535407539333213,
+            "evidence": [
+              {
+                "id": "trial_T20190906_202601_548273",
+                "saving": 0.8267618377400221,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190908_230702_962704",
+                "saving": -0.14222024074899675,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": true
+        }
+      ],
+      "selected": [],
+      "nominated": [],
+      "published": {}
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190906_202601_548273",
+        "arm": "1",
+        "steps": 5,
+        "success": true,
+        "adjusted": 5828,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190906_202601_548273",
+        "arm": "none",
+        "steps": 25,
+        "success": true,
+        "adjusted": 39788,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190908_230702_962704",
+        "arm": "1",
+        "steps": 3,
+        "success": true,
+        "adjusted": 2881,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190908_230702_962704",
+        "arm": "none",
+        "steps": 3,
+        "success": true,
+        "adjusted": 2243,
+        "reused": true
+      }
+    ]
+  },
+  {
+    "version": "first_v2",
+    "round": 6,
+    "task": "find two pan and put them in countertop.",
+    "trial": "trial_T20190907_012519_974044",
+    "steps": 25,
+    "retrieved": [
+      "skill-0003"
+    ],
+    "reused": false,
+    "decision": {
+      "quality": {
+        "skill-0001": -0.07199551196808511
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 0.0,
+            "tokens_saved": -3465.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.25,
+            "wins": 0,
+            "losses": 1,
+            "status": "暂缓",
+            "gain": -0.07199551196808507,
+            "evidence": [
+              {
+                "id": "trial_T20190907_144556_144188",
+                "saving": -0.07199551196808507,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": false
+        }
+      ],
+      "selected": [],
+      "nominated": [],
+      "published": {}
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190907_144556_144188",
+        "arm": "1",
+        "steps": 18,
+        "success": true,
+        "adjusted": 27529,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190907_144556_144188",
+        "arm": "none",
+        "steps": 18,
+        "success": true,
+        "adjusted": 24064,
+        "reused": true
+      }
+    ]
+  },
+  {
+    "version": "first_v2",
+    "round": 7,
+    "task": "heat some tomato and put it in diningtable.",
+    "trial": "trial_T20190907_201243_698086",
+    "steps": 9,
+    "retrieved": [
+      "skill-0001"
+    ],
+    "reused": false,
+    "decision": {
+      "quality": {
+        "skill-0001": 0.4282169882696026
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 4.0,
+            "tokens_saved": 5844.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 5.0,
+            "tokens_saved": 8921.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 7.0,
+            "tokens_saved": 13462.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.9375,
+            "wins": 3,
+            "losses": 0,
+            "status": "晋升",
+            "gain": 0.4321184809960035,
+            "evidence": [
+              {
+                "id": "trial_T20190909_090729_088825",
+                "saving": 0.38970093651368554,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190908_001247_096796",
+                "saving": 0.4530661326310399,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190909_011341_436523",
+                "saving": 0.44188389566408237,
+                "outcome": "节省"
+              }
+            ]
+          },
+          "positive": true
+        }
+      ],
+      "selected": [],
+      "nominated": [
+        "skill-0001"
+      ],
+      "retrieval_checks": {
+        "skill-0001": {
+          "candidate": "skill-0001",
+          "original": "Goal: heat a generic target object with an open microwave without first placing it inside, then deliver the hot object to a generic destination.",
+          "before": [
+            true,
+            false
+          ],
+          "initial": [
+            true,
+            false
+          ],
+          "after": [
+            true,
+            false
+          ],
+          "passed": false
+        }
+      },
+      "routing": {
+        "skill-0001": {
+          "candidate": "skill-0001",
+          "original": "Goal: heat a generic target object with an open microwave without first placing it inside, then deliver the hot object to a generic destination.",
+          "before": [
+            true,
+            false
+          ],
+          "initial": [
+            true,
+            false
+          ],
+          "after": [
+            true,
+            false
+          ],
+          "passed": false
+        }
+      },
+      "reason": "trigger validation failed",
+      "published": {}
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190908_001247_096796",
+        "arm": "1",
+        "steps": 7,
+        "success": true,
+        "adjusted": 9305,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190908_001247_096796",
+        "arm": "none",
+        "steps": 12,
+        "success": true,
+        "adjusted": 18226,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190909_011341_436523",
+        "arm": "1",
+        "steps": 10,
+        "success": true,
+        "adjusted": 15059,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_011341_436523",
+        "arm": "none",
+        "steps": 17,
+        "success": true,
+        "adjusted": 28521,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190909_090729_088825",
+        "arm": "1",
+        "steps": 7,
+        "success": true,
+        "adjusted": 8212,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190909_090729_088825",
+        "arm": "none",
+        "steps": 11,
+        "success": true,
+        "adjusted": 14056,
+        "reused": true
+      }
+    ]
+  },
+  {
+    "version": "first_v2",
+    "round": 8,
+    "task": "examine the pillow with the desklamp.",
+    "trial": "trial_T20190908_053153_077977",
+    "steps": 6,
+    "retrieved": [
+      "skill-0002"
+    ],
+    "reused": false,
+    "decision": {
+      "quality": {
+        "skill-0001": 0.16318772920426847
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 1.0,
+            "tokens_saved": 304.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 7.0,
+            "tokens_saved": 7898.0
+          }
+        },
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": 0.0,
+            "tokens_saved": -793.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.6875,
+            "wins": 2,
+            "losses": 1,
+            "status": "暂缓",
+            "gain": 0.3571203650151018,
+            "evidence": [
+              {
+                "id": "trial_T20190906_202601_548273",
+                "saving": 0.13002765705254837,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190907_224451_655673",
+                "saving": 0.5342821149586704,
+                "outcome": "节省"
+              },
+              {
+                "id": "trial_T20190908_230702_962704",
+                "saving": -0.1747465843984135,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": true
+        }
+      ],
+      "selected": [],
+      "nominated": [],
+      "published": {}
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190906_202601_548273",
+        "arm": "1",
+        "steps": 4,
+        "success": true,
+        "adjusted": 4758,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190906_202601_548273",
+        "arm": "none",
+        "steps": 5,
+        "success": true,
+        "adjusted": 5062,
+        "reused": true
+      },
+      {
+        "trial": "trial_T20190907_224451_655673",
+        "arm": "1",
+        "steps": 6,
+        "success": true,
+        "adjusted": 7001,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190907_224451_655673",
+        "arm": "none",
+        "steps": 13,
+        "success": true,
+        "adjusted": 14899,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190908_230702_962704",
+        "arm": "1",
+        "steps": 3,
+        "success": true,
+        "adjusted": 3062,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190908_230702_962704",
+        "arm": "none",
+        "steps": 3,
+        "success": true,
+        "adjusted": 2269,
+        "reused": false
+      }
+    ]
+  },
+  {
+    "version": "first_v2",
+    "round": 9,
+    "task": "find two knife and put them in drawer.",
+    "trial": "trial_T20190907_065232_689984",
+    "steps": 11,
+    "retrieved": [
+      "skill-0003"
+    ],
+    "reused": false,
+    "decision": {
+      "quality": {
+        "skill-0001": -0.1794154399022237
+      },
+      "credits": [
+        {
+          "skill-0001": {
+            "success": 0.0,
+            "steps_saved": -1.0,
+            "tokens_saved": -7389.0
+          }
+        }
+      ],
+      "tests": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "gate": {
+            "probability": 0.25,
+            "wins": 0,
+            "losses": 1,
+            "status": "暂缓",
+            "gain": -0.17941543990222364,
+            "evidence": [
+              {
+                "id": "trial_T20190907_144556_144188",
+                "saving": -0.17941543990222364,
+                "outcome": "增耗"
+              }
+            ]
+          },
+          "positive": false
+        }
+      ],
+      "selected": [],
+      "nominated": [],
+      "published": {}
+    },
+    "validation": [
+      {
+        "trial": "trial_T20190907_144556_144188",
+        "arm": "1",
+        "steps": 19,
+        "success": true,
+        "adjusted": 31753,
+        "reused": false
+      },
+      {
+        "trial": "trial_T20190907_144556_144188",
+        "arm": "none",
+        "steps": 18,
+        "success": true,
+        "adjusted": 24364,
+        "reused": true
+      }
+    ]
+  }
+]

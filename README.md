@@ -2,6 +2,9 @@
 
 ## 汇报材料
 
+- [课程结题展示大纲](课程结题展示大纲.md) · [四组对照与逐步日志](langgraph_skill_demo/experiments/final_eval/README.md)
+- [CLY 工作 log · 技能质量评分与晋升决策](log技能质量评分.md)
+
 - [WSY 工作 log · 技能提取与自进化](log技能提取与自进化.md) · [逐步对照](langgraph_skill_demo/experiments/growth/trace_log.md) · [闭环数据 CSV](langgraph_skill_demo/experiments/growth/stages.csv)
 - [技能索引工作 log](log技能索引加入.md)
 

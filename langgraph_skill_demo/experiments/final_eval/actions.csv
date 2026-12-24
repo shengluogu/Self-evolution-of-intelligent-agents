@@ -1,0 +1,411 @@
+trial,group,step,action,valid,feedback,source
+trial_T20190908_113523_123938,无技能,1,go to countertop 1,True,"You arrive at countertop 1. On the countertop 1, you see a cellphone 3, a pan 1, and a peppershaker 2.",model
+trial_T20190908_113523_123938,无技能,2,go to countertop 2,True,"You arrive at countertop 2. On the countertop 2, you see a bread 1, a cellphone 1, a creditcard 2, a creditcard 1, a lettuce 1, a mug 1, a spoon 1, and a statue 1.",model
+trial_T20190908_113523_123938,无技能,3,go to fridge 1,True,You arrive at fridge 1. The fridge 1 is closed.,model
+trial_T20190908_113523_123938,无技能,4,open fridge 1,True,"You open the fridge 1. The fridge 1 is open. In it, you see a apple 1, a cup 2, a cup 1, a lettuce 2, a potato 2, and a potato 1.",model
+trial_T20190908_113523_123938,无技能,5,go to cabinet 1,True,"You arrive at cabinet 1. On the cabinet 1, you see a plate 1.",model
+trial_T20190908_113523_123938,无技能,6,go to countertop 3,True,"You arrive at countertop 3. On the countertop 3, you see a butterknife 1, a fork 1, a glassbottle 3, a houseplant 1, a knife 1, a lettuce 3, a saltshaker 3, a soapbottle 1, a spoon 2, and a tomato 1.",model
+trial_T20190908_113523_123938,无技能,7,go to shelf 1,True,"You arrive at shelf 1. On the shelf 1, you see a saltshaker 2.",model
+trial_T20190908_113523_123938,无技能,8,go to shelf 2,True,"You arrive at shelf 2. On the shelf 2, you see a papertowelroll 1, and a vase 1.",model
+trial_T20190908_113523_123938,无技能,9,go to shelf 3,True,"You arrive at shelf 3. On the shelf 3, you see a vase 2.",model
+trial_T20190908_113523_123938,无技能,10,go to coffeemachine 1,True,"You arrive at coffeemachine 1. On the coffeemachine 1, you see nothing.",model
+trial_T20190908_113523_123938,无技能,11,go to cabinet 2,True,You arrive at cabinet 2. The cabinet 2 is closed.,model
+trial_T20190908_113523_123938,无技能,12,open cabinet 2,True,"You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,无技能,13,go to cabinet 3,True,"You arrive at cabinet 3. On the cabinet 3, you see a bowl 1, and a glassbottle 1.",model
+trial_T20190908_113523_123938,无技能,14,go to cabinet 4,True,"You arrive at cabinet 4. On the cabinet 4, you see a saltshaker 1.",model
+trial_T20190908_113523_123938,无技能,15,go to stoveburner 1,True,"You arrive at stoveburner 1. On the stoveburner 1, you see a pan 1.",model
+trial_T20190908_113523_123938,无技能,16,go to stoveburner 2,True,"You arrive at stoveburner 2. On the stoveburner 2, you see a pot 1.",model
+trial_T20190908_113523_123938,无技能,17,go to stoveburner 3,True,"You arrive at stoveburner 3. On the stoveburner 3, you see a pan 1.",model
+trial_T20190908_113523_123938,无技能,18,go to cabinet 5,True,You arrive at cabinet 5. The cabinet 5 is closed.,model
+trial_T20190908_113523_123938,无技能,19,open cabinet 5,True,"You open the cabinet 5. The cabinet 5 is open. In it, you see a glassbottle 2.",model
+trial_T20190908_113523_123938,无技能,20,go to cabinet 6,True,You arrive at cabinet 6. The cabinet 6 is closed.,model
+trial_T20190908_113523_123938,无技能,21,open cabinet 6,True,"You open the cabinet 6. The cabinet 6 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,无技能,22,go to drawer 1,True,You arrive at drawer 1. The drawer 1 is closed.,model
+trial_T20190908_113523_123938,无技能,23,open drawer 1,True,"You open the drawer 1. The drawer 1 is open. In it, you see a spatula 1.",model
+trial_T20190908_113523_123938,无技能,24,go to sinkbasin 1,True,"You arrive at sinkbasin 1. On the sinkbasin 1, you see a fork 2, a spatula 2, and a spoon 3.",model
+trial_T20190908_113523_123938,无技能,25,go to stoveburner 4,True,"You arrive at stoveburner 4. On the stoveburner 4, you see a pot 1.",model
+trial_T20190908_113523_123938,无技能,26,go to drawer 2,True,You arrive at drawer 2. The drawer 2 is closed.,model
+trial_T20190908_113523_123938,无技能,27,open drawer 2,True,"You open the drawer 2. The drawer 2 is open. In it, you see a dishsponge 1.",model
+trial_T20190908_113523_123938,无技能,28,go to drawer 3,True,You arrive at drawer 3. The drawer 3 is closed.,model
+trial_T20190908_113523_123938,无技能,29,open drawer 3,True,"You open the drawer 3. The drawer 3 is open. In it, you see a cellphone 2, and a peppershaker 1.",model
+trial_T20190908_113523_123938,无技能,30,go to microwave 1,True,You arrive at microwave 1. The microwave 1 is closed.,model
+trial_T20190908_113523_123938,无技能,31,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,无技能,32,go to toaster 1,True,"You arrive at toaster 1. On the toaster 1, you see nothing.",model
+trial_T20190908_113523_123938,无技能,33,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see a apple 2, a egg 2, and a egg 1.",model
+trial_T20190908_113523_123938,无技能,34,take egg 1 from garbagecan 1,True,You pick up the egg 1 from the garbagecan 1.,model
+trial_T20190908_113523_123938,无技能,35,go to microwave 1,True,"You arrive at microwave 1. The microwave 1 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,无技能,36,move egg 1 to microwave 1,True,You move the egg 1 to the microwave 1.,model
+trial_T20190908_113523_123938,无技能,37,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,无技能,38,examine microwave 1,True,The microwave 1 is closed.,model
+trial_T20190908_113523_123938,无技能,39,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,无技能,40,take egg 1 from microwave 1,True,You pick up the egg 1 from the microwave 1.,model
+trial_T20190908_113523_123938,无技能,41,move egg 1 to microwave 1,True,You move the egg 1 to the microwave 1.,model
+trial_T20190908_113523_123938,无技能,42,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,无技能,43,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,无技能,44,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,无技能,45,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,无技能,46,take egg 1 from microwave 1,True,You pick up the egg 1 from the microwave 1.,model
+trial_T20190908_113523_123938,无技能,47,heat egg 1 with microwave 1,True,You heat the egg 1 using the microwave 1.,model
+trial_T20190908_113523_123938,无技能,48,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see a apple 2, and a egg 2.",model
+trial_T20190908_113523_123938,无技能,49,move egg 1 to garbagecan 1,True,You move the egg 1 to the garbagecan 1.,model
+trial_T20190908_113523_123938,静态,1,go to countertop 1,True,"You arrive at countertop 1. On the countertop 1, you see a cellphone 3, a pan 1, and a peppershaker 2.",model
+trial_T20190908_113523_123938,静态,2,go to countertop 2,True,"You arrive at countertop 2. On the countertop 2, you see a bread 1, a cellphone 1, a creditcard 2, a creditcard 1, a lettuce 1, a mug 1, a spoon 1, and a statue 1.",model
+trial_T20190908_113523_123938,静态,3,go to countertop 3,True,"You arrive at countertop 3. On the countertop 3, you see a butterknife 1, a fork 1, a glassbottle 3, a houseplant 1, a knife 1, a lettuce 3, a saltshaker 3, a soapbottle 1, a spoon 2, and a tomato 1.",model
+trial_T20190908_113523_123938,静态,4,go to fridge 1,True,You arrive at fridge 1. The fridge 1 is closed.,model
+trial_T20190908_113523_123938,静态,5,open fridge 1,True,"You open the fridge 1. The fridge 1 is open. In it, you see a apple 1, a cup 2, a cup 1, a lettuce 2, a potato 2, and a potato 1.",model
+trial_T20190908_113523_123938,静态,6,go to cabinet 1,True,"You arrive at cabinet 1. On the cabinet 1, you see a plate 1.",model
+trial_T20190908_113523_123938,静态,7,go to cabinet 2,True,You arrive at cabinet 2. The cabinet 2 is closed.,model
+trial_T20190908_113523_123938,静态,8,open cabinet 2,True,"You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,静态,9,go to cabinet 3,True,"You arrive at cabinet 3. On the cabinet 3, you see a bowl 1, and a glassbottle 1.",model
+trial_T20190908_113523_123938,静态,10,go to cabinet 4,True,"You arrive at cabinet 4. On the cabinet 4, you see a saltshaker 1.",model
+trial_T20190908_113523_123938,静态,11,go to cabinet 5,True,You arrive at cabinet 5. The cabinet 5 is closed.,model
+trial_T20190908_113523_123938,静态,12,open cabinet 5,True,"You open the cabinet 5. The cabinet 5 is open. In it, you see a glassbottle 2.",model
+trial_T20190908_113523_123938,静态,13,go to cabinet 6,True,You arrive at cabinet 6. The cabinet 6 is closed.,model
+trial_T20190908_113523_123938,静态,14,open cabinet 6,True,"You open the cabinet 6. The cabinet 6 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,静态,15,go to shelf 1,True,"You arrive at shelf 1. On the shelf 1, you see a saltshaker 2.",model
+trial_T20190908_113523_123938,静态,16,go to shelf 2,True,"You arrive at shelf 2. On the shelf 2, you see a papertowelroll 1, and a vase 1.",model
+trial_T20190908_113523_123938,静态,17,go to shelf 3,True,"You arrive at shelf 3. On the shelf 3, you see a vase 2.",model
+trial_T20190908_113523_123938,静态,18,go to drawer 1,True,You arrive at drawer 1. The drawer 1 is closed.,model
+trial_T20190908_113523_123938,静态,19,open drawer 1,True,"You open the drawer 1. The drawer 1 is open. In it, you see a spatula 1.",model
+trial_T20190908_113523_123938,静态,20,go to drawer 2,True,You arrive at drawer 2. The drawer 2 is closed.,model
+trial_T20190908_113523_123938,静态,21,open drawer 2,True,"You open the drawer 2. The drawer 2 is open. In it, you see a dishsponge 1.",model
+trial_T20190908_113523_123938,静态,22,go to drawer 3,True,You arrive at drawer 3. The drawer 3 is closed.,model
+trial_T20190908_113523_123938,静态,23,open drawer 3,True,"You open the drawer 3. The drawer 3 is open. In it, you see a cellphone 2, and a peppershaker 1.",model
+trial_T20190908_113523_123938,静态,24,go to microwave 1,True,You arrive at microwave 1. The microwave 1 is closed.,model
+trial_T20190908_113523_123938,静态,25,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,静态,26,go to stoveburner 1,True,"You arrive at stoveburner 1. On the stoveburner 1, you see a pan 1.",model
+trial_T20190908_113523_123938,静态,27,go to sinkbasin 1,True,"You arrive at sinkbasin 1. On the sinkbasin 1, you see a fork 2, a spatula 2, and a spoon 3.",model
+trial_T20190908_113523_123938,静态,28,go to stoveburner 2,True,"You arrive at stoveburner 2. On the stoveburner 2, you see a pot 1.",model
+trial_T20190908_113523_123938,静态,29,go to stoveburner 3,True,"You arrive at stoveburner 3. On the stoveburner 3, you see a pan 1.",model
+trial_T20190908_113523_123938,静态,30,go to stoveburner 4,True,"You arrive at stoveburner 4. On the stoveburner 4, you see a pot 1.",model
+trial_T20190908_113523_123938,静态,31,go to toaster 1,True,"You arrive at toaster 1. On the toaster 1, you see nothing.",model
+trial_T20190908_113523_123938,静态,32,go to coffeemachine 1,True,"You arrive at coffeemachine 1. On the coffeemachine 1, you see nothing.",model
+trial_T20190908_113523_123938,静态,33,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see a apple 2, a egg 2, and a egg 1.",model
+trial_T20190908_113523_123938,静态,34,take egg 1 from garbagecan 1,True,You pick up the egg 1 from the garbagecan 1.,model
+trial_T20190908_113523_123938,静态,35,go to microwave 1,True,"You arrive at microwave 1. The microwave 1 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,静态,36,move egg 1 to microwave 1,True,You move the egg 1 to the microwave 1.,model
+trial_T20190908_113523_123938,静态,37,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,静态,38,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,静态,39,take egg 1 from microwave 1,True,You pick up the egg 1 from the microwave 1.,model
+trial_T20190908_113523_123938,静态,40,move egg 1 to microwave 1,True,You move the egg 1 to the microwave 1.,model
+trial_T20190908_113523_123938,静态,41,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,静态,42,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,静态,43,take egg 1 from microwave 1,True,You pick up the egg 1 from the microwave 1.,model
+trial_T20190908_113523_123938,静态,44,move egg 1 to microwave 1,True,You move the egg 1 to the microwave 1.,model
+trial_T20190908_113523_123938,静态,45,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,静态,46,examine microwave 1,True,The microwave 1 is closed.,model
+trial_T20190908_113523_123938,静态,47,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,静态,48,take egg 1 from microwave 1,True,You pick up the egg 1 from the microwave 1.,model
+trial_T20190908_113523_123938,静态,49,move egg 1 to microwave 1,True,You move the egg 1 to the microwave 1.,model
+trial_T20190908_113523_123938,静态,50,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,静态,51,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,静态,52,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,静态,53,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,静态,54,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,静态,55,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,静态,56,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,静态,57,examine microwave 1,True,The microwave 1 is closed.,model
+trial_T20190908_113523_123938,静态,58,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,静态,59,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,静态,60,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,静态,61,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,静态,62,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,静态,63,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,静态,64,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,静态,65,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,静态,66,look,True,"You are facing the microwave 1. Next to it, you see nothing.",model
+trial_T20190908_113523_123938,静态,67,examine microwave 1,True,The microwave 1 is closed.,model
+trial_T20190908_113523_123938,静态,68,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,静态,69,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,静态,70,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,静态,71,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,静态,72,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,静态,73,close microwave 1,True,You close the microwave 1.,model
+trial_T20190908_113523_123938,静态,74,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see a apple 2, and a egg 2.",model
+trial_T20190908_113523_123938,静态,75,take egg 2 from garbagecan 1,True,You pick up the egg 2 from the garbagecan 1.,model
+trial_T20190908_113523_123938,静态,76,go to microwave 1,True,You arrive at microwave 1. The microwave 1 is closed.,model
+trial_T20190908_113523_123938,静态,77,heat egg 2 with microwave 1,True,You heat the egg 2 using the microwave 1.,model
+trial_T20190908_113523_123938,静态,78,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a egg 1.",model
+trial_T20190908_113523_123938,静态,79,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see a apple 2.",model
+trial_T20190908_113523_123938,静态,80,move egg 2 to garbagecan 1,True,You move the egg 2 to the garbagecan 1.,model
+trial_T20190908_113523_123938,原动态,1,go to countertop 1,True,"You arrive at countertop 1. On the countertop 1, you see a cellphone 3, a pan 1, and a peppershaker 2.",model
+trial_T20190908_113523_123938,原动态,2,go to fridge 1,True,You arrive at fridge 1. The fridge 1 is closed.,model
+trial_T20190908_113523_123938,原动态,3,open fridge 1,True,"You open the fridge 1. The fridge 1 is open. In it, you see a apple 1, a cup 2, a cup 1, a lettuce 2, a potato 2, and a potato 1.",model
+trial_T20190908_113523_123938,原动态,4,go to countertop 2,True,"You arrive at countertop 2. On the countertop 2, you see a bread 1, a cellphone 1, a creditcard 2, a creditcard 1, a lettuce 1, a mug 1, a spoon 1, and a statue 1.",model
+trial_T20190908_113523_123938,原动态,5,go to countertop 3,True,"You arrive at countertop 3. On the countertop 3, you see a butterknife 1, a fork 1, a glassbottle 3, a houseplant 1, a knife 1, a lettuce 3, a saltshaker 3, a soapbottle 1, a spoon 2, and a tomato 1.",model
+trial_T20190908_113523_123938,原动态,6,go to shelf 1,True,"You arrive at shelf 1. On the shelf 1, you see a saltshaker 2.",model
+trial_T20190908_113523_123938,原动态,7,go to shelf 2,True,"You arrive at shelf 2. On the shelf 2, you see a papertowelroll 1, and a vase 1.",model
+trial_T20190908_113523_123938,原动态,8,go to shelf 3,True,"You arrive at shelf 3. On the shelf 3, you see a vase 2.",model
+trial_T20190908_113523_123938,原动态,9,go to cabinet 1,True,"You arrive at cabinet 1. On the cabinet 1, you see a plate 1.",model
+trial_T20190908_113523_123938,原动态,10,go to cabinet 2,True,You arrive at cabinet 2. The cabinet 2 is closed.,model
+trial_T20190908_113523_123938,原动态,11,open cabinet 2,True,"You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,原动态,12,go to cabinet 3,True,"You arrive at cabinet 3. On the cabinet 3, you see a bowl 1, and a glassbottle 1.",model
+trial_T20190908_113523_123938,原动态,13,go to cabinet 4,True,"You arrive at cabinet 4. On the cabinet 4, you see a saltshaker 1.",model
+trial_T20190908_113523_123938,原动态,14,go to cabinet 5,True,You arrive at cabinet 5. The cabinet 5 is closed.,model
+trial_T20190908_113523_123938,原动态,15,open cabinet 5,True,"You open the cabinet 5. The cabinet 5 is open. In it, you see a glassbottle 2.",model
+trial_T20190908_113523_123938,原动态,16,go to cabinet 6,True,You arrive at cabinet 6. The cabinet 6 is closed.,model
+trial_T20190908_113523_123938,原动态,17,open cabinet 6,True,"You open the cabinet 6. The cabinet 6 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,原动态,18,go to sinkbasin 1,True,"You arrive at sinkbasin 1. On the sinkbasin 1, you see a fork 2, a spatula 2, and a spoon 3.",model
+trial_T20190908_113523_123938,原动态,19,go to drawer 1,True,You arrive at drawer 1. The drawer 1 is closed.,model
+trial_T20190908_113523_123938,原动态,20,open drawer 1,True,"You open the drawer 1. The drawer 1 is open. In it, you see a spatula 1.",model
+trial_T20190908_113523_123938,原动态,21,go to drawer 2,True,You arrive at drawer 2. The drawer 2 is closed.,model
+trial_T20190908_113523_123938,原动态,22,open drawer 2,True,"You open the drawer 2. The drawer 2 is open. In it, you see a dishsponge 1.",model
+trial_T20190908_113523_123938,原动态,23,go to drawer 3,True,You arrive at drawer 3. The drawer 3 is closed.,model
+trial_T20190908_113523_123938,原动态,24,open drawer 3,True,"You open the drawer 3. The drawer 3 is open. In it, you see a cellphone 2, and a peppershaker 1.",model
+trial_T20190908_113523_123938,原动态,25,go to stoveburner 1,True,"You arrive at stoveburner 1. On the stoveburner 1, you see a pan 1.",model
+trial_T20190908_113523_123938,原动态,26,go to stoveburner 2,True,"You arrive at stoveburner 2. On the stoveburner 2, you see a pot 1.",model
+trial_T20190908_113523_123938,原动态,27,go to stoveburner 3,True,"You arrive at stoveburner 3. On the stoveburner 3, you see a pan 1.",model
+trial_T20190908_113523_123938,原动态,28,go to microwave 1,True,You arrive at microwave 1. The microwave 1 is closed.,model
+trial_T20190908_113523_123938,原动态,29,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,原动态,30,go to stoveburner 4,True,"You arrive at stoveburner 4. On the stoveburner 4, you see a pot 1.",model
+trial_T20190908_113523_123938,原动态,31,go to toaster 1,True,"You arrive at toaster 1. On the toaster 1, you see nothing.",model
+trial_T20190908_113523_123938,原动态,32,go to coffeemachine 1,True,"You arrive at coffeemachine 1. On the coffeemachine 1, you see nothing.",model
+trial_T20190908_113523_123938,原动态,33,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see a apple 2, a egg 2, and a egg 1.",model
+trial_T20190908_113523_123938,原动态,34,take egg 1 from garbagecan 1,True,You pick up the egg 1 from the garbagecan 1.,model
+trial_T20190908_113523_123938,原动态,35,go to microwave 1,True,"You arrive at microwave 1. The microwave 1 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,原动态,36,heat egg 1 with microwave 1,True,You heat the egg 1 using the microwave 1.,model
+trial_T20190908_113523_123938,原动态,37,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see a apple 2, and a egg 2.",model
+trial_T20190908_113523_123938,原动态,38,move egg 1 to garbagecan 1,True,You move the egg 1 to the garbagecan 1.,model
+trial_T20190908_113523_123938,新动态,1,go to countertop 1,True,"You arrive at countertop 1. On the countertop 1, you see a cellphone 3, a pan 1, and a peppershaker 2.",model
+trial_T20190908_113523_123938,新动态,2,go to countertop 2,True,"You arrive at countertop 2. On the countertop 2, you see a bread 1, a cellphone 1, a creditcard 2, a creditcard 1, a lettuce 1, a mug 1, a spoon 1, and a statue 1.",model
+trial_T20190908_113523_123938,新动态,3,go to fridge 1,True,You arrive at fridge 1. The fridge 1 is closed.,model
+trial_T20190908_113523_123938,新动态,4,open fridge 1,True,"You open the fridge 1. The fridge 1 is open. In it, you see a apple 1, a cup 2, a cup 1, a lettuce 2, a potato 2, and a potato 1.",model
+trial_T20190908_113523_123938,新动态,5,go to countertop 3,True,"You arrive at countertop 3. On the countertop 3, you see a butterknife 1, a fork 1, a glassbottle 3, a houseplant 1, a knife 1, a lettuce 3, a saltshaker 3, a soapbottle 1, a spoon 2, and a tomato 1.",model
+trial_T20190908_113523_123938,新动态,6,go to shelf 1,True,"You arrive at shelf 1. On the shelf 1, you see a saltshaker 2.",model
+trial_T20190908_113523_123938,新动态,7,go to shelf 2,True,"You arrive at shelf 2. On the shelf 2, you see a papertowelroll 1, and a vase 1.",model
+trial_T20190908_113523_123938,新动态,8,go to shelf 3,True,"You arrive at shelf 3. On the shelf 3, you see a vase 2.",model
+trial_T20190908_113523_123938,新动态,9,go to cabinet 1,True,"You arrive at cabinet 1. On the cabinet 1, you see a plate 1.",model
+trial_T20190908_113523_123938,新动态,10,go to cabinet 2,True,You arrive at cabinet 2. The cabinet 2 is closed.,model
+trial_T20190908_113523_123938,新动态,11,open cabinet 2,True,"You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,新动态,12,go to cabinet 3,True,"You arrive at cabinet 3. On the cabinet 3, you see a bowl 1, and a glassbottle 1.",model
+trial_T20190908_113523_123938,新动态,13,go to cabinet 4,True,"You arrive at cabinet 4. On the cabinet 4, you see a saltshaker 1.",model
+trial_T20190908_113523_123938,新动态,14,go to cabinet 5,True,You arrive at cabinet 5. The cabinet 5 is closed.,model
+trial_T20190908_113523_123938,新动态,15,open cabinet 5,True,"You open the cabinet 5. The cabinet 5 is open. In it, you see a glassbottle 2.",model
+trial_T20190908_113523_123938,新动态,16,go to drawer 1,True,You arrive at drawer 1. The drawer 1 is closed.,model
+trial_T20190908_113523_123938,新动态,17,open drawer 1,True,"You open the drawer 1. The drawer 1 is open. In it, you see a spatula 1.",model
+trial_T20190908_113523_123938,新动态,18,go to drawer 2,True,You arrive at drawer 2. The drawer 2 is closed.,model
+trial_T20190908_113523_123938,新动态,19,open drawer 2,True,"You open the drawer 2. The drawer 2 is open. In it, you see a dishsponge 1.",model
+trial_T20190908_113523_123938,新动态,20,go to cabinet 6,True,You arrive at cabinet 6. The cabinet 6 is closed.,model
+trial_T20190908_113523_123938,新动态,21,open cabinet 6,True,"You open the cabinet 6. The cabinet 6 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,新动态,22,go to drawer 3,True,You arrive at drawer 3. The drawer 3 is closed.,model
+trial_T20190908_113523_123938,新动态,23,open drawer 3,True,"You open the drawer 3. The drawer 3 is open. In it, you see a cellphone 2, and a peppershaker 1.",model
+trial_T20190908_113523_123938,新动态,24,go to stoveburner 1,True,"You arrive at stoveburner 1. On the stoveburner 1, you see a pan 1.",model
+trial_T20190908_113523_123938,新动态,25,go to sinkbasin 1,True,"You arrive at sinkbasin 1. On the sinkbasin 1, you see a fork 2, a spatula 2, and a spoon 3.",model
+trial_T20190908_113523_123938,新动态,26,go to coffeemachine 1,True,"You arrive at coffeemachine 1. On the coffeemachine 1, you see nothing.",model
+trial_T20190908_113523_123938,新动态,27,go to stoveburner 2,True,"You arrive at stoveburner 2. On the stoveburner 2, you see a pot 1.",model
+trial_T20190908_113523_123938,新动态,28,go to microwave 1,True,You arrive at microwave 1. The microwave 1 is closed.,model
+trial_T20190908_113523_123938,新动态,29,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,新动态,30,go to stoveburner 3,True,"You arrive at stoveburner 3. On the stoveburner 3, you see a pan 1.",model
+trial_T20190908_113523_123938,新动态,31,go to stoveburner 4,True,"You arrive at stoveburner 4. On the stoveburner 4, you see a pot 1.",model
+trial_T20190908_113523_123938,新动态,32,go to toaster 1,True,"You arrive at toaster 1. On the toaster 1, you see nothing.",model
+trial_T20190908_113523_123938,新动态,33,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see a apple 2, a egg 2, and a egg 1.",model
+trial_T20190908_113523_123938,新动态,34,take egg 1 from garbagecan 1,True,You pick up the egg 1 from the garbagecan 1.,model
+trial_T20190908_113523_123938,新动态,35,go to microwave 1,True,"You arrive at microwave 1. The microwave 1 is open. In it, you see nothing.",model
+trial_T20190908_113523_123938,新动态,36,heat egg 1 with microwave 1,True,You heat the egg 1 using the microwave 1.,model
+trial_T20190908_113523_123938,新动态,37,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see a apple 2, and a egg 2.",model
+trial_T20190908_113523_123938,新动态,38,move egg 1 to garbagecan 1,True,You move the egg 1 to the garbagecan 1.,model
+trial_T20190909_021100_341887,无技能,1,go to coffeemachine 1,True,"You arrive at coffeemachine 1. On the coffeemachine 1, you see a mug 3.",model
+trial_T20190909_021100_341887,无技能,2,take mug 3 from coffeemachine 1,True,You pick up the mug 3 from the coffeemachine 1.,model
+trial_T20190909_021100_341887,无技能,3,go to cabinet 1,True,"You arrive at cabinet 1. On the cabinet 1, you see a dishsponge 1, a plate 1, and a soapbottle 1.",model
+trial_T20190909_021100_341887,无技能,4,move mug 3 to cabinet 1,True,You move the mug 3 to the cabinet 1.,model
+trial_T20190909_021100_341887,无技能,5,take mug 3 from cabinet 1,True,You pick up the mug 3 from the cabinet 1.,model
+trial_T20190909_021100_341887,无技能,6,go to microwave 1,True,You arrive at microwave 1. The microwave 1 is closed.,model
+trial_T20190909_021100_341887,无技能,7,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see nothing.",model
+trial_T20190909_021100_341887,无技能,8,move mug 3 to microwave 1,True,You move the mug 3 to the microwave 1.,model
+trial_T20190909_021100_341887,无技能,9,close microwave 1,True,You close the microwave 1.,model
+trial_T20190909_021100_341887,无技能,10,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a mug 3.",model
+trial_T20190909_021100_341887,无技能,11,take mug 3 from microwave 1,True,You pick up the mug 3 from the microwave 1.,model
+trial_T20190909_021100_341887,无技能,12,move mug 3 to microwave 1,True,You move the mug 3 to the microwave 1.,model
+trial_T20190909_021100_341887,无技能,13,close microwave 1,True,You close the microwave 1.,model
+trial_T20190909_021100_341887,无技能,14,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a mug 3.",model
+trial_T20190909_021100_341887,无技能,15,take mug 3 from microwave 1,True,You pick up the mug 3 from the microwave 1.,model
+trial_T20190909_021100_341887,无技能,16,move mug 3 to microwave 1,True,You move the mug 3 to the microwave 1.,model
+trial_T20190909_021100_341887,无技能,17,close microwave 1,True,You close the microwave 1.,model
+trial_T20190909_021100_341887,无技能,18,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a mug 3.",model
+trial_T20190909_021100_341887,无技能,19,take mug 3 from microwave 1,True,You pick up the mug 3 from the microwave 1.,model
+trial_T20190909_021100_341887,无技能,20,move mug 3 to microwave 1,True,You move the mug 3 to the microwave 1.,model
+trial_T20190909_021100_341887,无技能,21,close microwave 1,True,You close the microwave 1.,model
+trial_T20190909_021100_341887,无技能,22,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a mug 3.",model
+trial_T20190909_021100_341887,无技能,23,take mug 3 from microwave 1,True,You pick up the mug 3 from the microwave 1.,model
+trial_T20190909_021100_341887,无技能,24,examine mug 3,True,"This is a normal mug 3. In it, you see nothing.",model
+trial_T20190909_021100_341887,无技能,25,move mug 3 to microwave 1,True,You move the mug 3 to the microwave 1.,model
+trial_T20190909_021100_341887,无技能,26,close microwave 1,True,You close the microwave 1.,model
+trial_T20190909_021100_341887,无技能,27,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a mug 3.",model
+trial_T20190909_021100_341887,无技能,28,take mug 3 from microwave 1,True,You pick up the mug 3 from the microwave 1.,model
+trial_T20190909_021100_341887,无技能,29,heat mug 3 with microwave 1,True,You heat the mug 3 using the microwave 1.,model
+trial_T20190909_021100_341887,无技能,30,go to cabinet 1,True,"You arrive at cabinet 1. On the cabinet 1, you see a dishsponge 1, a plate 1, and a soapbottle 1.",model
+trial_T20190909_021100_341887,无技能,31,move mug 3 to cabinet 1,True,You move the mug 3 to the cabinet 1.,model
+trial_T20190909_021100_341887,静态,1,go to coffeemachine 1,True,"You arrive at coffeemachine 1. On the coffeemachine 1, you see a mug 3.",model
+trial_T20190909_021100_341887,静态,2,take mug 3 from coffeemachine 1,True,You pick up the mug 3 from the coffeemachine 1.,model
+trial_T20190909_021100_341887,静态,3,go to microwave 1,True,You arrive at microwave 1. The microwave 1 is closed.,model
+trial_T20190909_021100_341887,静态,4,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see nothing.",model
+trial_T20190909_021100_341887,静态,5,move mug 3 to microwave 1,True,You move the mug 3 to the microwave 1.,model
+trial_T20190909_021100_341887,静态,6,close microwave 1,True,You close the microwave 1.,model
+trial_T20190909_021100_341887,静态,7,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a mug 3.",model
+trial_T20190909_021100_341887,静态,8,take mug 3 from microwave 1,True,You pick up the mug 3 from the microwave 1.,model
+trial_T20190909_021100_341887,静态,9,move mug 3 to microwave 1,True,You move the mug 3 to the microwave 1.,model
+trial_T20190909_021100_341887,静态,10,close microwave 1,True,You close the microwave 1.,model
+trial_T20190909_021100_341887,静态,11,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a mug 3.",model
+trial_T20190909_021100_341887,静态,12,take mug 3 from microwave 1,True,You pick up the mug 3 from the microwave 1.,model
+trial_T20190909_021100_341887,静态,13,go to cabinet 1,True,"You arrive at cabinet 1. On the cabinet 1, you see a dishsponge 1, a plate 1, and a soapbottle 1.",model
+trial_T20190909_021100_341887,静态,14,move mug 3 to cabinet 1,True,You move the mug 3 to the cabinet 1.,model
+trial_T20190909_021100_341887,静态,15,examine cabinet 1,True,"On the cabinet 1, you see a dishsponge 1, a mug 3, a plate 1, and a soapbottle 1.",model
+trial_T20190909_021100_341887,静态,16,take mug 3 from cabinet 1,True,You pick up the mug 3 from the cabinet 1.,model
+trial_T20190909_021100_341887,静态,17,move mug 3 to cabinet 1,True,You move the mug 3 to the cabinet 1.,model
+trial_T20190909_021100_341887,静态,18,examine cabinet 1,True,"On the cabinet 1, you see a dishsponge 1, a mug 3, a plate 1, and a soapbottle 1.",model
+trial_T20190909_021100_341887,静态,19,take mug 3 from cabinet 1,True,You pick up the mug 3 from the cabinet 1.,model
+trial_T20190909_021100_341887,静态,20,move mug 3 to cabinet 1,True,You move the mug 3 to the cabinet 1.,model
+trial_T20190909_021100_341887,静态,21,examine cabinet 1,True,"On the cabinet 1, you see a dishsponge 1, a mug 3, a plate 1, and a soapbottle 1.",model
+trial_T20190909_021100_341887,静态,22,take mug 3 from cabinet 1,True,You pick up the mug 3 from the cabinet 1.,model
+trial_T20190909_021100_341887,静态,23,move mug 3 to cabinet 1,True,You move the mug 3 to the cabinet 1.,model
+trial_T20190909_021100_341887,静态,24,take mug 3 from cabinet 1,True,You pick up the mug 3 from the cabinet 1.,model
+trial_T20190909_021100_341887,静态,25,examine mug 3,True,"This is a normal mug 3. In it, you see nothing.",model
+trial_T20190909_021100_341887,静态,26,inventory,True,You are carrying: a mug 3.,model
+trial_T20190909_021100_341887,静态,27,examine mug 3,True,"This is a normal mug 3. In it, you see nothing.",model
+trial_T20190909_021100_341887,静态,28,go to microwave 1,True,"You arrive at microwave 1. The microwave 1 is open. In it, you see nothing.",model
+trial_T20190909_021100_341887,静态,29,heat mug 3 with microwave 1,True,You heat the mug 3 using the microwave 1.,model
+trial_T20190909_021100_341887,静态,30,examine mug 3,True,"This is a normal mug 3. In it, you see nothing.",model
+trial_T20190909_021100_341887,静态,31,go to cabinet 1,True,"You arrive at cabinet 1. On the cabinet 1, you see a dishsponge 1, a plate 1, and a soapbottle 1.",model
+trial_T20190909_021100_341887,静态,32,move mug 3 to cabinet 1,True,You move the mug 3 to the cabinet 1.,model
+trial_T20190909_021100_341887,原动态,1,go to coffeemachine 1,True,"You arrive at coffeemachine 1. On the coffeemachine 1, you see a mug 3.",model
+trial_T20190909_021100_341887,原动态,2,take mug 3 from coffeemachine 1,True,You pick up the mug 3 from the coffeemachine 1.,model
+trial_T20190909_021100_341887,原动态,3,go to cabinet 1,True,"You arrive at cabinet 1. On the cabinet 1, you see a dishsponge 1, a plate 1, and a soapbottle 1.",model
+trial_T20190909_021100_341887,原动态,4,move mug 3 to cabinet 1,True,You move the mug 3 to the cabinet 1.,model
+trial_T20190909_021100_341887,原动态,5,take mug 3 from cabinet 1,True,You pick up the mug 3 from the cabinet 1.,model
+trial_T20190909_021100_341887,原动态,6,go to microwave 1,True,You arrive at microwave 1. The microwave 1 is closed.,model
+trial_T20190909_021100_341887,原动态,7,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see nothing.",model
+trial_T20190909_021100_341887,原动态,8,move mug 3 to microwave 1,True,You move the mug 3 to the microwave 1.,model
+trial_T20190909_021100_341887,原动态,9,close microwave 1,True,You close the microwave 1.,model
+trial_T20190909_021100_341887,原动态,10,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a mug 3.",model
+trial_T20190909_021100_341887,原动态,11,take mug 3 from microwave 1,True,You pick up the mug 3 from the microwave 1.,model
+trial_T20190909_021100_341887,原动态,12,move mug 3 to microwave 1,True,You move the mug 3 to the microwave 1.,model
+trial_T20190909_021100_341887,原动态,13,close microwave 1,True,You close the microwave 1.,model
+trial_T20190909_021100_341887,原动态,14,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see a mug 3.",model
+trial_T20190909_021100_341887,原动态,15,take mug 3 from microwave 1,True,You pick up the mug 3 from the microwave 1.,model
+trial_T20190909_021100_341887,原动态,16,move mug 3 to microwave 1,True,You move the mug 3 to the microwave 1.,model
+trial_T20190909_021100_341887,原动态,17,take mug 3 from microwave 1,True,You pick up the mug 3 from the microwave 1.,model
+trial_T20190909_021100_341887,原动态,18,heat mug 3 with microwave 1,True,You heat the mug 3 using the microwave 1.,model
+trial_T20190909_021100_341887,原动态,19,go to cabinet 1,True,"You arrive at cabinet 1. On the cabinet 1, you see a dishsponge 1, a plate 1, and a soapbottle 1.",model
+trial_T20190909_021100_341887,原动态,20,move mug 3 to cabinet 1,True,You move the mug 3 to the cabinet 1.,model
+trial_T20190909_021100_341887,新动态,1,go to countertop 1,True,"You arrive at countertop 1. On the countertop 1, you see a mug 3.",model
+trial_T20190909_021100_341887,新动态,2,take mug 3 from countertop 1,True,You pick up the mug 3 from the countertop 1.,model
+trial_T20190909_021100_341887,新动态,3,go to microwave 1,True,You arrive at microwave 1. The microwave 1 is closed.,model
+trial_T20190909_021100_341887,新动态,4,open microwave 1,True,"You open the microwave 1. The microwave 1 is open. In it, you see nothing.",model
+trial_T20190909_021100_341887,新动态,5,heat mug 3 with microwave 1,True,You heat the mug 3 using the microwave 1.,model
+trial_T20190909_021100_341887,新动态,6,close microwave 1,True,You close the microwave 1.,model
+trial_T20190909_021100_341887,新动态,7,go to cabinet 1,True,"You arrive at cabinet 1. On the cabinet 1, you see a dishsponge 1, a plate 1, and a soapbottle 1.",model
+trial_T20190909_021100_341887,新动态,8,move mug 3 to cabinet 1,True,You move the mug 3 to the cabinet 1.,model
+trial_T20190908_141942_810052,无技能,1,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a alarmclock 1, a bowl 1, a desklamp 1, and a mug 1.",model
+trial_T20190908_141942_810052,无技能,2,use desklamp 1,True,You turn on the desklamp 1.,model
+trial_T20190908_141942_810052,无技能,3,examine desk 1,True,"On the desk 1, you see a alarmclock 1, a bowl 1, a desklamp 1, and a mug 1.",model
+trial_T20190908_141942_810052,无技能,4,go to desk 2,True,"You arrive at desk 2. On the desk 2, you see a alarmclock 3, a bowl 3, a bowl 2, a cd 1, a creditcard 1, a laptop 2, and a mug 2.",model
+trial_T20190908_141942_810052,无技能,5,take cd 1 from desk 2,True,You pick up the cd 1 from the desk 2.,model
+trial_T20190908_141942_810052,无技能,6,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a alarmclock 1, a bowl 1, a desklamp 1, and a mug 1.",model
+trial_T20190908_141942_810052,静态,1,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a alarmclock 1, a bowl 1, a desklamp 1, and a mug 1.",model
+trial_T20190908_141942_810052,静态,2,go to desk 2,True,"You arrive at desk 2. On the desk 2, you see a alarmclock 3, a bowl 3, a bowl 2, a cd 1, a creditcard 1, a laptop 2, and a mug 2.",model
+trial_T20190908_141942_810052,静态,3,take cd 1 from desk 2,True,You pick up the cd 1 from the desk 2.,model
+trial_T20190908_141942_810052,静态,4,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a alarmclock 1, a bowl 1, a desklamp 1, and a mug 1.",model
+trial_T20190908_141942_810052,静态,5,move cd 1 to desk 1,True,You move the cd 1 to the desk 1.,model
+trial_T20190908_141942_810052,静态,6,use desklamp 1,True,You turn on the desklamp 1.,model
+trial_T20190908_141942_810052,静态,7,take cd 1 from desk 1,True,You pick up the cd 1 from the desk 1.,model
+trial_T20190908_141942_810052,原动态,1,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a alarmclock 1, a bowl 1, a desklamp 1, and a mug 1.",model
+trial_T20190908_141942_810052,原动态,2,use desklamp 1,True,You turn on the desklamp 1.,model
+trial_T20190908_141942_810052,原动态,3,examine desk 1,True,"On the desk 1, you see a alarmclock 1, a bowl 1, a desklamp 1, and a mug 1.",model
+trial_T20190908_141942_810052,原动态,4,go to desk 2,True,"You arrive at desk 2. On the desk 2, you see a alarmclock 3, a bowl 3, a bowl 2, a cd 1, a creditcard 1, a laptop 2, and a mug 2.",model
+trial_T20190908_141942_810052,原动态,5,take cd 1 from desk 2,True,You pick up the cd 1 from the desk 2.,local
+trial_T20190908_141942_810052,原动态,6,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a alarmclock 1, a bowl 1, a desklamp 1, and a mug 1.",local
+trial_T20190908_141942_810052,新动态,1,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a alarmclock 1, a bowl 1, a desklamp 1, and a mug 1.",model
+trial_T20190908_141942_810052,新动态,2,use desklamp 1,True,You turn on the desklamp 1.,model
+trial_T20190908_141942_810052,新动态,3,examine desk 1,True,"On the desk 1, you see a alarmclock 1, a bowl 1, a desklamp 1, and a mug 1.",model
+trial_T20190908_141942_810052,新动态,4,look,True,"You are facing the desk 1. Next to it, you see nothing.",model
+trial_T20190908_141942_810052,新动态,5,go to desk 2,True,"You arrive at desk 2. On the desk 2, you see a alarmclock 3, a bowl 3, a bowl 2, a cd 1, a creditcard 1, a laptop 2, and a mug 2.",model
+trial_T20190908_141942_810052,新动态,6,take cd 1 from desk 2,True,You pick up the cd 1 from the desk 2.,local
+trial_T20190908_141942_810052,新动态,7,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a alarmclock 1, a bowl 1, a desklamp 1, and a mug 1.",local
+trial_T20190908_201444_037645,无技能,1,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a bowl 1, a desklamp 1, a laptop 1, and a pen 1.",model
+trial_T20190908_201444_037645,无技能,2,go to desk 2,True,"You arrive at desk 2. On the desk 2, you see a alarmclock 3, a bowl 2, a keychain 2, a keychain 1, a mug 3, and a mug 2.",model
+trial_T20190908_201444_037645,无技能,3,take mug 2 from desk 2,True,You pick up the mug 2 from the desk 2.,model
+trial_T20190908_201444_037645,无技能,4,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a bowl 1, a desklamp 1, a laptop 1, and a pen 1.",model
+trial_T20190908_201444_037645,无技能,5,use desklamp 1,True,You turn on the desklamp 1.,model
+trial_T20190908_201444_037645,静态,1,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a bowl 1, a desklamp 1, a laptop 1, and a pen 1.",model
+trial_T20190908_201444_037645,静态,2,go to desk 2,True,"You arrive at desk 2. On the desk 2, you see a alarmclock 3, a bowl 2, a keychain 2, a keychain 1, a mug 3, and a mug 2.",model
+trial_T20190908_201444_037645,静态,3,take mug 2 from desk 2,True,You pick up the mug 2 from the desk 2.,model
+trial_T20190908_201444_037645,静态,4,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a bowl 1, a desklamp 1, a laptop 1, and a pen 1.",model
+trial_T20190908_201444_037645,静态,5,use desklamp 1,True,You turn on the desklamp 1.,model
+trial_T20190908_201444_037645,原动态,1,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a bowl 1, a desklamp 1, a laptop 1, and a pen 1.",model
+trial_T20190908_201444_037645,原动态,2,go to desk 2,True,"You arrive at desk 2. On the desk 2, you see a alarmclock 3, a bowl 2, a keychain 2, a keychain 1, a mug 3, and a mug 2.",model
+trial_T20190908_201444_037645,原动态,3,take mug 2 from desk 2,True,You pick up the mug 2 from the desk 2.,local
+trial_T20190908_201444_037645,原动态,4,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a bowl 1, a desklamp 1, a laptop 1, and a pen 1.",local
+trial_T20190908_201444_037645,原动态,5,use desklamp 1,True,You turn on the desklamp 1.,local
+trial_T20190908_201444_037645,新动态,1,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a bowl 1, a desklamp 1, a laptop 1, and a pen 1.",model
+trial_T20190908_201444_037645,新动态,2,go to desk 2,True,"You arrive at desk 2. On the desk 2, you see a alarmclock 3, a bowl 2, a keychain 2, a keychain 1, a mug 3, and a mug 2.",model
+trial_T20190908_201444_037645,新动态,3,take mug 2 from desk 2,True,You pick up the mug 2 from the desk 2.,local
+trial_T20190908_201444_037645,新动态,4,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a bowl 1, a desklamp 1, a laptop 1, and a pen 1.",local
+trial_T20190908_201444_037645,新动态,5,use desklamp 1,True,You turn on the desklamp 1.,local
+trial_T20190907_051013_060265,无技能,1,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a alarmclock 2, a bowl 1, a cd 1, a cellphone 1, a desklamp 1, and a mug 1.",model
+trial_T20190907_051013_060265,无技能,2,take cd 1 from desk 1,True,You pick up the cd 1 from the desk 1.,model
+trial_T20190907_051013_060265,无技能,3,go to safe 1,True,You arrive at safe 1. The safe 1 is closed.,model
+trial_T20190907_051013_060265,无技能,4,open safe 1,True,"You open the safe 1. The safe 1 is open. In it, you see nothing.",model
+trial_T20190907_051013_060265,无技能,5,move cd 1 to safe 1,True,You move the cd 1 to the safe 1.,model
+trial_T20190907_051013_060265,无技能,6,go to desk 2,True,"You arrive at desk 2. On the desk 2, you see a bowl 2, a cd 2, a keychain 2, a mug 3, a mug 2, and a pen 3.",model
+trial_T20190907_051013_060265,无技能,7,take cd 2 from desk 2,True,You pick up the cd 2 from the desk 2.,model
+trial_T20190907_051013_060265,无技能,8,go to safe 1,True,"You arrive at safe 1. The safe 1 is open. In it, you see a cd 1.",model
+trial_T20190907_051013_060265,无技能,9,move cd 2 to safe 1,True,You move the cd 2 to the safe 1.,model
+trial_T20190907_051013_060265,静态,1,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a alarmclock 2, a bowl 1, a cd 1, a cellphone 1, a desklamp 1, and a mug 1.",model
+trial_T20190907_051013_060265,静态,2,take cd 1 from desk 1,True,You pick up the cd 1 from the desk 1.,model
+trial_T20190907_051013_060265,静态,3,go to safe 1,True,You arrive at safe 1. The safe 1 is closed.,model
+trial_T20190907_051013_060265,静态,4,open safe 1,True,"You open the safe 1. The safe 1 is open. In it, you see nothing.",model
+trial_T20190907_051013_060265,静态,5,move cd 1 to safe 1,True,You move the cd 1 to the safe 1.,model
+trial_T20190907_051013_060265,静态,6,go to desk 2,True,"You arrive at desk 2. On the desk 2, you see a bowl 2, a cd 2, a keychain 2, a mug 3, a mug 2, and a pen 3.",model
+trial_T20190907_051013_060265,静态,7,take cd 2 from desk 2,True,You pick up the cd 2 from the desk 2.,model
+trial_T20190907_051013_060265,静态,8,go to safe 1,True,"You arrive at safe 1. The safe 1 is open. In it, you see a cd 1.",model
+trial_T20190907_051013_060265,静态,9,move cd 2 to safe 1,True,You move the cd 2 to the safe 1.,model
+trial_T20190907_051013_060265,原动态,1,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a alarmclock 2, a bowl 1, a cd 1, a cellphone 1, a desklamp 1, and a mug 1.",model
+trial_T20190907_051013_060265,原动态,2,take cd 1 from desk 1,True,You pick up the cd 1 from the desk 1.,local
+trial_T20190907_051013_060265,原动态,3,go to safe 1,True,You arrive at safe 1. The safe 1 is closed.,local
+trial_T20190907_051013_060265,原动态,4,open safe 1,True,"You open the safe 1. The safe 1 is open. In it, you see nothing.",local
+trial_T20190907_051013_060265,原动态,5,move cd 1 to safe 1,True,You move the cd 1 to the safe 1.,local
+trial_T20190907_051013_060265,原动态,6,go to desk 2,True,"You arrive at desk 2. On the desk 2, you see a bowl 2, a cd 2, a keychain 2, a mug 3, a mug 2, and a pen 3.",model
+trial_T20190907_051013_060265,原动态,7,take cd 2 from desk 2,True,You pick up the cd 2 from the desk 2.,local
+trial_T20190907_051013_060265,原动态,8,go to safe 1,True,"You arrive at safe 1. The safe 1 is open. In it, you see a cd 1.",local
+trial_T20190907_051013_060265,原动态,9,move cd 2 to safe 1,True,You move the cd 2 to the safe 1.,local
+trial_T20190907_051013_060265,新动态,1,go to desk 1,True,"You arrive at desk 1. On the desk 1, you see a alarmclock 2, a bowl 1, a cd 1, a cellphone 1, a desklamp 1, and a mug 1.",model
+trial_T20190907_051013_060265,新动态,2,take cd 1 from desk 1,True,You pick up the cd 1 from the desk 1.,local
+trial_T20190907_051013_060265,新动态,3,go to safe 1,True,You arrive at safe 1. The safe 1 is closed.,local
+trial_T20190907_051013_060265,新动态,4,open safe 1,True,"You open the safe 1. The safe 1 is open. In it, you see nothing.",local
+trial_T20190907_051013_060265,新动态,5,move cd 1 to safe 1,True,You move the cd 1 to the safe 1.,local
+trial_T20190907_051013_060265,新动态,6,go to desk 2,True,"You arrive at desk 2. On the desk 2, you see a bowl 2, a cd 2, a keychain 2, a mug 3, a mug 2, and a pen 3.",model
+trial_T20190907_051013_060265,新动态,7,take cd 2 from desk 2,True,You pick up the cd 2 from the desk 2.,local
+trial_T20190907_051013_060265,新动态,8,go to safe 1,True,"You arrive at safe 1. The safe 1 is open. In it, you see a cd 1.",local
+trial_T20190907_051013_060265,新动态,9,move cd 2 to safe 1,True,You move the cd 2 to the safe 1.,local
+trial_T20190909_064053_839817,无技能,1,go to countertop 1,True,"You arrive at countertop 1. On the countertop 1, you see a candle 1, a soapbar 2, a soapbar 1, a soapbottle 1, and a spraybottle 3.",model
+trial_T20190909_064053_839817,无技能,2,take soapbar 1 from countertop 1,True,You pick up the soapbar 1 from the countertop 1.,model
+trial_T20190909_064053_839817,无技能,3,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",model
+trial_T20190909_064053_839817,无技能,4,move soapbar 1 to garbagecan 1,True,You move the soapbar 1 to the garbagecan 1.,model
+trial_T20190909_064053_839817,无技能,5,go to countertop 1,True,"You arrive at countertop 1. On the countertop 1, you see a candle 1, a soapbar 2, a soapbottle 1, and a spraybottle 3.",model
+trial_T20190909_064053_839817,无技能,6,take soapbar 2 from countertop 1,True,You pick up the soapbar 2 from the countertop 1.,model
+trial_T20190909_064053_839817,无技能,7,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see a soapbar 1.",model
+trial_T20190909_064053_839817,无技能,8,move soapbar 2 to garbagecan 1,True,You move the soapbar 2 to the garbagecan 1.,model
+trial_T20190909_064053_839817,静态,1,go to countertop 1,True,"You arrive at countertop 1. On the countertop 1, you see a candle 1, a soapbar 2, a soapbar 1, a soapbottle 1, and a spraybottle 3.",model
+trial_T20190909_064053_839817,静态,2,take soapbar 1 from countertop 1,True,You pick up the soapbar 1 from the countertop 1.,model
+trial_T20190909_064053_839817,静态,3,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",model
+trial_T20190909_064053_839817,静态,4,move soapbar 1 to garbagecan 1,True,You move the soapbar 1 to the garbagecan 1.,model
+trial_T20190909_064053_839817,静态,5,go to countertop 1,True,"You arrive at countertop 1. On the countertop 1, you see a candle 1, a soapbar 2, a soapbottle 1, and a spraybottle 3.",model
+trial_T20190909_064053_839817,静态,6,take soapbar 2 from countertop 1,True,You pick up the soapbar 2 from the countertop 1.,model
+trial_T20190909_064053_839817,静态,7,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see a soapbar 1.",model
+trial_T20190909_064053_839817,静态,8,move soapbar 2 to garbagecan 1,True,You move the soapbar 2 to the garbagecan 1.,model
+trial_T20190909_064053_839817,原动态,1,go to countertop 1,True,"You arrive at countertop 1. On the countertop 1, you see a candle 1, a soapbar 2, a soapbar 1, a soapbottle 1, and a spraybottle 3.",model
+trial_T20190909_064053_839817,原动态,2,take soapbar 1 from countertop 1,True,You pick up the soapbar 1 from the countertop 1.,local
+trial_T20190909_064053_839817,原动态,3,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",local
+trial_T20190909_064053_839817,原动态,4,move soapbar 1 to garbagecan 1,True,You move the soapbar 1 to the garbagecan 1.,local
+trial_T20190909_064053_839817,原动态,5,go to countertop 1,True,"You arrive at countertop 1. On the countertop 1, you see a candle 1, a soapbar 2, a soapbottle 1, and a spraybottle 3.",local
+trial_T20190909_064053_839817,原动态,6,take soapbar 2 from countertop 1,True,You pick up the soapbar 2 from the countertop 1.,local
+trial_T20190909_064053_839817,原动态,7,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see a soapbar 1.",local
+trial_T20190909_064053_839817,原动态,8,move soapbar 2 to garbagecan 1,True,You move the soapbar 2 to the garbagecan 1.,local
+trial_T20190909_064053_839817,新动态,1,go to countertop 1,True,"You arrive at countertop 1. On the countertop 1, you see a candle 1, a soapbar 2, a soapbar 1, a soapbottle 1, and a spraybottle 3.",model
+trial_T20190909_064053_839817,新动态,2,take soapbar 1 from countertop 1,True,You pick up the soapbar 1 from the countertop 1.,local
+trial_T20190909_064053_839817,新动态,3,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",local
+trial_T20190909_064053_839817,新动态,4,move soapbar 1 to garbagecan 1,True,You move the soapbar 1 to the garbagecan 1.,local
+trial_T20190909_064053_839817,新动态,5,go to countertop 1,True,"You arrive at countertop 1. On the countertop 1, you see a candle 1, a soapbar 2, a soapbottle 1, and a spraybottle 3.",local
+trial_T20190909_064053_839817,新动态,6,take soapbar 2 from countertop 1,True,You pick up the soapbar 2 from the countertop 1.,local
+trial_T20190909_064053_839817,新动态,7,go to garbagecan 1,True,"You arrive at garbagecan 1. On the garbagecan 1, you see a soapbar 1.",local
+trial_T20190909_064053_839817,新动态,8,move soapbar 2 to garbagecan 1,True,You move the soapbar 2 to the garbagecan 1.,local

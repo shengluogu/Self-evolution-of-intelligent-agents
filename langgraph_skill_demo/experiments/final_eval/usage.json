@@ -1,0 +1,190 @@
+{
+  "first_v1": {
+    "SearchOutput": {
+      "requests": 31,
+      "tokens": 7923,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    },
+    "ActionChoice": {
+      "requests": 1022,
+      "tokens": 1911832,
+      "errors": 9,
+      "truncated": 7,
+      "truncated_tokens": 29807,
+      "retry_tokens": 20149,
+      "unknown_usage": 2
+    },
+    "Parts": {
+      "requests": 19,
+      "tokens": 109506,
+      "errors": 7,
+      "truncated": 7,
+      "truncated_tokens": 41177,
+      "retry_tokens": 41650,
+      "unknown_usage": 0
+    },
+    "Reflection": {
+      "requests": 15,
+      "tokens": 42962,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    },
+    "Rubric": {
+      "requests": 10,
+      "tokens": 25999,
+      "errors": 2,
+      "truncated": 2,
+      "truncated_tokens": 6693,
+      "retry_tokens": 5506,
+      "unknown_usage": 0
+    },
+    "SaveOutput": {
+      "requests": 9,
+      "tokens": 10852,
+      "errors": 1,
+      "truncated": 1,
+      "truncated_tokens": 1738,
+      "retry_tokens": 945,
+      "unknown_usage": 0
+    }
+  },
+  "first_v2": {
+    "SearchOutput": {
+      "requests": 15,
+      "tokens": 4260,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    },
+    "ActionChoice": {
+      "requests": 196,
+      "tokens": 324162,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    },
+    "Parts": {
+      "requests": 7,
+      "tokens": 46954,
+      "errors": 2,
+      "truncated": 2,
+      "truncated_tokens": 13416,
+      "retry_tokens": 13404,
+      "unknown_usage": 0
+    },
+    "Rubric": {
+      "requests": 6,
+      "tokens": 14406,
+      "errors": 1,
+      "truncated": 1,
+      "truncated_tokens": 3269,
+      "retry_tokens": 2639,
+      "unknown_usage": 0
+    },
+    "SaveOutput": {
+      "requests": 8,
+      "tokens": 13208,
+      "errors": 3,
+      "truncated": 3,
+      "truncated_tokens": 5313,
+      "retry_tokens": 5545,
+      "unknown_usage": 0
+    }
+  },
+  "matched_v1": {
+    "SearchOutput": {
+      "requests": 15,
+      "tokens": 4450,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    },
+    "ActionChoice": {
+      "requests": 249,
+      "tokens": 423637,
+      "errors": 1,
+      "truncated": 1,
+      "truncated_tokens": 3257,
+      "retry_tokens": 1718,
+      "unknown_usage": 0
+    },
+    "Reflection": {
+      "requests": 5,
+      "tokens": 15138,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    },
+    "Parts": {
+      "requests": 3,
+      "tokens": 9704,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    },
+    "Rubric": {
+      "requests": 2,
+      "tokens": 5100,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    },
+    "SaveOutput": {
+      "requests": 2,
+      "tokens": 2619,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    }
+  },
+  "matched_v2": {
+    "SearchOutput": {
+      "requests": 6,
+      "tokens": 1769,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    },
+    "ActionChoice": {
+      "requests": 160,
+      "tokens": 271004,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    },
+    "Reflection": {
+      "requests": 4,
+      "tokens": 10402,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    }
+  }
+}

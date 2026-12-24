@@ -1,0 +1,65 @@
+{
+  "review": {
+    "target": "put a hot plate in cabinet.",
+    "negative": "examine the cd with the desklamp.",
+    "checks": {
+      "skill-0001": {
+        "candidate": "skill-0001",
+        "original": "Use when a held target object must be heated with a microwave and then placed in a destination such as a refrigerator.",
+        "before": [
+          false,
+          false
+        ],
+        "initial": [
+          false,
+          false
+        ],
+        "rewrite": "Goal: put a hot object in destination. Heat a generic object and put the hot object inside a generic destination.",
+        "after": [
+          true,
+          false
+        ],
+        "passed": true
+      }
+    },
+    "error": null
+  },
+  "tasks": [
+    "put a hot plate in cabinet.",
+    "examine the cd with the desklamp.",
+    "put a hot mug in sidetable."
+  ],
+  "hits": {
+    "original": [
+      [
+        "skill-0003"
+      ],
+      [
+        "skill-0002"
+      ],
+      []
+    ],
+    "candidate": [
+      [
+        "skill-0003"
+      ],
+      [
+        "skill-0002"
+      ],
+      [
+        "skill-0003"
+      ]
+    ],
+    "revised": [
+      [
+        "skill-0001"
+      ],
+      [
+        "skill-0002"
+      ],
+      [
+        "skill-0001"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+group,case,task,trial,success,steps,tokens,adjusted,seconds,hits,local
+无技能,heat,heat some egg and put it in garbagecan.,trial_T20190908_113523_123938,1,49,122778,122778,114.13,,0
+静态,heat,heat some egg and put it in garbagecan.,trial_T20190908_113523_123938,1,80,235556,230764,277.85,,0
+原动态,heat,heat some egg and put it in garbagecan.,trial_T20190908_113523_123938,1,38,96717,96717,67.67,skill-0001,0
+新动态,heat,heat some egg and put it in garbagecan.,trial_T20190908_113523_123938,1,38,97610,97610,59.65,skill-0001,0
+无技能,heat,put a hot mug in cabinet.,trial_T20190909_021100_341887,1,31,60400,60400,94.76,,0
+静态,heat,put a hot mug in cabinet.,trial_T20190909_021100_341887,1,32,60859,60859,125.14,,0
+原动态,heat,put a hot mug in cabinet.,trial_T20190909_021100_341887,1,20,30665,30665,52.8,,0
+新动态,heat,put a hot mug in cabinet.,trial_T20190909_021100_341887,1,8,10160,10160,10.49,skill-0001,0
+无技能,light,look at cd under the desklamp.,trial_T20190908_141942_810052,1,6,6353,6353,14.45,,0
+静态,light,look at cd under the desklamp.,trial_T20190908_141942_810052,1,7,9316,9316,16.05,skill-0002,0
+原动态,light,look at cd under the desklamp.,trial_T20190908_141942_810052,1,6,4937,4937,8.71,skill-0002,2
+新动态,light,look at cd under the desklamp.,trial_T20190908_141942_810052,1,7,6404,6404,10.89,skill-0002,2
+无技能,light,examine the mug with the desklamp.,trial_T20190908_201444_037645,1,5,4993,4993,9.41,,0
+静态,light,examine the mug with the desklamp.,trial_T20190908_201444_037645,1,5,6026,6026,9.62,skill-0002,0
+原动态,light,examine the mug with the desklamp.,trial_T20190908_201444_037645,1,5,2304,2304,4.13,skill-0002,3
+新动态,light,examine the mug with the desklamp.,trial_T20190908_201444_037645,1,5,2495,2495,4.42,skill-0002,3
+无技能,two,find two cd and put them in safe.,trial_T20190907_051013_060265,1,9,9405,9405,14.4,,0
+静态,two,find two cd and put them in safe.,trial_T20190907_051013_060265,1,9,11086,11086,13.34,skill-0003,0
+原动态,two,find two cd and put them in safe.,trial_T20190907_051013_060265,1,9,2597,2597,4.26,skill-0003,7
+新动态,two,find two cd and put them in safe.,trial_T20190907_051013_060265,1,9,2775,2775,4.83,skill-0003,7
+无技能,two,put two soapbar in garbagecan.,trial_T20190909_064053_839817,1,8,7454,7454,10.23,,0
+静态,two,put two soapbar in garbagecan.,trial_T20190909_064053_839817,1,8,9264,9264,10.84,skill-0003,0
+原动态,two,put two soapbar in garbagecan.,trial_T20190909_064053_839817,1,8,1251,1251,2.48,skill-0003,7
+新动态,two,put two soapbar in garbagecan.,trial_T20190909_064053_839817,1,8,1311,1311,4.83,skill-0003,7
