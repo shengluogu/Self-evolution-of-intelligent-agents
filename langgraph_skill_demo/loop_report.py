@@ -9,10 +9,14 @@ def audit(path):
     r=read(path)
     folder=path.parent/f"run{r['attempt']}"
     calls=[json.loads(line) for line in (folder/"api.jsonl").read_text().splitlines()]
+    replay_file = folder/"replayed.json"
+    replay = {x["step"]:x["command"] for x in read(replay_file)} if replay_file.exists() else {}
     i=0
     for c in calls:
         if c["schema"]!="ActionChoice":
             continue
+        while i+1 in replay:
+            i+=1
         msg=json.loads(c["request"]["messages"][1]["content"])
         assert msg["skills"]==json.loads(r["agent_context"])
         assert [s["id"] for s in msg["skills"]]==r["retrieved_skill_ids"]
@@ -21,6 +25,11 @@ def audit(path):
         if msg["history"] and "feedback" in msg["history"][-1]:
             assert msg["history"][-1]["feedback"] != msg["observation"]
         i+=int(not c["error"])
+    for step,cmd in replay.items():
+        row=r["trace"][step-1]
+        assert row["action"]["command"]==cmd and cmd in row["allowed_actions"]
+    while i+1 in replay:
+        i+=1
     assert i==r["step_count"]==len(r["trace"])<=80
     assert sum(c["schema"]=="SearchOutput" and not c["error"] for c in calls)<=1
     assert sum(c["response"]["usage"]["total_tokens"] for c in calls)==r["tokens"]

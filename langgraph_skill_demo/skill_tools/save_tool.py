@@ -11,6 +11,7 @@ from skill_tools.registry import tool
 from skill_tools.schemas import SaveInput, SaveOutput, Skill, SkillCandidate
 
 _SAVE_PROMPT = (
+    "合并描述保留必要操作约束，围绕任务目标表达适用条件，不将偶然出现的物品或存放地点写成限制或例子。"
     "你是 skill 库管理员。给定一个新提取的 skill 候选和现有 skill 库（含 id/name/description/steps）。"
     "判断候选是否与某条现有 skill 重复（解决同一类任务、策略相同）：\n"
     "- 无重复：duplicate_ids 返回 []，并输出候选本身的 name/description/steps（可润色但不扩写）。\n"

@@ -121,7 +121,7 @@ class FeedbackTests(TestCase):
         write(self.folder/"drafts.json",[self.item])
         candidate = dict(self.item, description="always")
         with patch("closed_loop.logging_to"), patch("skill_tools.search_tool.search_skill",
-                       side_effect=[[],[],[self.item],[self.item]]):
+                       side_effect=[[],[],[self.item],[self.item],[self.item],[self.item]]), patch("loop_support.rewrite_description",return_value="still too broad"):
             self.assertFalse(routing_check(self.folder,self.library,dict(task="lamp",game="look_at"),
                                            [candidate],dict(selected=[candidate["id"]])))
 
@@ -131,3 +131,46 @@ class FeedbackTests(TestCase):
             learn(self.folder, dict(library=self.library), dict(game="family-source"), prepared=[])
             pool.assert_not_called()
         self.assertEqual(read(self.folder/"decision.json")["published"], {})
+
+    def test_repair_after_miss_only_changes_description(self):
+        store.save(store.Skill(**self.item))
+        write(self.folder/"drafts.json",[self.item])
+        candidate=dict(self.item, description="old narrow")
+        decision=dict(selected=[candidate["id"]],quality={candidate["id"]:0.15})
+        with patch("closed_loop.logging_to"), patch("skill_tools.search_tool.search_skill",side_effect=[[],[],[],[],[self.item],[]]), \
+                patch("loop_support.rewrite_description",return_value="broader but correct") as rewrite:
+            self.assertTrue(routing_check(self.folder,self.library,dict(task="lamp",game="look_at"),
+                                          [candidate],decision))
+            rewrite.assert_called_once()
+        self.assertEqual(candidate,dict(self.item,description="broader but correct"))
+        self.assertEqual(read(self.library/"skill-0001.json"),self.item)
+        publish(self.folder,self.library,[candidate],decision)
+        self.assertEqual(read(self.library/"skill-0001.json")["description"],"broader but correct")
+
+    def test_repair_error_preserves_library_and_draft(self):
+        store.save(store.Skill(**self.item))
+        write(self.folder/"drafts.json",[self.item])
+        decision=dict(selected=[self.item["id"]])
+        candidate=dict(self.item,description="too narrow")
+        with patch("closed_loop.logging_to"), patch("skill_tools.search_tool.search_skill",return_value=[]), \
+                patch("loop_support.rewrite_description",side_effect=ValueError("bad response")):
+            self.assertFalse(routing_check(self.folder,self.library,dict(task="lamp",game="look_at"),
+                                           [candidate],decision))
+        self.assertEqual(candidate["description"],"too narrow")
+        self.assertEqual(decision["routing_error"],"ValueError")
+        self.assertEqual(read(self.library/"skill-0001.json"),self.item)
+        self.assertEqual(store.SKILLS_DIR,self.library)
+
+    def test_new_skill_probe_uses_assigned_id_and_actual_top_two(self):
+        store.save(store.Skill(**self.item))
+        write(self.folder/"drafts.json",[dict(self.item,id="draft-1")])
+        new=dict(self.item,id="skill-0002")
+        decision=dict(selected=[self.item["id"]])
+        with patch("closed_loop.logging_to"), patch("skill_tools.search_tool.search_skill",
+                   side_effect=[[self.item,dict(self.item,id="other"),new],[],[new],[]]), \
+                patch("loop_support.rewrite_description",return_value="use the lamp") as rewrite:
+            self.assertTrue(routing_check(self.folder,self.library,dict(task="lamp",game="look_at"),
+                                          [dict(self.item)],decision))
+            rewrite.assert_called_once()
+        self.assertNotIn("routing",decision)
+        self.assertTrue(decision["retrieval_checks"]["skill-0002"]["passed"])

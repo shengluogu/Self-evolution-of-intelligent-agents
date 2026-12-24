@@ -16,6 +16,7 @@ from policies.reflection import reflect
 from environments.alfworld_adapter import ALFWorldAdapter
 from multi_extract import extract_skills
 from experience import history, induction
+from policies.skill_replay import goal, propose, compile_trace
 from quality_report import read, write, load_episode
 from skill_quality import score_group
 from promotion import evaluate
@@ -81,7 +82,9 @@ def episode(job):
 
 def _episode(job):
     folder,opts,trial,skills=job
-    check_cache(folder, [opts,trial,skills if skills is not None else snapshot(opts["library"]),
+    memory = Path(opts["library"])/"execution.json"
+    patterns = read(memory) if skills is None and memory.exists() else {}
+    check_cache(folder, [opts,trial,patterns,skills if skills is not None else snapshot(opts["library"]),
                          Path(opts["config"]).read_text()])
     if (folder/"result.json").exists():
         return read(folder/"result.json")
@@ -97,7 +100,15 @@ def _episode(job):
                 h.search=lambda task: ranked(task,dest,opts.get("quality",True))
             else:
                 h.search=lambda task:skills
+            replayed = []
             def choose(s):
+                parsed = goal(s["task"]) if patterns and opts["memory"] else None
+                pattern = patterns.get(parsed[0]) if parsed else None
+                cmd = propose(pattern, s)
+                if cmd:
+                    replayed.append(dict(step=len(s["trace"])+1,command=cmd,source=pattern["source"]))
+                    write(dest/"replayed.json",replayed)
+                    return {"tool":"execute","command":cmd}
                 return choose_action_with_deepseek(dict(s,history_limit=opts["history"],use_memory=opts["memory"]))
             graph=build_graph(world,h,choose,opts["limit"],reflector=reflect)
             start=time.monotonic()
@@ -151,7 +162,17 @@ def review_drafts(drafts):
             evidence = merged_evidence(verdict.steps, sources)
             conditions = skill_conditions(verdict.steps, sources)
             if not evidence:
-                continue
+                # Legacy skills lack provenance. Discard the unsupported merge
+                # and test only the fully evidenced, same-name alternative.
+                if (len(duplicates) != 1 or not active or getattr(pool[target], "evidence", None)
+                        or draft.name.casefold() != pool[target].name.casefold()
+                        or draft.steps == pool[target].steps or not raw.get("source_steps")):
+                    continue
+                evidence = merged_evidence(draft.steps, [draft])
+                if not evidence or [row["step"] for row in evidence] != raw["source_steps"]:
+                    continue
+                verdict = draft
+                conditions = skill_conditions(draft.steps, [draft])
             for key in duplicates:
                 rules.extend(getattr(pool[key], "recovery_rules", []))
                 pending.pop(key, None)
@@ -402,6 +423,31 @@ def learn(folder,opts,source,workers=4,*,validation=None,fixed_budget=False,prep
     write(feedback,feedback_for(folder, skills, result, batch))
     return saved
 
+def remember_execution(library, run):
+    pattern = compile_trace(run)
+    if not pattern:
+        return
+    # Refuse to store a shortcut that disagrees with its own source transcript.
+    from policies.reflection import command
+    matches = 0
+    for i,row in enumerate(run["trace"]):
+        state = dict(run, trace=run["trace"][:i], allowed_actions=row["allowed_actions"],
+                     retrieved_skills=pattern["skills"])
+        cmd = propose(pattern, state)
+        if cmd and cmd != command(row):
+            return
+        matches += int(bool(cmd))
+    if not matches:
+        return
+    pattern["verified_actions"] = matches
+    path = Path(library)/"execution.json"
+    patterns = read(path) if path.exists() else {}
+    patterns[pattern["mode"]] = pattern
+    tmp = path.with_suffix(".tmp")
+    write(tmp, patterns)
+    tmp.replace(path)
+
+
 def daily(args):
     import uuid
     import fcntl
@@ -422,6 +468,7 @@ def daily(args):
                 print("Log:",folder,flush=True)
                 r=episode((folder/"task",opts,trial,None))
                 record_use(folder,library,r)
+                remember_execution(library,r)
                 history(library, r, record=True)
                 if r["success"]:
                     learn(folder,opts,r)

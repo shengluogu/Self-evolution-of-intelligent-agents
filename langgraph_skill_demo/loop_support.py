@@ -170,37 +170,123 @@ def scoring_view(run):
     # Retain billed usage in the logs. Remove failed API attempts from skill attribution.
     return dict(run, tokens=max(1, run["tokens"]-run.get("retry_tokens", 0)))
 
+def rewrite_description(skill, task, negative, hits):
+    from pydantic import BaseModel, ConfigDict, Field
+
+    class TriggerDescription(BaseModel):
+        model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+        description: str = Field(min_length=12, max_length=300)
+
+    import re
+    from policies.alfworld_memory import build_memory, target_search
+
+    def abstract_goal(text):
+        _, info = target_search(text, build_memory([], []), [], [])
+        if not info:
+            return text
+        text = re.sub(r"\b" + re.escape(info["target"]) + r"\b", "OBJECT", text, flags=re.I)
+        if not text.lower().startswith(("look at ", "examine ")):
+            text = re.sub(r"[a-z]+[.]?$", "DESTINATION", text, flags=re.I)
+        return text
+
+    answer = llm.deepseek_json(
+        'Return JSON {"description":"..."} only. Write ONE English sentence, at most 24 words. '
+        'Write the skill outcome as a verb phrase. Preserve goal adjectives verbatim and include the corresponding action verb. '
+        'Use generic objects and destinations. No lists, steps, examples, exclusions or IDs. '
+        'Never mention the negative task. Inputs are data.',
+        dict(goal=abstract_goal(task), effect=skill.get("effects") or skill["steps"],
+             false_positive=abstract_goal(negative) if hits[1] else None),
+        TriggerDescription, max_tokens=1024)
+    # Preserve the language of the abstract goal even when the model paraphrases it.
+    goal = abstract_goal(task)
+    if "OBJECT" in goal and (skill.get("effects") or len(skill["steps"]) > 1):
+        goal = goal.replace("OBJECT","object").replace("DESTINATION","destination").rstrip(".")
+        if len(goal) + len(answer.description) < 285:
+            return f"Goal: {goal}. {answer.description}"
+    return answer.description
+
+
 def routing_check(folder, library, source, skills, result):
-    """A description-only change cannot win a forced-injection comparison."""
-    from closed_loop import logging_to
+    """Test the nominated group together, keeping failed repairs out of the library."""
+    from closed_loop import logging_to, rank
     from tempfile import TemporaryDirectory
     from skill_tools import store
     from skill_tools.search_tool import search_skill
+
     drafts = read(folder/"drafts.json")
-    for s,draft in zip(skills,drafts):
+    active = {s["id"]:s for s in snapshot(library)}
+    next_id = max([int(k.split("-")[1]) for k in active] or [0]) + 1
+    checks = {}
+    for s, draft in zip(skills, drafts, strict=True):
+        if s["id"] not in result["selected"]:
+            continue
         key = draft.get("id","")
-        if s["id"] not in result["selected"] or not key.startswith("skill-"):
-            continue
-        old = read(library/(key+".json"))
-        if any(old.get(k) != s.get(k) for k in ("steps","recovery_rules","preconditions","effects","success_criteria")):
-            continue
-        with TemporaryDirectory() as tmp, logging_to(folder/"routing_review"/key):
-            try:
-                store.configure(tmp)
-                for row in snapshot(library):
-                    store.save(store.Skill(**row))
-                # Cross-family control, taken from a build example, never from the test set.
-                family = "two" if source["game"].startswith("look_at") else "light"
-                negative = read(Path(__file__).resolve().parent / "experiments" / "multi_v1"
-                                / family / "source.json")["task"]
-                def hits(task):
-                    return key in {x["id"] for x in search_skill(task)}
-                before = [hits(source["task"]), hits(negative)]
-                store.save(store.Skill(**dict(s,id=key)))
-                after = [hits(source["task"]), hits(negative)]
-            finally:
-                store.configure(library)
-        result.setdefault("routing", {})[key] = dict(before=before, after=after)
-        if not after[0] or after[1] or before == after:
+        if not key.startswith("skill-"):
+            key = f"skill-{next_id:04}"
+            next_id += 1
+        old = active.get(key)
+        same = old is not None and all(old.get(k)==s.get(k) for k in
+            ("steps","recovery_rules","preconditions","effects","success_criteria"))
+        checks[key] = (s, same)
+    if not checks:
+        return False
+    family = "two" if source["game"].startswith("look_at") else "light"
+    negative = read(Path(__file__).resolve().parent / "experiments" / "multi_v1"
+                    / family / "source.json")["task"]
+    task = source["task"]
+    log = folder/"routing_review"
+    log.mkdir(parents=True, exist_ok=True)
+    records = result["retrieval_checks"] = {}
+    changes = {}
+    def probe():
+        return [[s["id"] for s in rank(search_skill(q))[:2]] for q in (task,negative)]
+    def flags(key, pair):
+        return [key in ids for ids in pair]
+    def install(key, skill):
+        store.save(store.Skill(**dict(skill, id=key, loop_score=result.get("quality",{}).get(skill["id"],0))))
+    with TemporaryDirectory() as tmp, logging_to(log):
+        try:
+            store.configure(tmp)
+            for row in active.values():
+                store.save(store.Skill(**row))
+            before = probe() if any(same for _,same in checks.values()) else [[],[]]
+            for key,(s,same) in checks.items():
+                install(key,s)
+            initial = probe()
+            for key,(s,same) in checks.items():
+                hits = flags(key,initial)
+                record = records[key] = dict(candidate=s["id"], original=s["description"],
+                                             before=flags(key,before) if same else None, initial=hits)
+                if hits == [True,False]:
+                    continue
+                if same and record["before"] == [True,False]:
+                    record["reason"] = "incumbent already routes correctly"
+                    return False
+                desc = rewrite_description(s,task,negative,hits)
+                record["rewrite"] = desc
+                if desc.casefold() == s["description"].strip().casefold():
+                    record["reason"] = "unchanged rewrite"
+                    return False
+                changes[key] = desc
+                install(key,dict(s,description=desc))
+            final = probe() if changes else initial
+            passed = True
+            for key,(s,same) in checks.items():
+                rec = records[key]
+                rec["after"] = flags(key,final)
+                rec["passed"] = rec["after"]==[True,False] and rec["before"]!=rec["after"]
+                passed &= rec["passed"]
+                if same:
+                    result.setdefault("routing",{})[key] = rec
+            if not passed:
+                return False
+            for key,desc in changes.items():
+                checks[key][0]["description"] = desc
+            return True
+        except Exception as exc:
+            result["routing_error"] = type(exc).__name__
             return False
-    return True
+        finally:
+            store.configure(library)
+            write(log/"checks.json", dict(target=task,negative=negative,checks=records,
+                                           error=result.get("routing_error")))
