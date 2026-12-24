@@ -1,0 +1,1442 @@
+{
+  "training": [
+    {
+      "i": 1,
+      "task": "put a hot mug in cabinet.",
+      "id": "trial_T20190909_014639_335717",
+      "status": "success",
+      "steps": 12,
+      "retrieved": [],
+      "history": 0,
+      "extracted": 1,
+      "drafts": [
+        "heat_and_store_held_target"
+      ],
+      "gates": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "positive": true,
+          "wins": 2,
+          "losses": 0,
+          "probability": 0.875,
+          "status": "暂缓"
+        }
+      ],
+      "incumbent": null,
+      "validation": [
+        {
+          "id": "trial_T20190908_001247_096796",
+          "arm": "1",
+          "success": true,
+          "steps": 7
+        },
+        {
+          "id": "trial_T20190908_001247_096796",
+          "arm": "none",
+          "success": true,
+          "steps": 20
+        },
+        {
+          "id": "trial_T20190909_011341_436523",
+          "arm": "1",
+          "success": true,
+          "steps": 10
+        },
+        {
+          "id": "trial_T20190909_011341_436523",
+          "arm": "none",
+          "success": true,
+          "steps": 10
+        },
+        {
+          "id": "trial_T20190909_082320_103350",
+          "arm": "1",
+          "success": true,
+          "steps": 8
+        },
+        {
+          "id": "trial_T20190909_082320_103350",
+          "arm": "none",
+          "success": true,
+          "steps": 21
+        }
+      ],
+      "reason": null,
+      "published": {},
+      "active": 0
+    },
+    {
+      "i": 2,
+      "task": "look at laptop under the desklamp.",
+      "id": "trial_T20190908_201550_622420",
+      "status": "success",
+      "steps": 5,
+      "retrieved": [],
+      "history": 0,
+      "extracted": 0,
+      "drafts": [],
+      "gates": [],
+      "incumbent": null,
+      "validation": [],
+      "reason": "no supported candidate",
+      "published": {},
+      "active": 0
+    },
+    {
+      "i": 3,
+      "task": "put two soapbar in garbagecan.",
+      "id": "trial_T20190909_055538_380023",
+      "status": "success",
+      "steps": 8,
+      "retrieved": [],
+      "history": 0,
+      "extracted": 1,
+      "drafts": [
+        "multi_object_delivery_loop"
+      ],
+      "gates": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "positive": false,
+          "wins": 0,
+          "losses": 1,
+          "probability": 0.25,
+          "status": "暂缓"
+        }
+      ],
+      "incumbent": null,
+      "validation": [
+        {
+          "id": "trial_T20190907_144556_144188",
+          "arm": "1",
+          "success": true,
+          "steps": 19
+        },
+        {
+          "id": "trial_T20190907_144556_144188",
+          "arm": "none",
+          "success": true,
+          "steps": 19
+        }
+      ],
+      "reason": null,
+      "published": {},
+      "active": 0
+    },
+    {
+      "i": 4,
+      "task": "put a hot plate in cabinet.",
+      "id": "trial_T20190908_070946_578973",
+      "status": "success",
+      "steps": 9,
+      "retrieved": [],
+      "history": 1,
+      "extracted": 1,
+      "drafts": [
+        "heat_and_store_held_target"
+      ],
+      "gates": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "positive": true,
+          "wins": 3,
+          "losses": 0,
+          "probability": 0.9375,
+          "status": "晋升"
+        }
+      ],
+      "incumbent": null,
+      "validation": [
+        {
+          "id": "trial_T20190909_011341_436523",
+          "arm": "1",
+          "success": true,
+          "steps": 10
+        },
+        {
+          "id": "trial_T20190909_011341_436523",
+          "arm": "none",
+          "success": true,
+          "steps": 28
+        },
+        {
+          "id": "trial_T20190909_082320_103350",
+          "arm": "1",
+          "success": true,
+          "steps": 8
+        },
+        {
+          "id": "trial_T20190909_082320_103350",
+          "arm": "none",
+          "success": true,
+          "steps": 21
+        },
+        {
+          "id": "trial_T20190909_090729_088825",
+          "arm": "1",
+          "success": true,
+          "steps": 8
+        },
+        {
+          "id": "trial_T20190909_090729_088825",
+          "arm": "none",
+          "success": false,
+          "steps": 30
+        }
+      ],
+      "reason": null,
+      "published": {
+        "skill-0001": "skill-0001"
+      },
+      "active": 1
+    },
+    {
+      "i": 5,
+      "task": "examine the cd with the desklamp.",
+      "id": "trial_T20190907_154618_526741",
+      "status": "success",
+      "steps": 22,
+      "retrieved": [],
+      "history": 1,
+      "extracted": 1,
+      "drafts": [
+        "examine_held_target_with_desklamp"
+      ],
+      "gates": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "positive": false,
+          "wins": 0,
+          "losses": 1,
+          "probability": 0.25,
+          "status": "暂缓"
+        }
+      ],
+      "incumbent": null,
+      "validation": [
+        {
+          "id": "trial_T20190906_202601_548273",
+          "arm": "1",
+          "success": true,
+          "steps": 9
+        },
+        {
+          "id": "trial_T20190906_202601_548273",
+          "arm": "none",
+          "success": true,
+          "steps": 6
+        }
+      ],
+      "reason": null,
+      "published": {},
+      "active": 1
+    },
+    {
+      "i": 6,
+      "task": "find two pan and put them in countertop.",
+      "id": "trial_T20190907_012519_974044",
+      "status": "success",
+      "steps": 22,
+      "retrieved": [],
+      "history": 1,
+      "extracted": 1,
+      "drafts": [
+        "multi_object_delivery_loop"
+      ],
+      "gates": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "positive": false,
+          "wins": 0,
+          "losses": 1,
+          "probability": 0.25,
+          "status": "暂缓"
+        }
+      ],
+      "incumbent": null,
+      "validation": [
+        {
+          "id": "trial_T20190907_144556_144188",
+          "arm": "1",
+          "success": true,
+          "steps": 19
+        },
+        {
+          "id": "trial_T20190907_144556_144188",
+          "arm": "none",
+          "success": true,
+          "steps": 19
+        }
+      ],
+      "reason": null,
+      "published": {},
+      "active": 1
+    },
+    {
+      "i": 7,
+      "task": "heat some tomato and put it in diningtable.",
+      "id": "trial_T20190907_201243_698086",
+      "status": "success",
+      "steps": 10,
+      "retrieved": [
+        "skill-0001"
+      ],
+      "history": 2,
+      "extracted": 1,
+      "drafts": [
+        "heat_and_store_held_target"
+      ],
+      "gates": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "positive": true,
+          "wins": 3,
+          "losses": 0,
+          "probability": 0.9375,
+          "status": "晋升"
+        }
+      ],
+      "incumbent": {
+        "probability": 0.5,
+        "wins": 1,
+        "losses": 1,
+        "status": "补测",
+        "gain": 0.04098431428982585,
+        "evidence": [
+          {
+            "id": "trial_T20190909_090729_088825",
+            "saving": -0.13993926421894143,
+            "outcome": "增耗"
+          },
+          {
+            "id": "trial_T20190908_001247_096796",
+            "saving": 0.00344589937973816,
+            "outcome": "持平"
+          },
+          {
+            "id": "trial_T20190909_011341_436523",
+            "saving": 0.15126913678751308,
+            "outcome": "节省"
+          }
+        ]
+      },
+      "validation": [
+        {
+          "id": "trial_T20190908_001247_096796",
+          "arm": "1",
+          "success": true,
+          "steps": 7
+        },
+        {
+          "id": "trial_T20190908_001247_096796",
+          "arm": "incumbent",
+          "success": true,
+          "steps": 7
+        },
+        {
+          "id": "trial_T20190908_001247_096796",
+          "arm": "none",
+          "success": true,
+          "steps": 14
+        },
+        {
+          "id": "trial_T20190909_011341_436523",
+          "arm": "1",
+          "success": true,
+          "steps": 10
+        },
+        {
+          "id": "trial_T20190909_011341_436523",
+          "arm": "incumbent",
+          "success": true,
+          "steps": 11
+        },
+        {
+          "id": "trial_T20190909_011341_436523",
+          "arm": "none",
+          "success": true,
+          "steps": 17
+        },
+        {
+          "id": "trial_T20190909_090729_088825",
+          "arm": "1",
+          "success": true,
+          "steps": 8
+        },
+        {
+          "id": "trial_T20190909_090729_088825",
+          "arm": "incumbent",
+          "success": true,
+          "steps": 7
+        },
+        {
+          "id": "trial_T20190909_090729_088825",
+          "arm": "none",
+          "success": false,
+          "steps": 30
+        }
+      ],
+      "reason": "incumbent comparison inconclusive or worse",
+      "published": {},
+      "active": 1
+    },
+    {
+      "i": 8,
+      "task": "examine the pillow with the desklamp.",
+      "id": "trial_T20190908_053153_077977",
+      "status": "success",
+      "steps": 6,
+      "retrieved": [],
+      "history": 2,
+      "extracted": 1,
+      "drafts": [
+        "examine_held_target_with_desklamp"
+      ],
+      "gates": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "positive": true,
+          "wins": 2,
+          "losses": 1,
+          "probability": 0.6875,
+          "status": "暂缓"
+        }
+      ],
+      "incumbent": null,
+      "validation": [
+        {
+          "id": "trial_T20190906_202601_548273",
+          "arm": "1",
+          "success": true,
+          "steps": 4
+        },
+        {
+          "id": "trial_T20190906_202601_548273",
+          "arm": "none",
+          "success": true,
+          "steps": 5
+        },
+        {
+          "id": "trial_T20190907_224451_655673",
+          "arm": "1",
+          "success": true,
+          "steps": 9
+        },
+        {
+          "id": "trial_T20190907_224451_655673",
+          "arm": "none",
+          "success": true,
+          "steps": 13
+        },
+        {
+          "id": "trial_T20190908_230702_962704",
+          "arm": "1",
+          "success": true,
+          "steps": 3
+        },
+        {
+          "id": "trial_T20190908_230702_962704",
+          "arm": "none",
+          "success": true,
+          "steps": 3
+        }
+      ],
+      "reason": null,
+      "published": {},
+      "active": 1
+    },
+    {
+      "i": 9,
+      "task": "find two knife and put them in drawer.",
+      "id": "trial_T20190907_065232_689984",
+      "status": "success",
+      "steps": 11,
+      "retrieved": [],
+      "history": 2,
+      "extracted": 1,
+      "drafts": [
+        "multi_object_delivery_loop"
+      ],
+      "gates": [
+        {
+          "ids": [
+            "skill-0001"
+          ],
+          "positive": false,
+          "wins": 0,
+          "losses": 1,
+          "probability": 0.25,
+          "status": "暂缓"
+        }
+      ],
+      "incumbent": null,
+      "validation": [
+        {
+          "id": "trial_T20190907_144556_144188",
+          "arm": "1",
+          "success": true,
+          "steps": 19
+        },
+        {
+          "id": "trial_T20190907_144556_144188",
+          "arm": "none",
+          "success": true,
+          "steps": 18
+        }
+      ],
+      "reason": null,
+      "published": {},
+      "active": 1
+    }
+  ],
+  "stages": [
+    {
+      "n": 0,
+      "drafts": 0,
+      "published": 0,
+      "official": {
+        "n": 21,
+        "success": 19,
+        "steps": 300,
+        "tokens": 472365,
+        "hits": 0
+      },
+      "catalog": [],
+      "reused": null,
+      "sandbox": {
+        "n": 6,
+        "success": 5,
+        "steps": 87,
+        "tokens": 140423,
+        "hits": 0
+      },
+      "sandbox_catalog": [],
+      "sandbox_runs": [
+        {
+          "case": "heat",
+          "id": "trial_T20190908_113523_123938",
+          "success": false,
+          "steps": 30,
+          "tokens": 68787,
+          "ids": []
+        },
+        {
+          "case": "heat",
+          "id": "trial_T20190909_021100_341887",
+          "success": true,
+          "steps": 20,
+          "tokens": 29325,
+          "ids": []
+        },
+        {
+          "case": "light",
+          "id": "trial_T20190908_141942_810052",
+          "success": true,
+          "steps": 8,
+          "tokens": 9915,
+          "ids": []
+        },
+        {
+          "case": "light",
+          "id": "trial_T20190908_201444_037645",
+          "success": true,
+          "steps": 7,
+          "tokens": 7710,
+          "ids": []
+        },
+        {
+          "case": "two",
+          "id": "trial_T20190907_051013_060265",
+          "success": true,
+          "steps": 14,
+          "tokens": 17246,
+          "ids": []
+        },
+        {
+          "case": "two",
+          "id": "trial_T20190909_064053_839817",
+          "success": true,
+          "steps": 8,
+          "tokens": 7440,
+          "ids": []
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "drafts": 2,
+      "published": 0,
+      "official": {
+        "n": 21,
+        "success": 19,
+        "steps": 300,
+        "tokens": 472365,
+        "hits": 0
+      },
+      "catalog": [],
+      "reused": 0,
+      "sandbox": {
+        "n": 6,
+        "success": 5,
+        "steps": 66,
+        "tokens": 114921,
+        "hits": 4
+      },
+      "sandbox_catalog": [
+        "heat_and_store_held_target",
+        "multi_object_delivery_loop"
+      ],
+      "sandbox_runs": [
+        {
+          "case": "heat",
+          "id": "trial_T20190908_113523_123938",
+          "success": false,
+          "steps": 30,
+          "tokens": 73003,
+          "ids": [
+            "skill-0001"
+          ]
+        },
+        {
+          "case": "heat",
+          "id": "trial_T20190909_021100_341887",
+          "success": true,
+          "steps": 7,
+          "tokens": 8485,
+          "ids": [
+            "skill-0001"
+          ]
+        },
+        {
+          "case": "light",
+          "id": "trial_T20190908_141942_810052",
+          "success": true,
+          "steps": 7,
+          "tokens": 8189,
+          "ids": []
+        },
+        {
+          "case": "light",
+          "id": "trial_T20190908_201444_037645",
+          "success": true,
+          "steps": 5,
+          "tokens": 5167,
+          "ids": []
+        },
+        {
+          "case": "two",
+          "id": "trial_T20190907_051013_060265",
+          "success": true,
+          "steps": 9,
+          "tokens": 10972,
+          "ids": [
+            "skill-0002"
+          ]
+        },
+        {
+          "case": "two",
+          "id": "trial_T20190909_064053_839817",
+          "success": true,
+          "steps": 8,
+          "tokens": 9105,
+          "ids": [
+            "skill-0002"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "drafts": 5,
+      "published": 1,
+      "official": {
+        "n": 21,
+        "success": 18,
+        "steps": 255,
+        "tokens": 412976,
+        "hits": 8
+      },
+      "catalog": [
+        "heat_and_store_held_target"
+      ],
+      "reused": null,
+      "sandbox": {
+        "n": 6,
+        "success": 5,
+        "steps": 66,
+        "tokens": 119571,
+        "hits": 6
+      },
+      "sandbox_catalog": [
+        "heat_and_store_held_target",
+        "examine_held_target_with_desklamp",
+        "multi_object_delivery_loop"
+      ],
+      "sandbox_runs": [
+        {
+          "case": "heat",
+          "id": "trial_T20190908_113523_123938",
+          "success": false,
+          "steps": 30,
+          "tokens": 75414,
+          "ids": [
+            "skill-0001"
+          ]
+        },
+        {
+          "case": "heat",
+          "id": "trial_T20190909_021100_341887",
+          "success": true,
+          "steps": 9,
+          "tokens": 11243,
+          "ids": [
+            "skill-0001"
+          ]
+        },
+        {
+          "case": "light",
+          "id": "trial_T20190908_141942_810052",
+          "success": true,
+          "steps": 5,
+          "tokens": 6232,
+          "ids": [
+            "skill-0002"
+          ]
+        },
+        {
+          "case": "light",
+          "id": "trial_T20190908_201444_037645",
+          "success": true,
+          "steps": 5,
+          "tokens": 5970,
+          "ids": [
+            "skill-0002"
+          ]
+        },
+        {
+          "case": "two",
+          "id": "trial_T20190907_051013_060265",
+          "success": true,
+          "steps": 9,
+          "tokens": 11246,
+          "ids": [
+            "skill-0003"
+          ]
+        },
+        {
+          "case": "two",
+          "id": "trial_T20190909_064053_839817",
+          "success": true,
+          "steps": 8,
+          "tokens": 9466,
+          "ids": [
+            "skill-0003"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "drafts": 8,
+      "published": 1,
+      "official": {
+        "n": 21,
+        "success": 19,
+        "steps": 261,
+        "tokens": 412492,
+        "hits": 7
+      },
+      "catalog": [
+        "heat_and_store_held_target"
+      ],
+      "reused": null,
+      "sandbox": {
+        "n": 6,
+        "success": 5,
+        "steps": 68,
+        "tokens": 122619,
+        "hits": 6
+      },
+      "sandbox_catalog": [
+        "heat_and_store_held_target",
+        "examine_held_target_with_desklamp",
+        "multi_object_delivery_loop"
+      ],
+      "sandbox_runs": [
+        {
+          "case": "heat",
+          "id": "trial_T20190908_113523_123938",
+          "success": false,
+          "steps": 30,
+          "tokens": 73685,
+          "ids": [
+            "skill-0001"
+          ]
+        },
+        {
+          "case": "heat",
+          "id": "trial_T20190909_021100_341887",
+          "success": true,
+          "steps": 7,
+          "tokens": 8579,
+          "ids": [
+            "skill-0001"
+          ]
+        },
+        {
+          "case": "light",
+          "id": "trial_T20190908_141942_810052",
+          "success": true,
+          "steps": 5,
+          "tokens": 6185,
+          "ids": [
+            "skill-0002"
+          ]
+        },
+        {
+          "case": "light",
+          "id": "trial_T20190908_201444_037645",
+          "success": true,
+          "steps": 5,
+          "tokens": 6009,
+          "ids": [
+            "skill-0002"
+          ]
+        },
+        {
+          "case": "two",
+          "id": "trial_T20190907_051013_060265",
+          "success": true,
+          "steps": 13,
+          "tokens": 18482,
+          "ids": [
+            "skill-0003"
+          ]
+        },
+        {
+          "case": "two",
+          "id": "trial_T20190909_064053_839817",
+          "success": true,
+          "steps": 8,
+          "tokens": 9679,
+          "ids": [
+            "skill-0003"
+          ]
+        }
+      ]
+    }
+  ],
+  "validation_scenes": 8,
+  "usage": {
+    "Parts": {
+      "requests": 12,
+      "tokens": 67660,
+      "errors": 3,
+      "truncated": 3,
+      "truncated_tokens": 19555,
+      "retry_tokens": 16066,
+      "unknown_usage": 0
+    },
+    "Rubric": {
+      "requests": 8,
+      "tokens": 16602,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    },
+    "ActionChoice": {
+      "requests": 1280,
+      "tokens": 2001444,
+      "errors": 2,
+      "truncated": 2,
+      "truncated_tokens": 6391,
+      "retry_tokens": 2773,
+      "unknown_usage": 0
+    },
+    "Reflection": {
+      "requests": 14,
+      "tokens": 39879,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    },
+    "SaveOutput": {
+      "requests": 5,
+      "tokens": 3733,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    },
+    "SearchOutput": {
+      "requests": 65,
+      "tokens": 11693,
+      "errors": 0,
+      "truncated": 0,
+      "truncated_tokens": 0,
+      "retry_tokens": 0,
+      "unknown_usage": 0
+    }
+  },
+  "baseline": [
+    {
+      "case": "heat",
+      "id": "trial_T20190908_113610_425142",
+      "success": true,
+      "steps": 11,
+      "tokens": 13007,
+      "ids": []
+    },
+    {
+      "case": "heat",
+      "id": "trial_T20190908_145356_918528",
+      "success": false,
+      "steps": 30,
+      "tokens": 73149,
+      "ids": []
+    },
+    {
+      "case": "heat",
+      "id": "trial_T20190908_225359_617900",
+      "success": true,
+      "steps": 22,
+      "tokens": 39526,
+      "ids": []
+    },
+    {
+      "case": "heat",
+      "id": "trial_T20190907_161853_945788",
+      "success": true,
+      "steps": 14,
+      "tokens": 19980,
+      "ids": []
+    },
+    {
+      "case": "heat",
+      "id": "trial_T20190907_083429_887065",
+      "success": true,
+      "steps": 18,
+      "tokens": 30372,
+      "ids": []
+    },
+    {
+      "case": "light",
+      "id": "trial_T20190908_161733_213242",
+      "success": true,
+      "steps": 7,
+      "tokens": 7278,
+      "ids": []
+    },
+    {
+      "case": "light",
+      "id": "trial_T20190908_222933_607649",
+      "success": true,
+      "steps": 5,
+      "tokens": 4560,
+      "ids": []
+    },
+    {
+      "case": "light",
+      "id": "trial_T20190908_020048_814402",
+      "success": true,
+      "steps": 8,
+      "tokens": 8494,
+      "ids": []
+    },
+    {
+      "case": "light",
+      "id": "trial_T20190908_220656_510400",
+      "success": true,
+      "steps": 7,
+      "tokens": 7039,
+      "ids": []
+    },
+    {
+      "case": "light",
+      "id": "trial_T20190907_133953_562557",
+      "success": true,
+      "steps": 8,
+      "tokens": 8513,
+      "ids": []
+    },
+    {
+      "case": "two",
+      "id": "trial_T20190907_163240_345855",
+      "success": true,
+      "steps": 9,
+      "tokens": 9612,
+      "ids": []
+    },
+    {
+      "case": "two",
+      "id": "trial_T20190909_081720_491733",
+      "success": true,
+      "steps": 17,
+      "tokens": 21323,
+      "ids": []
+    },
+    {
+      "case": "two",
+      "id": "trial_T20190909_012027_782483",
+      "success": true,
+      "steps": 30,
+      "tokens": 53720,
+      "ids": []
+    },
+    {
+      "case": "two",
+      "id": "trial_T20190912_221016_460197",
+      "success": true,
+      "steps": 10,
+      "tokens": 13463,
+      "ids": []
+    },
+    {
+      "case": "two",
+      "id": "trial_T20190906_202926_527010",
+      "success": true,
+      "steps": 17,
+      "tokens": 21906,
+      "ids": []
+    },
+    {
+      "case": "heat",
+      "id": "trial_T20190908_113523_123938",
+      "success": false,
+      "steps": 30,
+      "tokens": 68787,
+      "ids": []
+    },
+    {
+      "case": "heat",
+      "id": "trial_T20190909_021100_341887",
+      "success": true,
+      "steps": 20,
+      "tokens": 29325,
+      "ids": []
+    },
+    {
+      "case": "light",
+      "id": "trial_T20190908_141942_810052",
+      "success": true,
+      "steps": 8,
+      "tokens": 9915,
+      "ids": []
+    },
+    {
+      "case": "light",
+      "id": "trial_T20190908_201444_037645",
+      "success": true,
+      "steps": 7,
+      "tokens": 7710,
+      "ids": []
+    },
+    {
+      "case": "two",
+      "id": "trial_T20190907_051013_060265",
+      "success": true,
+      "steps": 14,
+      "tokens": 17246,
+      "ids": []
+    },
+    {
+      "case": "two",
+      "id": "trial_T20190909_064053_839817",
+      "success": true,
+      "steps": 8,
+      "tokens": 7440,
+      "ids": []
+    }
+  ],
+  "changed": {
+    "6": [
+      {
+        "case": "heat",
+        "id": "trial_T20190908_113610_425142",
+        "success": true,
+        "steps": 7,
+        "tokens": 8472,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "heat",
+        "id": "trial_T20190908_145356_918528",
+        "success": false,
+        "steps": 30,
+        "tokens": 79606,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "heat",
+        "id": "trial_T20190908_225359_617900",
+        "success": true,
+        "steps": 9,
+        "tokens": 12915,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "heat",
+        "id": "trial_T20190907_161853_945788",
+        "success": true,
+        "steps": 10,
+        "tokens": 15040,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "heat",
+        "id": "trial_T20190907_083429_887065",
+        "success": true,
+        "steps": 12,
+        "tokens": 19186,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "light",
+        "id": "trial_T20190908_161733_213242",
+        "success": true,
+        "steps": 8,
+        "tokens": 8714,
+        "ids": []
+      },
+      {
+        "case": "light",
+        "id": "trial_T20190908_222933_607649",
+        "success": true,
+        "steps": 5,
+        "tokens": 4860,
+        "ids": []
+      },
+      {
+        "case": "light",
+        "id": "trial_T20190908_020048_814402",
+        "success": true,
+        "steps": 12,
+        "tokens": 15558,
+        "ids": []
+      },
+      {
+        "case": "light",
+        "id": "trial_T20190908_220656_510400",
+        "success": true,
+        "steps": 5,
+        "tokens": 5728,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "light",
+        "id": "trial_T20190907_133953_562557",
+        "success": true,
+        "steps": 8,
+        "tokens": 8682,
+        "ids": []
+      },
+      {
+        "case": "two",
+        "id": "trial_T20190907_163240_345855",
+        "success": true,
+        "steps": 8,
+        "tokens": 8760,
+        "ids": []
+      },
+      {
+        "case": "two",
+        "id": "trial_T20190909_081720_491733",
+        "success": true,
+        "steps": 17,
+        "tokens": 21331,
+        "ids": []
+      },
+      {
+        "case": "two",
+        "id": "trial_T20190909_012027_782483",
+        "success": false,
+        "steps": 30,
+        "tokens": 55329,
+        "ids": []
+      },
+      {
+        "case": "two",
+        "id": "trial_T20190912_221016_460197",
+        "success": true,
+        "steps": 10,
+        "tokens": 13773,
+        "ids": []
+      },
+      {
+        "case": "two",
+        "id": "trial_T20190906_202926_527010",
+        "success": true,
+        "steps": 16,
+        "tokens": 20980,
+        "ids": []
+      },
+      {
+        "case": "heat",
+        "id": "trial_T20190908_113523_123938",
+        "success": false,
+        "steps": 30,
+        "tokens": 73401,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "heat",
+        "id": "trial_T20190909_021100_341887",
+        "success": true,
+        "steps": 7,
+        "tokens": 8642,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "light",
+        "id": "trial_T20190908_141942_810052",
+        "success": true,
+        "steps": 6,
+        "tokens": 6833,
+        "ids": []
+      },
+      {
+        "case": "light",
+        "id": "trial_T20190908_201444_037645",
+        "success": true,
+        "steps": 8,
+        "tokens": 8327,
+        "ids": []
+      },
+      {
+        "case": "two",
+        "id": "trial_T20190907_051013_060265",
+        "success": true,
+        "steps": 9,
+        "tokens": 9269,
+        "ids": []
+      },
+      {
+        "case": "two",
+        "id": "trial_T20190909_064053_839817",
+        "success": true,
+        "steps": 8,
+        "tokens": 7570,
+        "ids": []
+      }
+    ],
+    "9": [
+      {
+        "case": "heat",
+        "id": "trial_T20190908_113610_425142",
+        "success": true,
+        "steps": 7,
+        "tokens": 8282,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "heat",
+        "id": "trial_T20190908_145356_918528",
+        "success": false,
+        "steps": 30,
+        "tokens": 77196,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "heat",
+        "id": "trial_T20190908_225359_617900",
+        "success": true,
+        "steps": 9,
+        "tokens": 12892,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "heat",
+        "id": "trial_T20190907_161853_945788",
+        "success": true,
+        "steps": 8,
+        "tokens": 11273,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "heat",
+        "id": "trial_T20190907_083429_887065",
+        "success": true,
+        "steps": 10,
+        "tokens": 14992,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "light",
+        "id": "trial_T20190908_161733_213242",
+        "success": true,
+        "steps": 6,
+        "tokens": 6219,
+        "ids": []
+      },
+      {
+        "case": "light",
+        "id": "trial_T20190908_222933_607649",
+        "success": true,
+        "steps": 9,
+        "tokens": 10304,
+        "ids": []
+      },
+      {
+        "case": "light",
+        "id": "trial_T20190908_020048_814402",
+        "success": true,
+        "steps": 12,
+        "tokens": 14042,
+        "ids": []
+      },
+      {
+        "case": "light",
+        "id": "trial_T20190908_220656_510400",
+        "success": true,
+        "steps": 5,
+        "tokens": 5116,
+        "ids": []
+      },
+      {
+        "case": "light",
+        "id": "trial_T20190907_133953_562557",
+        "success": true,
+        "steps": 7,
+        "tokens": 7454,
+        "ids": []
+      },
+      {
+        "case": "two",
+        "id": "trial_T20190907_163240_345855",
+        "success": true,
+        "steps": 8,
+        "tokens": 8554,
+        "ids": []
+      },
+      {
+        "case": "two",
+        "id": "trial_T20190909_081720_491733",
+        "success": true,
+        "steps": 17,
+        "tokens": 21312,
+        "ids": []
+      },
+      {
+        "case": "two",
+        "id": "trial_T20190909_012027_782483",
+        "success": true,
+        "steps": 28,
+        "tokens": 48019,
+        "ids": []
+      },
+      {
+        "case": "two",
+        "id": "trial_T20190912_221016_460197",
+        "success": true,
+        "steps": 11,
+        "tokens": 15518,
+        "ids": []
+      },
+      {
+        "case": "two",
+        "id": "trial_T20190906_202926_527010",
+        "success": true,
+        "steps": 16,
+        "tokens": 20063,
+        "ids": []
+      },
+      {
+        "case": "heat",
+        "id": "trial_T20190908_113523_123938",
+        "success": false,
+        "steps": 30,
+        "tokens": 74002,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "heat",
+        "id": "trial_T20190909_021100_341887",
+        "success": true,
+        "steps": 8,
+        "tokens": 9604,
+        "ids": [
+          "skill-0001"
+        ]
+      },
+      {
+        "case": "light",
+        "id": "trial_T20190908_141942_810052",
+        "success": true,
+        "steps": 6,
+        "tokens": 6205,
+        "ids": []
+      },
+      {
+        "case": "light",
+        "id": "trial_T20190908_201444_037645",
+        "success": true,
+        "steps": 7,
+        "tokens": 7611,
+        "ids": []
+      },
+      {
+        "case": "two",
+        "id": "trial_T20190907_051013_060265",
+        "success": true,
+        "steps": 19,
+        "tokens": 26135,
+        "ids": []
+      },
+      {
+        "case": "two",
+        "id": "trial_T20190909_064053_839817",
+        "success": true,
+        "steps": 8,
+        "tokens": 7699,
+        "ids": []
+      }
+    ]
+  }
+}
