@@ -18,6 +18,8 @@ Agent、环境与 Skill 已拆分；架构与扩展方式见 [架构说明](ARCH
 
 ## 安装
 
+ALFWorld 建议使用 Linux 或 WSL，以下命令使用 Python 3.11。
+
 ```bash
 git clone https://github.com/shengluogu/Self-evolution-of-intelligent-agents.git
 cd Self-evolution-of-intelligent-agents/langgraph_skill_demo
@@ -28,6 +30,8 @@ alfworld-download
 ```
 
 数据默认下载到每个人的 `~/.cache/alfworld`，运行时自动从该目录读取。
+
+运行完整向量检索前，在当前模块目录按[本地技能索引](skill_tools/README.md#本地技能索引)下载模型和分词器。运行 `python bench_skills.py` 可离线检查召回，基准用模拟模型复核，实际语义筛选仍需要 API Key。
 
 ## 运行
 
